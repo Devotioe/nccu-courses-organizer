@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>政大選課與學分學程追蹤工具</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">NCCU</div>
+          <div>
+            <h1>學分學程與排課追蹤</h1>
+            <p class="subtitle">資管主修・心理輔系・人智應・腦科・通識體育</p>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="主檢視切換">
+          <button class="nav-tab active" data-view="multi">跨學期排課</button>
+          <button class="nav-tab" data-view="single">單學期排課</button>
+          <button class="nav-tab" data-view="checklist">必修科目表</button>
+          <button class="nav-tab" data-view="catalog">開課查詢</button>
+          <button class="nav-tab" data-view="rules">官方規定</button>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <button id="btn-add-course" class="btn btn-primary">+ 新增課程</button>
+        <button id="btn-settings" class="btn btn-ghost" title="設定畢業學分與學程門檻">設定</button>
+        <button id="btn-export" class="btn btn-ghost" title="匯出 JSON 備份">匯出</button>
+        <button id="btn-import" class="btn btn-ghost" title="匯入備份 JSON 或政大校務系統「課業學習」JSON">匯入 JSON</button>
+        <button id="btn-reset" class="btn btn-ghost btn-danger-hover" title="重置回原始試算表資料">重置</button>
+        <input type="file" id="import-file-input" accept="application/json" hidden>
+      </div>
+    </header>
+
+    <!-- Summary Strip -->
+    <section class="summary-strip" id="summary-strip" aria-label="畢業與學程學分總覽"></section>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- View 1: Cross-semester Planner -->
+      <section id="view-multi" class="view-section active">
+        <div class="view-toolbar">
+          <div class="filter-bar" id="multi-filter-bar"></div>
+          <div class="toolbar-right">
+            <label class="search-wrap">
+              <input type="search" id="multi-search" placeholder="搜尋課程名稱或備註...">
+            </label>
+            <button id="btn-toggle-unscheduled" class="btn btn-outline">
+              未排課程 (<span id="unscheduled-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Unscheduled Pool -->
+        <div id="unscheduled-drawer" class="unscheduled-drawer collapsed">
+          <div class="drawer-header">
+            <strong>未排學期課程暫存區</strong>
+            <span class="hint">可從下方學期拖到此處暫存，或拖回任一學期欄位。</span>
+          </div>
+          <div id="unscheduled-list" class="unscheduled-list drop-zone" data-semester="unscheduled"></div>
+        </div>
+
+        <!-- Synchronized Scrollable Planner + Bottom Tracking Matrix -->
+        <div class="planner-scroll-wrap" id="planner-scroll-wrap">
+          <div class="planner-board" id="planner-board"></div>
+        </div>
+      </section>
+
+      <!-- View 2: Single-semester Schedule & Timetable -->
+      <section id="view-single" class="view-section">
+        <div class="view-toolbar">
+          <div class="semester-picker" id="single-semester-picker"></div>
+          <div class="toolbar-right">
+            <div class="code-quick-add" title="可一次貼上多個課程代碼（用空白或逗號分隔）">
+              <input type="text" id="single-code-input" placeholder="輸入課程代碼（可多筆）">
+              <button type="button" id="btn-single-code-add" class="btn btn-primary">代碼帶入</button>
+            </div>
+            <span id="single-conflict-badge" class="conflict-badge hidden"></span>
+            <button id="btn-add-course-single" class="btn btn-outline">+ 新增</button>
+          </div>
+        </div>
+        <div class="single-layout">
+          <aside class="single-sidebar">
+            <div class="single-stats" id="single-stats"></div>
+            <div class="single-course-list" id="single-course-list"></div>
+          </aside>
+          <div class="timetable-wrap">
+            <div class="timetable-header-note">
+              <span>點擊課程卡片可編輯衝堂時段（星期／節次），點擊空白節次可快速新增課程。</span>
+            </div>
+            <div class="timetable-grid" id="timetable-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Program Requirements Checklist -->
+      <section id="view-checklist" class="view-section">
+        <div class="view-toolbar">
+          <div class="filter-bar" id="checklist-program-tabs"></div>
+          <div class="toolbar-right">
+            <label class="search-wrap">
+              <input type="search" id="checklist-search" placeholder="搜尋科目名稱...">
+            </label>
+          </div>
+        </div>
+        <div id="checklist-content" class="checklist-content"></div>
+      </section>
+
+      <!-- View 4: Multi-semester Course Catalog Search -->
+      <section id="view-catalog" class="view-section">
+        <div class="view-toolbar">
+          <div class="catalog-filters">
+            <select id="catalog-semester-select" class="filter-select" aria-label="選擇開課學期" style="font-weight:700"></select>
+            <select id="catalog-program-filter" class="filter-select" aria-label="篩選學程或要求">
+              <option value="">所有學程／要求</option>
+              <option value="any_req">★ 所有學程要求課</option>
+              <option value="mis">資管（主修）</option>
+              <option value="ge">通識</option>
+              <option value="ai">人智應學程</option>
+              <option value="psy">心理輔系</option>
+              <option value="neuro">腦科學程</option>
+              <option value="pe">體育</option>
+            </select>
+            <select id="catalog-dept-filter" class="filter-select" aria-label="篩選開課科系" style="max-width:160px">
+              <option value="">所有開課科系</option>
+            </select>
+            <label class="search-wrap">
+              <input type="search" id="catalog-search" placeholder="搜尋課名、老師、系所、科目代號..." style="width:250px">
+            </select>
+            <select id="catalog-day-filter" class="filter-select" aria-label="篩選星期">
+              <option value="">所有星期</option>
+              <option value="一">星期一</option>
+              <option value="二">星期二</option>
+              <option value="三">星期三</option>
+              <option value="四">星期四</option>
+              <option value="五">星期五</option>
+            </select>
+            <label class="toggle-chip"><input type="checkbox" id="catalog-undergrad-only" checked>大學部</label>
+            <label class="toggle-chip"><input type="checkbox" id="catalog-core-only">核心通識</label>
+            <label class="toggle-chip"><input type="checkbox" id="catalog-eng-only">全英語</label>
+            <label class="toggle-chip"><input type="checkbox" id="catalog-hide-conflict">隱藏衝堂</label>
+          </div>
+          <div class="toolbar-right">
+            <span id="catalog-count-label" class="hint-text"></span>
+          </div>
+        </div>
+        <div class="catalog-table-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>科目代號</th>
+                <th>課程名稱 / 系級</th>
+                <th>學分</th>
+                <th>教師</th>
+                <th>時間 / 地點</th>
+                <th>狀態</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+          <div id="catalog-more-wrap" class="catalog-more-wrap hidden">
+            <button type="button" id="btn-catalog-more" class="btn btn-outline">顯示更多課程</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: Official Program Regulations & AI Recognition Table -->
+      <section id="view-rules" class="view-section">
+        <div id="official-rules-cards" class="rules-cards-grid"></div>
+        <div class="program-panel" style="margin-top:4px">
+          <div class="program-panel-head">
+            <div>
+              <h3>人智應學程 修課暨科目認定表（2026/08/18 官方更新）</h3>
+              <p>隨時查詢哪些課可直接認列、需申請替代，以及哪些類似課「明確不認列」以免踩雷。</p>
+            </div>
+            <div class="catalog-filters">
+              <label class="search-wrap">
+                <input type="search" id="rules-ai-search" placeholder="搜尋課名、代碼、開課單位..." style="width:220px">
+              </label>
+              <select id="rules-ai-group" class="filter-select" aria-label="篩選AI課群">
+                <option value="">所有課群</option>
+                <option value="必">必修</option>
+                <option value="群A">群A</option>
+                <option value="群B">群B</option>
+                <option value="群C">群C</option>
+                <option value="群D">群D</option>
+              </select>
+              <select id="rules-ai-status" class="filter-select" aria-label="篩選認列狀態">
+                <option value="">所有狀態</option>
+                <option value="yes">✅ 直接認列</option>
+                <option value="alt">⚠ 需申請替代</option>
+                <option value="no">❌ 不認列</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th>課群</th>
+                  <th>對應目標科目</th>
+                  <th>認列狀態</th>
+                  <th>科目代碼</th>
+                  <th>實際課程 / 開課單位</th>
+                  <th>備註</th>
+                </tr>
+              </thead>
+              <tbody id="rules-ai-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Course Editor Modal -->
+  <div id="course-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="course-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="course-modal-title">編輯課程</h2>
+        <button class="modal-close" data-close="course-modal" aria-label="關閉">&times;</button>
+      </div>
+      <form id="course-form" class="modal-body">
+        <input type="hidden" id="course-id">
+        <div class="field catalog-autocomplete-wrap">
+          <span id="course-catalog-lookup-label">從開課清單自動帶入（可搜課名、老師、系所或代號）</span>
+          <input type="search" id="course-catalog-lookup" placeholder="例：資料庫管理、線性代數、機率論、陳...">
+          <div id="course-catalog-results" class="catalog-dropdown hidden"></div>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>課程代碼（例：306013011）</span>
+            <div class="input-with-btn">
+              <input type="text" id="course-code" placeholder="9 碼科目代號">
+              <button type="button" id="btn-lookup-by-code" class="btn btn-outline" title="依輸入的課程代碼帶入">帶入</button>
+              <button type="button" id="btn-auto-fill-code" class="btn btn-primary" title="依課程名稱自動搜尋並填入代碼；多筆時讓你選擇">自動帶入</button>
+            </div>
+          </label>
+          <label class="field">
+            <span>成績（匯入自動填入，選填）</span>
+            <input type="text" id="course-score" placeholder="例：93.00">
+          </label>
+        </div>
+        <div id="auto-fill-picker" class="auto-fill-picker hidden"></div>
+
+        <div class="form-grid-2">
+          <label class="field field-wide">
+            <span>課程名稱</span>
+            <input type="text" id="course-name" required placeholder="例：資料結構">
+          </label>
+          <label class="field">
+            <span>學分</span>
+            <input type="number" id="course-credits" min="0" max="12" step="1" required value="3">
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span>排定學期</span>
+            <select id="course-semester"></select>
+          </label>
+          <label class="field">
+            <span>修習狀態</span>
+            <select id="course-status">
+              <option value="planned">預計修習</option>
+              <option value="completed">已修畢</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>歸屬學程／分類（可多選以支援一課多抵）</span>
+          <div id="course-programs-editor" class="program-checks"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <span>單學期上課時段（選填，用於課表與衝堂偵測）</span>
+            <button type="button" id="btn-add-timeslot" class="btn-link">+ 新增時段</button>
+          </div>
+          <div id="course-timeslots-editor" class="timeslots-editor"></div>
+        </div>
+
+        <label class="field">
+          <span>備註／可替代科目</span>
+          <input type="text" id="course-note" placeholder="例：可抵創國統計學一、老師名稱等">
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-delete-course" class="btn btn-danger hidden">刪除課程</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close="course-modal">取消</button>
+            <button type="submit" class="btn btn-primary">儲存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">學分門檻與設定</h2>
+        <button class="modal-close" data-close="settings-modal" aria-label="關閉">&times;</button>
+      </div>
+      <form id="settings-form" class="modal-body">
+        <div class="form-grid-2">
+          <label class="field">
+            <span>畢業總學分門檻</span>
+            <input type="number" id="setting-grad-target" min="1" max="300" required>
+          </label>
+          <label class="field checkbox-field-inline">
+            <input type="checkbox" id="setting-include-pe">
+            <span>畢業總學分計入體育學分</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>各學程／類別目標（學分或體育門數）</span>
+          <div id="settings-program-targets" class="settings-targets"></div>
+        </div>
+
+        <div class="field">
+          <span>學期交換狀態（標記為交換學期）</span>
+          <div id="settings-semester-exchange" class="exchange-checks"></div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close="settings-modal">取消</button>
+            <button type="submit" class="btn btn-primary">儲存設定</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data/core.js"></script>
+  <script src="data/rules.js"></script>
+  <script src="data/catalogs/115-1.js"></script>
+  <script src="data/catalogs/115-2.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
