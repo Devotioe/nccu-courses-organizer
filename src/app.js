@@ -35,7 +35,13 @@
     catalogLimit: 60,
     rulesAiSearch: '',
     rulesAiGroup: '',
-    rulesAiStatus: ''
+    rulesAiStatus: '',
+    takenSem: '',
+    takenSearch: '',
+    takenMultiOnly: false,
+    takenWaivedOnly: false,
+    allReqCollege: '',
+    allReqDept: '資訊管理學系'
   };
 
   let toastTimer = null;
@@ -130,7 +136,12 @@
   }
 
   /* ---------------- Credit Calculations ---------------- */
+  function isDoneStatus(status) {
+    return status === 'completed' || status === 'waived';
+  }
+
   function countsInTotal(course) {
+    if (course.status === 'waived') return false;
     if (state.settings.includePeInTotal) return true;
     return !(course.programs || []).includes('pe');
   }
@@ -151,7 +162,7 @@
     }
 
     for (const c of state.courses) {
-      if (c.semester === 'unscheduled') continue;
+      if (c.semester === 'unscheduled' && c.status !== 'waived') continue;
       const cr = Number(c.credits || 0);
       if (countsInTotal(c)) {
         if (c.status === 'completed') totalCompleted += cr;
@@ -160,7 +171,7 @@
       for (const p of state.programs) {
         const val = getProgramValue(c, p);
         if (val > 0) {
-          if (c.status === 'completed') perProgram[p.id].completed += val;
+          if (isDoneStatus(c.status)) perProgram[p.id].completed += val;
           else perProgram[p.id].planned += val;
           perProgram[p.id].total += val;
         }
@@ -374,7 +385,10 @@
             <span class="sem-title">${escapeHtml(sem.label)} ${sem.isExchange ? `<span class="sem-badge">${escapeHtml(sem.note || '交換')}</span>` : ''}</span>
             <span class="sem-year">${escapeHtml(sem.year)}</span>
           </div>
-          <button type="button" class="sem-add-btn" data-add-sem="${sem.id}" title="在 ${escapeHtml(sem.year)} 新增課程">+</button>
+          <div class="sem-header-actions">
+            <button type="button" class="sem-copy-btn" data-copy-sem="${sem.id}" title="複製 ${escapeHtml(sem.year)} 課程（代碼｜課名｜時間）" aria-label="複製 ${escapeHtml(sem.year)} 課程">⧉</button>
+            <button type="button" class="sem-add-btn" data-add-sem="${sem.id}" title="在 ${escapeHtml(sem.year)} 新增課程">+</button>
+          </div>
         </div>
       `;
     }
@@ -499,6 +513,13 @@
     board.innerHTML = html;
 
     // Bind events
+    board.querySelectorAll('[data-copy-sem]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        copySemesterCourses(btn.dataset.copySem);
+      });
+    });
+
     board.querySelectorAll('[data-add-sem]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -607,6 +628,58 @@
     });
   }
 
+  /* ---------------- Copy Semester Courses to Clipboard ---------------- */
+  function formatCourseTimeText(course) {
+    const slots = course.timeSlots || [];
+    if (!slots.length) return '未定時段';
+    const dayMap = Object.fromEntries(DATA.DAYS.map(d => [d.id, d.label]));
+    const pIds = DATA.PERIODS.map(p => p.id);
+    return slots.map(s => {
+      const dLabel = dayMap[Number(s.day)] || s.day;
+      const startIdx = pIds.indexOf(String(s.start));
+      const endIdx = pIds.indexOf(String(s.end || s.start));
+      if (startIdx === -1 || endIdx === -1) return `${dLabel}${s.start}`;
+      const from = Math.min(startIdx, endIdx);
+      const to = Math.max(startIdx, endIdx);
+      return `${dLabel}${pIds.slice(from, to + 1).join('')}`;
+    }).join(' ');
+  }
+
+  async function copySemesterCourses(semId) {
+    const sem = state.semesters.find(s => s.id === semId);
+    const list = state.courses.filter(c => c.semester === semId);
+    if (!list.length) {
+      showToast(`${sem ? sem.year : semId} 目前沒有課程可複製`);
+      return;
+    }
+    const header = `【${sem ? `${sem.year} ${sem.label}` : semId}】共 ${list.length} 門`;
+    const lines = list.map(c => {
+      const code = c.courseCode || '—';
+      const time = formatCourseTimeText(c);
+      return `${code} | ${c.name} | ${time}`;
+    });
+    const text = [header, ...lines].join('\n');
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error('fallback');
+      }
+      showToast(`已複製 ${sem ? `${sem.year} ${sem.label}` : semId} 的 ${list.length} 門課程`);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(`已複製 ${sem ? `${sem.year} ${sem.label}` : semId} 的 ${list.length} 門課程`);
+    }
+  }
+
   /* ---------------- View 2: Single Semester & Timetable ---------------- */
   function expandCourseSlots(course) {
     const slots = course.timeSlots || [];
@@ -712,28 +785,62 @@
       el.addEventListener('click', () => openCourseModal(el.dataset.editCourse));
     });
 
-    // Timetable grid
+    // Timetable grid (with merged vertical blocks for contiguous courses!)
     const grid = document.getElementById('timetable-grid');
-    let html = `<div class="tt-head">節次</div>`;
-    for (const d of DATA.DAYS) {
-      html += `<div class="tt-head">星期${d.label}</div>`;
-    }
+    let html = `<div class="tt-head" style="grid-column:1;grid-row:1">節次</div>`;
+    DATA.DAYS.forEach((d, dIdx) => {
+      html += `<div class="tt-head" style="grid-column:${dIdx + 2};grid-row:1">星期${d.label}</div>`;
+    });
 
-    for (const p of DATA.PERIODS) {
-      html += `<div class="tt-period">${p.label}<small>${p.time}</small></div>`;
-      for (const d of DATA.DAYS) {
+    // Period labels & empty clickable cells
+    DATA.PERIODS.forEach((p, pIdx) => {
+      const row = pIdx + 2;
+      html += `<div class="tt-period" style="grid-column:1;grid-row:${row}">${p.label}<small>${p.time}</small></div>`;
+      DATA.DAYS.forEach((d, dIdx) => {
+        const col = dIdx + 2;
         const key = `${d.id}-${p.id}`;
         const list = cellMap[key] || [];
         const isConf = list.length > 1;
-        html += `<div class="tt-cell ${isConf ? 'conflict' : ''}" data-day="${d.id}" data-period="${p.id}">
-          ${list.map(c => {
-            const firstProg = getProgram((c.programs || [])[0]);
-            const bg = firstProg ? firstProg.accent : '#64748b';
-            return `<div class="tt-block ${isConf ? 'conflict' : ''}" data-edit-course="${c.id}" style="background:${bg}">${escapeHtml(c.name)}</div>`;
-          }).join('')}
+        html += `<div class="tt-cell ${isConf ? 'conflict' : ''}" data-day="${d.id}" data-period="${p.id}" style="grid-column:${col};grid-row:${row}">
+          ${isConf ? list.map(c => `<div class="tt-block conflict" data-edit-course="${c.id}">${escapeHtml(c.name)}</div>`).join('') : ''}
         </div>`;
+      });
+    });
+
+    // Merged non-conflicting contiguous course blocks
+    DATA.DAYS.forEach((d, dIdx) => {
+      const col = dIdx + 2;
+      let i = 0;
+      while (i < DATA.PERIODS.length) {
+        const p = DATA.PERIODS[i];
+        const list = cellMap[`${d.id}-${p.id}`] || [];
+        if (list.length !== 1) {
+          i++;
+          continue;
+        }
+        const course = list[0];
+        let j = i;
+        while (j + 1 < DATA.PERIODS.length) {
+          const nextList = cellMap[`${d.id}-${DATA.PERIODS[j + 1].id}`] || [];
+          if (nextList.length === 1 && nextList[0].id === course.id) j++;
+          else break;
+        }
+        const startRow = i + 2;
+        const endRow = j + 3;
+        const firstProg = getProgram((course.programs || [])[0]);
+        const bg = firstProg ? firstProg.accent : '#64748b';
+        const periodSpan = i === j ? `${p.label}` : `${p.label}–${DATA.PERIODS[j].label}`;
+        html += `
+          <div class="tt-block-merged" data-edit-course="${course.id}"
+            style="grid-column:${col};grid-row:${startRow} / ${endRow};background:${bg}"
+            title="${escapeHtml(course.name)}（${periodSpan}）">
+            <div class="tt-b-name">${escapeHtml(course.name)}</div>
+            <div class="tt-b-meta">${periodSpan}・${course.credits} 學分${course.courseCode ? `・${escapeHtml(course.courseCode)}` : ''}</div>
+          </div>
+        `;
+        i = j + 1;
       }
-    }
+    });
 
     grid.innerHTML = html;
 
@@ -758,7 +865,8 @@
     const tabBar = document.getElementById('checklist-program-tabs');
     const tabs = [
       { id: 'all', label: '全部學程' },
-      ...state.programs.filter(p => p.id !== 'pe').map(p => ({ id: p.id, label: p.shortName, color: p.accent }))
+      ...state.programs.filter(p => p.id !== 'pe').map(p => ({ id: p.id, label: p.shortName, color: p.accent })),
+      ...(window.NCCU_ALL_REQUIRED_115 ? [{ id: 'school_all', label: '全校 50 系查詢' }] : [])
     ];
 
     tabBar.innerHTML = tabs.map(t => `
@@ -777,12 +885,19 @@
 
     const container = document.getElementById('checklist-content');
     const q = ui.checklistSearch.toLowerCase();
+
+    // School-wide 50-department 115 required courses browser
+    if (ui.checklistProgram === 'school_all' && window.NCCU_ALL_REQUIRED_115) {
+      renderSchoolAllRequired(container, q);
+      return;
+    }
+
     const visiblePrograms = state.programs.filter(p => p.id !== 'pe' && (ui.checklistProgram === 'all' || ui.checklistProgram === p.id));
 
     let html = '';
     for (const p of visiblePrograms) {
       const assigned = state.courses.filter(c => (c.programs || []).includes(p.id));
-      const completedCourses = assigned.filter(c => c.status === 'completed');
+      const completedCourses = assigned.filter(c => isDoneStatus(c.status));
       const completedCredits = completedCourses.reduce((s, c) => s + Number(c.credits || 0), 0);
       const diff = completedCredits - Number(p.targetCredits || 0);
 
@@ -815,7 +930,10 @@
         } else {
           matched = completedCourses.find(c => {
             const cn = stripCourseNoise(c.name);
-            return cn === cleanCat || (cleanCat.length >= 3 && stripCourseSuffix(c.name) === stripCourseSuffix(cat.name));
+            const wt = stripCourseNoise(c.waiveTarget || '');
+            return cn === cleanCat ||
+              (wt && wt === cleanCat) ||
+              (cleanCat.length >= 3 && stripCourseSuffix(c.name) === stripCourseSuffix(cat.name));
           });
         }
         const sem = matched ? state.semesters.find(s => s.id === matched.semester) : null;
@@ -831,6 +949,89 @@
 
       const filteredRows = q ? rows.filter(r => r.name.toLowerCase().includes(q) || r.group.toLowerCase().includes(q)) : rows;
 
+      // Build integrated official rules block for this program
+      const rulesData = window.NCCU_OFFICIAL_RULES;
+      const doc = rulesData?.programs?.find(d => d.id === p.id);
+      const waiverDoc = p.id === 'ge' ? rulesData?.programs?.find(d => d.id === 'ge_waiver') : null;
+      const inlineRulesHtml = doc ? `
+        <div class="inline-rules-box">
+          <div class="inline-rules-head">
+            <span><strong>官方修課規定</strong>｜${escapeHtml(doc.effective)}</span>
+            <span>${escapeHtml(doc.contact)}</span>
+          </div>
+          <div class="rule-doc-total">${escapeHtml(doc.totalCredits)}</div>
+          <ul class="rule-doc-list">
+            ${(doc.groupRules || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+          </ul>
+          ${(doc.notes || []).length ? `
+            <ul class="rule-doc-list warn">
+              ${doc.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+            </ul>
+          ` : ''}
+          ${waiverDoc ? `
+            <div class="inline-waiver-box">
+              <div class="inline-rules-head">
+                <span><strong>${escapeHtml(waiverDoc.title)}</strong>｜${escapeHtml(waiverDoc.effective)}</span>
+                <span>${escapeHtml(waiverDoc.contact)}</span>
+              </div>
+              <div class="rule-doc-total">${escapeHtml(waiverDoc.totalCredits)}</div>
+              <ul class="rule-doc-list">
+                ${(waiverDoc.groupRules || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+              </ul>
+              <ul class="rule-doc-list warn">
+                ${(waiverDoc.notes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      // Integrated AI course recognition table (inside AI program panel)
+      const aiRecHtml = p.id === 'ai' && rulesData?.aiRecognition ? `
+        <div class="inline-ai-rec-section">
+          <div class="program-panel-head">
+            <div>
+              <h3>人智應學程 修課暨科目認定表（2026/08/18 官方更新）</h3>
+              <p>隨時查詢哪些課可直接認列、需申請替代，以及哪些類似課「明確不認列」以免踩雷。</p>
+            </div>
+            <div class="catalog-filters">
+              <label class="search-wrap">
+                <input type="search" id="rules-ai-search" value="${escapeHtml(ui.rulesAiSearch)}" placeholder="搜尋課名、代碼、開課單位..." style="width:220px">
+              </label>
+              <select id="rules-ai-group" class="filter-select" aria-label="篩選AI課群">
+                <option value="" ${ui.rulesAiGroup === '' ? 'selected' : ''}>所有課群</option>
+                <option value="必" ${ui.rulesAiGroup === '必' ? 'selected' : ''}>必修</option>
+                <option value="群A" ${ui.rulesAiGroup === '群A' ? 'selected' : ''}>群A</option>
+                <option value="群B" ${ui.rulesAiGroup === '群B' ? 'selected' : ''}>群B</option>
+                <option value="群C" ${ui.rulesAiGroup === '群C' ? 'selected' : ''}>群C</option>
+                <option value="群D" ${ui.rulesAiGroup === '群D' ? 'selected' : ''}>群D</option>
+              </select>
+              <select id="rules-ai-status" class="filter-select" aria-label="篩選認列狀態">
+                <option value="" ${ui.rulesAiStatus === '' ? 'selected' : ''}>所有狀態</option>
+                <option value="yes" ${ui.rulesAiStatus === 'yes' ? 'selected' : ''}>✅ 直接認列</option>
+                <option value="alt" ${ui.rulesAiStatus === 'alt' ? 'selected' : ''}>⚠ 需申請替代</option>
+                <option value="no" ${ui.rulesAiStatus === 'no' ? 'selected' : ''}>❌ 不認列</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th>課群</th>
+                  <th>對應目標科目</th>
+                  <th>認列狀態</th>
+                  <th>科目代碼</th>
+                  <th>實際課程 / 開課單位</th>
+                  <th>備註</th>
+                </tr>
+              </thead>
+              <tbody id="rules-ai-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      ` : '';
+
       html += `
         <div class="program-panel">
           <div class="program-panel-head">
@@ -845,6 +1046,7 @@
             </div>
           </div>
           <div class="rule-badges">${ruleHtml}</div>
+          ${inlineRulesHtml}
           <table class="checklist-table">
             <thead>
               <tr>
@@ -871,11 +1073,121 @@
               `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">沒有符合的科目</td></tr>'}
             </tbody>
           </table>
+          ${aiRecHtml}
         </div>
       `;
     }
 
     container.innerHTML = html;
+
+    // Bind & populate embedded AI recognition table if visible
+    const aiTbody = document.getElementById('rules-ai-tbody');
+    if (aiTbody) {
+      renderAiRecognitionRows();
+      document.getElementById('rules-ai-search')?.addEventListener('input', (e) => {
+        ui.rulesAiSearch = e.target.value.trim();
+        renderAiRecognitionRows();
+      });
+      document.getElementById('rules-ai-group')?.addEventListener('change', (e) => {
+        ui.rulesAiGroup = e.target.value;
+        renderAiRecognitionRows();
+      });
+      document.getElementById('rules-ai-status')?.addEventListener('change', (e) => {
+        ui.rulesAiStatus = e.target.value;
+        renderAiRecognitionRows();
+      });
+    }
+  }
+
+  /* ---------------- School-wide 50-Dept Required Courses Browser ---------------- */
+  function renderSchoolAllRequired(container, q) {
+    const db = window.NCCU_ALL_REQUIRED_115;
+    const depts = db?.departments || [];
+    const colleges = [...new Set(depts.map(d => d.college))];
+
+    const collegeDepts = ui.allReqCollege
+      ? depts.filter(d => d.college === ui.allReqCollege)
+      : depts;
+
+    let selected = collegeDepts.find(d => d.department === ui.allReqDept);
+    if (!selected && collegeDepts.length) {
+      selected = collegeDepts[0];
+      ui.allReqDept = selected.department;
+    }
+
+    const courses = (selected?.courses || []).filter(c => {
+      if (!q) return true;
+      const hay = `${c.name || ''} ${c.type || ''} ${c.requiredCode || ''} ${c.note || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    container.innerHTML = `
+      <div class="program-panel">
+        <div class="program-panel-head">
+          <div>
+            <h3>全校必修科目表查詢（${escapeHtml(db.academicYear)} 學年度・共 ${depts.length} 系）</h3>
+            <p>資料擷取日期：${escapeHtml(db.fetchedAt || '—')}（涵蓋 12 學院全部學士班）</p>
+          </div>
+          <div class="catalog-filters">
+            <select id="all-req-college" class="filter-select" aria-label="選擇學院">
+              <option value="">全部學院（${colleges.length}）</option>
+              ${colleges.map(col => `<option value="${escapeHtml(col)}" ${ui.allReqCollege === col ? 'selected' : ''}>${escapeHtml(col)}</option>`).join('')}
+            </select>
+            <select id="all-req-dept" class="filter-select" aria-label="選擇學系" style="font-weight:700">
+              ${collegeDepts.map(d => `<option value="${escapeHtml(d.department)}" ${selected && d.department === selected.department ? 'selected' : ''}>${escapeHtml(d.college)}｜${escapeHtml(d.department)}（${(d.courses || []).length} 門）</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        ${selected ? `
+          <div class="inline-rules-box">
+            <div class="inline-rules-head">
+              <span><strong>${escapeHtml(selected.college)}・${escapeHtml(selected.department)}（${escapeHtml(selected.degree || '學士班')}）</strong>｜${escapeHtml(selected.applicableYear || '')}</span>
+              <span>${selected.officePhone ? `系辦電話：${escapeHtml(selected.officePhone)}` : ''}</span>
+            </div>
+            <div class="rule-doc-total">規定必修 ${escapeHtml(selected.requiredCredits ?? '—')} 學分・最低畢業總學分 ${escapeHtml(selected.minGraduationCredits ?? '—')} 學分</div>
+            ${(selected.groupRules || []).length ? `<ul class="rule-doc-list">${selected.groupRules.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}
+            ${(selected.specialNotes || []).length ? `<ul class="rule-doc-list warn">${selected.specialNotes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : ''}
+          </div>
+          <div style="overflow-x:auto">
+            <table class="checklist-table">
+              <thead>
+                <tr>
+                  <th>科目名稱</th>
+                  <th>修別</th>
+                  <th>學分</th>
+                  <th>建議學期</th>
+                  <th>本系認定／代碼</th>
+                  <th>雙主修認定</th>
+                  <th>備註</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${courses.map(c => `
+                  <tr>
+                    <td><strong>${escapeHtml(c.name)}</strong></td>
+                    <td><span class="prog-tag" style="background:#f1f5f9;color:#334155">${escapeHtml(c.type || '—')}</span></td>
+                    <td>${escapeHtml(c.credits ?? '—')}</td>
+                    <td style="font-size:12px">${escapeHtml((c.recommended || []).join('、') || '—')}</td>
+                    <td style="font-size:12px">${escapeHtml(c.recognition || '—')}${c.requiredCode ? `<div><code>${escapeHtml(c.requiredCode)}</code></div>` : ''}</td>
+                    <td style="font-size:12px">${escapeHtml(c.doubleMajorRecognition || '—')}${c.doubleMajorCode ? `<div><code>${escapeHtml(c.doubleMajorCode)}</code></div>` : ''}</td>
+                    <td style="font-size:11.5px;color:#475569">${escapeHtml(c.note || '—')}</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:20px">沒有符合的科目</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    document.getElementById('all-req-college')?.addEventListener('change', (e) => {
+      ui.allReqCollege = e.target.value;
+      renderChecklistView();
+    });
+    document.getElementById('all-req-dept')?.addEventListener('change', (e) => {
+      ui.allReqDept = e.target.value;
+      renderChecklistView();
+    });
   }
 
   /* ---------------- NCCU Multi-semester Catalog Helpers ---------------- */
@@ -1558,18 +1870,19 @@
   }
 
   /* ---------------- Course Modal ---------------- */
-  function openCourseModal(courseId = null, defaultSemester = null, defaultSlot = null) {
+  function openCourseModal(courseId = null, defaultSemester = null, defaultSlot = null, defaultStatus = 'planned') {
     const modal = document.getElementById('course-modal');
     const isEdit = !!courseId;
     const course = isEdit ? state.courses.find(c => c.id === courseId) : null;
 
-    document.getElementById('course-modal-title').textContent = isEdit ? '編輯課程' : '新增課程';
+    document.getElementById('course-modal-title').textContent = isEdit ? '編輯課程' : (defaultStatus === 'waived' ? '新增抵免課程' : '新增課程');
     document.getElementById('course-id').value = course ? course.id : '';
     document.getElementById('course-code').value = course ? (course.courseCode || '') : '';
     document.getElementById('course-score').value = course ? (course.score || '') : '';
     document.getElementById('course-name').value = course ? course.name : '';
     document.getElementById('course-credits').value = course ? course.credits : 3;
-    document.getElementById('course-status').value = course ? course.status : 'planned';
+    document.getElementById('course-status').value = course ? course.status : defaultStatus;
+    document.getElementById('course-waive-target').value = course ? (course.waiveTarget || '') : '';
     document.getElementById('course-note').value = course ? (course.note || '') : '';
     document.getElementById('course-catalog-lookup').value = '';
     document.getElementById('course-catalog-results').classList.add('hidden');
@@ -1665,41 +1978,12 @@
     document.getElementById('settings-modal').classList.remove('hidden');
   }
 
-  /* ---------------- View 5: Official Program Regulations ---------------- */
-  function renderRulesView() {
+  /* ---------------- Embedded AI Recognition Table Helper ---------------- */
+  function renderAiRecognitionRows() {
     const rulesData = window.NCCU_OFFICIAL_RULES;
-    if (!rulesData) return;
-
-    const cardsEl = document.getElementById('official-rules-cards');
-    if (cardsEl) {
-      cardsEl.innerHTML = (rulesData.programs || []).map(doc => {
-        const p = getProgram(doc.id);
-        const accent = p ? p.accent : '#2563eb';
-        return `
-          <article class="rule-doc-card" style="--doc-accent:${accent}">
-            <div>
-              <h3>${escapeHtml(doc.title)}</h3>
-              <div class="rule-doc-meta">
-                <span>${escapeHtml(doc.effective)}</span>
-                <span>・${escapeHtml(doc.contact)}</span>
-              </div>
-            </div>
-            <div class="rule-doc-total">${escapeHtml(doc.totalCredits)}</div>
-            <ul class="rule-doc-list">
-              ${(doc.groupRules || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
-            </ul>
-            ${(doc.notes || []).length ? `
-              <ul class="rule-doc-list warn">
-                ${doc.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}
-              </ul>
-            ` : ''}
-          </article>
-        `;
-      }).join('');
-    }
-
     const tbody = document.getElementById('rules-ai-tbody');
-    if (!tbody) return;
+    if (!rulesData || !tbody) return;
+
     const q = ui.rulesAiSearch.toLowerCase();
     const list = (rulesData.aiRecognition || []).filter(row => {
       if (ui.rulesAiGroup && row.group !== ui.rulesAiGroup) return false;
@@ -1730,14 +2014,143 @@
     }).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px">找不到符合條件的科目認定紀錄</td></tr>`;
   }
 
+  /* ---------------- View 5: Taken Courses & Credit Mapping ---------------- */
+  function renderTakenView() {
+    const semSelect = document.getElementById('taken-sem-filter');
+    if (semSelect) {
+      const opts = `<option value="">所有已修學期</option>` +
+        state.semesters.map(s => `<option value="${s.id}" ${ui.takenSem === s.id ? 'selected' : ''}>${escapeHtml(s.label)}（${escapeHtml(s.year)}）</option>`).join('') +
+        `<option value="unscheduled" ${ui.takenSem === 'unscheduled' ? 'selected' : ''}>未排／抵免</option>`;
+      if (semSelect.innerHTML !== opts) semSelect.innerHTML = opts;
+    }
+
+    const q = ui.takenSearch.toLowerCase();
+    const list = state.courses
+      .filter(c => isDoneStatus(c.status))
+      .filter(c => {
+        if (ui.takenSem && c.semester !== ui.takenSem) return false;
+        if (ui.takenMultiOnly && (c.programs || []).length < 2) return false;
+        if (ui.takenWaivedOnly && c.status !== 'waived' && !c.waiveTarget) return false;
+        if (q) {
+          const hay = `${c.name} ${c.courseCode || ''} ${c.waiveTarget || ''} ${c.note || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => (a.semester || '').localeCompare(b.semester || ''));
+
+    const countEl = document.getElementById('taken-count-label');
+    if (countEl) {
+      const totalCr = list.reduce((s, c) => s + Number(c.credits || 0), 0);
+      countEl.textContent = `共 ${list.length} 門（${totalCr} 學分）`;
+    }
+
+    const tbody = document.getElementById('taken-tbody');
+    if (!tbody) return;
+
+    tbody.innerHTML = list.map(c => {
+      const sem = state.semesters.find(s => s.id === c.semester);
+      const semLabel = sem ? `${sem.year} ${sem.label}` : '抵免／未排';
+      const progs = c.programs || [];
+
+      const pillsHtml = state.programs.map(p => {
+        const active = progs.includes(p.id);
+        const grpOpts = PROGRAM_GROUPS[p.id] || ['必修', '選修'];
+        const curGrp = c.groups?.[p.id] || grpOpts[0];
+        return `
+          <span class="map-pill-wrap ${active ? 'active' : ''}" style="--pill-color:${p.color};--pill-bg:${p.softBg}">
+            <button type="button" class="map-pill-btn" data-toggle-prog="${p.id}" data-cid="${c.id}" title="${active ? '點擊取消抵此學程' : '點擊將此課計入該學程'}">
+              <span class="dot" style="background:${active ? p.accent : '#cbd5e1'}"></span>${escapeHtml(p.shortName)}
+            </button>
+            ${active ? `
+              <select class="map-grp-select" data-change-grp="${p.id}" data-cid="${c.id}" aria-label="${escapeHtml(p.shortName)}組別">
+                ${grpOpts.map(g => `<option value="${escapeHtml(g)}" ${curGrp === g ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
+              </select>
+            ` : ''}
+          </span>
+        `;
+      }).join('');
+
+      const statusBadge = c.status === 'waived'
+        ? '<span class="status-pill waived">已抵免</span>'
+        : '<span class="status-pill completed">已修</span>';
+
+      return `
+        <tr>
+          <td style="white-space:nowrap;font-size:12px;color:var(--text-muted)">${escapeHtml(semLabel)}</td>
+          <td>
+            <strong>${escapeHtml(c.name)}</strong>
+            ${c.courseCode ? `<div class="code-chip">${escapeHtml(c.courseCode)}</div>` : ''}
+          </td>
+          <td><strong>${c.credits}</strong></td>
+          <td style="white-space:nowrap">
+            ${statusBadge}
+            ${c.score && !String(c.score).includes('未到') ? `<div style="margin-top:3px"><span class="score-chip">${escapeHtml(String(c.score).replace(/\.00$/, ''))}</span></div>` : ''}
+          </td>
+          <td><div class="mapping-pills">${pillsHtml}</div></td>
+          <td>
+            <input type="text" class="waive-target-input" data-waive-cid="${c.id}" value="${escapeHtml(c.waiveTarget || '')}" placeholder="例：心理及教育統計學">
+          </td>
+          <td><button type="button" class="btn-link" data-edit-taken="${c.id}">編輯</button></td>
+        </tr>
+      `;
+    }).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px">沒有符合條件的已修／抵免課程</td></tr>`;
+
+    tbody.querySelectorAll('[data-toggle-prog]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = state.courses.find(x => x.id === btn.dataset.cid);
+        const pid = btn.dataset.toggleProg;
+        if (!c) return;
+        if (!Array.isArray(c.programs)) c.programs = [];
+        if (!c.groups) c.groups = {};
+        const idx = c.programs.indexOf(pid);
+        if (idx >= 0) {
+          c.programs.splice(idx, 1);
+          delete c.groups[pid];
+        } else {
+          c.programs.push(pid);
+          c.groups[pid] = (PROGRAM_GROUPS[pid] || ['必修'])[0];
+        }
+        saveState();
+        renderAll();
+      });
+    });
+
+    tbody.querySelectorAll('[data-change-grp]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const c = state.courses.find(x => x.id === sel.dataset.cid);
+        if (!c) return;
+        if (!c.groups) c.groups = {};
+        c.groups[sel.dataset.changeGrp] = sel.value;
+        saveState();
+        renderAll();
+      });
+    });
+
+    tbody.querySelectorAll('[data-waive-cid]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const c = state.courses.find(x => x.id === inp.dataset.waiveCid);
+        if (!c) return;
+        c.waiveTarget = inp.value.trim();
+        saveState();
+        renderChecklistView();
+        showToast(c.waiveTarget ? `已連結抵免目標：${c.waiveTarget}` : '已清除抵免目標');
+      });
+    });
+
+    tbody.querySelectorAll('[data-edit-taken]').forEach(btn => {
+      btn.addEventListener('click', () => openCourseModal(btn.dataset.editTaken));
+    });
+  }
+
   /* ---------------- Render All & Init ---------------- */
   function renderAll() {
     renderSummaryStrip();
     renderMultiView();
     renderSingleView();
+    renderTakenView();
     renderChecklistView();
     renderCatalogView();
-    renderRulesView();
   }
 
   function initEvents() {
@@ -1749,15 +2162,37 @@
         document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
         document.getElementById(`view-${ui.view}`).classList.add('active');
         if (ui.view === 'single') renderSingleView();
+        if (ui.view === 'taken') renderTakenView();
         if (ui.view === 'checklist') renderChecklistView();
         if (ui.view === 'catalog') renderCatalogView();
-        if (ui.view === 'rules') renderRulesView();
       });
+    });
+
+    // Taken view filters & add waived button
+    document.getElementById('taken-sem-filter')?.addEventListener('change', (e) => {
+      ui.takenSem = e.target.value;
+      renderTakenView();
+    });
+    document.getElementById('taken-search')?.addEventListener('input', (e) => {
+      ui.takenSearch = e.target.value.trim();
+      renderTakenView();
+    });
+    document.getElementById('taken-multi-only')?.addEventListener('change', (e) => {
+      ui.takenMultiOnly = e.target.checked;
+      renderTakenView();
+    });
+    document.getElementById('taken-waived-only')?.addEventListener('change', (e) => {
+      ui.takenWaivedOnly = e.target.checked;
+      renderTakenView();
+    });
+    document.getElementById('btn-add-waived')?.addEventListener('click', () => {
+      openCourseModal(null, 'unscheduled', null, 'waived');
     });
 
     // Header buttons
     document.getElementById('btn-add-course').addEventListener('click', () => openCourseModal());
     document.getElementById('btn-add-course-single').addEventListener('click', () => openCourseModal(null, ui.singleSemester));
+    document.getElementById('btn-copy-single-sem')?.addEventListener('click', () => copySemesterCourses(ui.singleSemester));
     document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
 
     // Quick course code add in Single-semester view
@@ -1929,20 +2364,6 @@
       renderCatalogView();
     });
 
-    // Official rules AI table filters
-    document.getElementById('rules-ai-search').addEventListener('input', (e) => {
-      ui.rulesAiSearch = e.target.value.trim();
-      renderRulesView();
-    });
-    document.getElementById('rules-ai-group').addEventListener('change', (e) => {
-      ui.rulesAiGroup = e.target.value;
-      renderRulesView();
-    });
-    document.getElementById('rules-ai-status').addEventListener('change', (e) => {
-      ui.rulesAiStatus = e.target.value;
-      renderRulesView();
-    });
-
     // Modal autocomplete lookup from active/preferred semester catalog
     const lookupInput = document.getElementById('course-catalog-lookup');
     const lookupResults = document.getElementById('course-catalog-results');
@@ -2016,6 +2437,7 @@
       const credits = Number(document.getElementById('course-credits').value || 0);
       const semester = document.getElementById('course-semester').value;
       const status = document.getElementById('course-status').value;
+      const waiveTarget = document.getElementById('course-waive-target').value.trim();
       const note = document.getElementById('course-note').value.trim();
 
       const programs = [];
@@ -2038,13 +2460,13 @@
       if (id) {
         const existing = state.courses.find(c => c.id === id);
         if (existing) {
-          Object.assign(existing, { courseCode, score, name, credits, semester, status, note, programs, groups, timeSlots });
+          Object.assign(existing, { courseCode, score, name, credits, semester, status, waiveTarget, note, programs, groups, timeSlots });
         }
         showToast(`已更新「${name}」`);
       } else {
         state.courses.push({
           id: uid('c'),
-          courseCode, score, name, credits, semester, status, note, programs, groups, timeSlots
+          courseCode, score, name, credits, semester, status, waiveTarget, note, programs, groups, timeSlots
         });
         showToast(`已新增「${name}」`);
       }

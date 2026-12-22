@@ -21,9 +21,9 @@
         <nav class="main-nav" aria-label="主檢視切換">
           <button class="nav-tab active" data-view="multi">跨學期排課</button>
           <button class="nav-tab" data-view="single">單學期排課</button>
+          <button class="nav-tab" data-view="taken">已修與認抵</button>
           <button class="nav-tab" data-view="checklist">必修科目表</button>
           <button class="nav-tab" data-view="catalog">開課查詢</button>
-          <button class="nav-tab" data-view="rules">官方規定</button>
         </nav>
       </div>
       <div class="header-actions">
@@ -80,6 +80,7 @@
               <button type="button" id="btn-single-code-add" class="btn btn-primary">代碼帶入</button>
             </div>
             <span id="single-conflict-badge" class="conflict-badge hidden"></span>
+            <button type="button" id="btn-copy-single-sem" class="btn btn-outline" title="複製此學期課程（代碼｜課名｜時間）">複製</button>
             <button id="btn-add-course-single" class="btn btn-outline">+ 新增</button>
           </div>
         </div>
@@ -169,50 +170,37 @@
         </div>
       </section>
 
-      <!-- View 5: Official Program Regulations & AI Recognition Table -->
-      <section id="view-rules" class="view-section">
-        <div id="official-rules-cards" class="rules-cards-grid"></div>
-        <div class="program-panel" style="margin-top:4px">
-          <div class="program-panel-head">
-            <div>
-              <h3>人智應學程 修課暨科目認定表（2026/08/18 官方更新）</h3>
-              <p>隨時查詢哪些課可直接認列、需申請替代，以及哪些類似課「明確不認列」以免踩雷。</p>
-            </div>
-            <div class="catalog-filters">
-              <label class="search-wrap">
-                <input type="search" id="rules-ai-search" placeholder="搜尋課名、代碼、開課單位..." style="width:220px">
-              </label>
-              <select id="rules-ai-group" class="filter-select" aria-label="篩選AI課群">
-                <option value="">所有課群</option>
-                <option value="必">必修</option>
-                <option value="群A">群A</option>
-                <option value="群B">群B</option>
-                <option value="群C">群C</option>
-                <option value="群D">群D</option>
-              </select>
-              <select id="rules-ai-status" class="filter-select" aria-label="篩選認列狀態">
-                <option value="">所有狀態</option>
-                <option value="yes">✅ 直接認列</option>
-                <option value="alt">⚠ 需申請替代</option>
-                <option value="no">❌ 不認列</option>
-              </select>
-            </div>
+      <!-- View 5: Taken Courses & Credit Mapping -->
+      <section id="view-taken" class="view-section">
+        <div class="view-toolbar">
+          <div class="catalog-filters">
+            <select id="taken-sem-filter" class="filter-select" aria-label="篩選學期"></select>
+            <label class="search-wrap">
+              <input type="search" id="taken-search" placeholder="搜尋已修課名、代碼、抵免科目..." style="width:240px">
+            </label>
+            <label class="toggle-chip"><input type="checkbox" id="taken-multi-only">只看一課多抵</label>
+            <label class="toggle-chip"><input type="checkbox" id="taken-waived-only">只看已抵免</label>
           </div>
-          <div style="overflow-x:auto">
-            <table class="catalog-table">
-              <thead>
-                <tr>
-                  <th>課群</th>
-                  <th>對應目標科目</th>
-                  <th>認列狀態</th>
-                  <th>科目代碼</th>
-                  <th>實際課程 / 開課單位</th>
-                  <th>備註</th>
-                </tr>
-              </thead>
-              <tbody id="rules-ai-tbody"></tbody>
-            </table>
+          <div class="toolbar-right">
+            <span id="taken-count-label" class="hint-text"></span>
+            <button type="button" id="btn-add-waived" class="btn btn-primary">+ 新增抵免課程</button>
           </div>
+        </div>
+        <div class="catalog-table-wrap">
+          <table class="catalog-table taken-table">
+            <thead>
+              <tr>
+                <th>學期</th>
+                <th>課程名稱 / 代碼</th>
+                <th>學分</th>
+                <th>成績 / 狀態</th>
+                <th>抵什麼系／學程（直接點選切換）</th>
+                <th>抵免對應科目（選填）</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="taken-tbody"></tbody>
+          </table>
         </div>
       </section>
     </main>
@@ -269,6 +257,7 @@
             <select id="course-status">
               <option value="planned">預計修習</option>
               <option value="completed">已修畢</option>
+              <option value="waived">已抵免（不重複計入畢業總學分）</option>
             </select>
           </label>
         </div>
@@ -285,6 +274,11 @@
           </div>
           <div id="course-timeslots-editor" class="timeslots-editor"></div>
         </div>
+
+        <label class="field">
+          <span>抵免對應之必修科目名稱（選填，用於必修科目表打勾）</span>
+          <input type="text" id="course-waive-target" placeholder="例：心理及教育統計學">
+        </label>
 
         <label class="field">
           <span>備註／可替代科目</span>
@@ -346,6 +340,7 @@
 
   <script src="data/core.js"></script>
   <script src="data/rules.js"></script>
+  <script src="data/required_115.js"></script>
   <script src="data/catalogs/115-1.js"></script>
   <script src="data/catalogs/115-2.js"></script>
   <script src="src/app.js"></script>

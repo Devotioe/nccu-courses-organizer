@@ -157,11 +157,12 @@ window.NCCU_DATA = (() => {
       name: '統計學一',
       credits: 3,
       semester: '114-1',
-      programs: ['mis', 'ai'],
-      groups: { mis: '必修', ai: '群B' },
+      programs: ['mis', 'ai', 'psy'],
+      groups: { mis: '必修', ai: '群B', psy: '必修' },
       status: 'completed',
+      waiveTarget: '心理及教育統計學',
       timeSlots: [],
-      note: '可抵創國統計學一（雙抵：資管＋人智應）'
+      note: '可抵創國統計學一、心理及教育統計學（多抵：資管＋人智應＋心理）'
     },
     {
       id: 'c-114-1-4',
@@ -228,8 +229,9 @@ window.NCCU_DATA = (() => {
       programs: ['psy'],
       groups: { psy: '必修' },
       status: 'completed',
+      waiveTarget: '心理及教育統計學',
       timeSlots: [],
-      note: '心理及教育統計學(6)'
+      note: '已抵免心理及教育統計學(6)'
     },
     {
       id: 'c-114-2-4',
