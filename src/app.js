@@ -2074,6 +2074,46 @@
   }
 
   /* ---------------- Course Modal ---------------- */
+  function getOfficialCatalogForProgram(p) {
+    if (!p) return [];
+    if (Array.isArray(p.customCatalog) && p.customCatalog.length) return p.customCatalog;
+    return (DATA.REQUIREMENT_CATALOG || []).filter(cat => cat.program === p.id);
+  }
+
+  function buildWaiveTargetOptionsHtml(currentVal = '', preferredProgIds = []) {
+    const cur = String(currentVal || '').trim();
+    const progs = state.programs.filter(p => p.id !== 'ge' && p.id !== 'pe');
+    // Put programs assigned to this course first for faster picking
+    const ordered = [
+      ...progs.filter(p => preferredProgIds.includes(p.id)),
+      ...progs.filter(p => !preferredProgIds.includes(p.id))
+    ];
+
+    let foundCur = !cur;
+    let groupsHtml = '';
+    for (const p of ordered) {
+      const items = getOfficialCatalogForProgram(p);
+      if (!items.length) continue;
+      const seen = new Set();
+      const opts = [];
+      for (const item of items) {
+        if (!item.name || seen.has(item.name)) continue;
+        seen.add(item.name);
+        if (item.name === cur) foundCur = true;
+        opts.push(`<option value="${escapeHtml(item.name)}" ${item.name === cur ? 'selected' : ''}>${escapeHtml(item.name)}${item.group ? `（${escapeHtml(item.group)}）` : ''}</option>`);
+      }
+      if (opts.length) {
+        groupsHtml += `<optgroup label="${escapeHtml(p.shortName)}｜${escapeHtml(p.name)}">${opts.join('')}</optgroup>`;
+      }
+    }
+
+    const customOpt = !foundCur && cur
+      ? `<option value="${escapeHtml(cur)}" selected>${escapeHtml(cur)}（自訂）</option>`
+      : '';
+
+    return `<option value="">（無／自動比對課名）</option>${customOpt}${groupsHtml}`;
+  }
+
   function openCourseModal(courseId = null, defaultSemester = null, defaultSlot = null, defaultStatus = 'planned') {
     const modal = document.getElementById('course-modal');
     const isEdit = !!courseId;
@@ -2086,7 +2126,10 @@
     document.getElementById('course-name').value = course ? course.name : '';
     document.getElementById('course-credits').value = course ? course.credits : 3;
     document.getElementById('course-status').value = course ? course.status : defaultStatus;
-    document.getElementById('course-waive-target').value = course ? (course.waiveTarget || '') : '';
+    const waiveSel = document.getElementById('course-waive-target');
+    if (waiveSel) {
+      waiveSel.innerHTML = buildWaiveTargetOptionsHtml(course ? (course.waiveTarget || '') : '', course ? (course.programs || []) : []);
+    }
     document.getElementById('course-note').value = course ? (course.note || '') : '';
     document.getElementById('course-catalog-lookup').value = '';
     document.getElementById('course-catalog-results').classList.add('hidden');
@@ -2545,7 +2588,9 @@
           </td>
           <td><div class="mapping-pills">${pillsHtml}</div></td>
           <td>
-            <input type="text" class="waive-target-input" data-waive-cid="${c.id}" value="${escapeHtml(c.waiveTarget || '')}" placeholder="例：心理及教育統計學">
+            <select class="waive-target-input" data-waive-cid="${c.id}" aria-label="選擇抵免對應科目">
+              ${buildWaiveTargetOptionsHtml(c.waiveTarget || '', progs)}
+            </select>
           </td>
           <td><button type="button" class="btn-link" data-edit-taken="${c.id}">編輯</button></td>
         </tr>
