@@ -2010,3 +2010,72 @@ html, body {
   background: #fef3c7;
   color: #b45309;
 }
+
+/* Dynamic Program Manager in Settings */
+.settings-prog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.settings-prog-row input[type="text"],
+.settings-prog-row input[type="number"] {
+  padding: 4px 7px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.color-input {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.add-prog-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-prog-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0369a1;
+}
+
+.add-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.add-prog-row input[type="text"],
+.add-prog-row input[type="number"] {
+  padding: 6px 8px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: #fff;
+}

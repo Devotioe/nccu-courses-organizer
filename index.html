@@ -15,7 +15,7 @@
           <div class="brand-icon" aria-hidden="true">NCCU</div>
           <div>
             <h1>學分學程與排課追蹤</h1>
-            <p class="subtitle">資管主修・心理輔系・人智應・腦科・通識體育</p>
+            <p class="subtitle" id="header-subtitle">資管主修・心理輔系・人智應・腦科・通識體育</p>
           </div>
         </div>
         <nav class="main-nav" aria-label="主檢視切換">
@@ -298,9 +298,9 @@
 
   <!-- Settings Modal -->
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
-    <div class="modal-card modal-card-sm">
+    <div class="modal-card">
       <div class="modal-header">
-        <h2 id="settings-modal-title">學分門檻與設定</h2>
+        <h2 id="settings-modal-title">學分門檻與主修／雙輔／學程管理</h2>
         <button class="modal-close" data-close="settings-modal" aria-label="關閉">&times;</button>
       </div>
       <form id="settings-form" class="modal-body">
@@ -316,8 +316,30 @@
         </div>
 
         <div class="field">
-          <span>各學程／類別目標（學分或體育門數）</span>
-          <div id="settings-program-targets" class="settings-targets"></div>
+          <span>我的主修／雙主修／輔系／學分學程（可改名、改色、改目標或移除）</span>
+          <div id="settings-program-targets" class="settings-prog-list"></div>
+        </div>
+
+        <div class="add-prog-box">
+          <div class="add-prog-title">+ 新增雙主修 / 輔系 / 學分學程</div>
+          <div class="add-prog-row">
+            <select id="new-prog-from-dept" class="filter-select" style="flex:1;min-width:180px">
+              <option value="">（選填）從全校 50 系必修表快速帶入...</option>
+            </select>
+            <select id="new-prog-role" class="filter-select" style="width:96px">
+              <option value="雙主修">雙主修</option>
+              <option value="輔系">輔系</option>
+              <option value="學程" selected>學分學程</option>
+              <option value="主修">主修</option>
+            </select>
+          </div>
+          <div class="add-prog-row">
+            <input type="color" id="new-prog-color" value="#7c3aed" title="選擇顏色" class="color-input">
+            <input type="text" id="new-prog-name" placeholder="全稱（例：經濟學系雙主修）" style="flex:2;min-width:140px">
+            <input type="text" id="new-prog-short" placeholder="簡稱（例：經濟）" style="width:92px">
+            <input type="number" id="new-prog-target" placeholder="學分" min="0" max="200" value="20" style="width:72px">
+            <button type="button" id="btn-add-program" class="btn btn-primary">加入</button>
+          </div>
         </div>
 
         <div class="field">

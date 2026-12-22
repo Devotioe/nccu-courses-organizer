@@ -4,12 +4,27 @@
 
   const PROGRAM_GROUPS = {
     mis: ['必修', '群A', '選修'],
-    ge: ['中文', '外文', '人文', '社會', '自然', '資訊'],
+    ge: ['中文', '外文', '人文', '社會', '自然', '資訊', '書院'],
     ai: ['必', '群A', '群B', '群C', '群D'],
     psy: ['必修', '群修', '額外'],
     neuro: ['必', '群A', '群B', '選'],
     pe: ['體育']
   };
+
+  function getProgramGroups(progId) {
+    const p = getProgram(progId);
+    if (p && Array.isArray(p.customGroups) && p.customGroups.length) return p.customGroups;
+    return PROGRAM_GROUPS[progId] || ['必修', '群修', '選修'];
+  }
+
+  function hexToSoftBg(hex) {
+    const h = String(hex || '#64748b').replace('#', '');
+    if (h.length !== 6) return '#f1f5f9';
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, 0.13)`;
+  }
 
   let state = loadState();
   let ui = {
@@ -919,8 +934,10 @@
         return `<span class="rule-badge ${met ? 'met' : ''}">${escapeHtml(r.label)}：${current}${r.target ? ` / ${r.target}` : ''} ${unit} ${met && r.target ? '✓' : ''}</span>`;
       }).join('');
 
-      // Strictly mirror the official REQUIREMENT_CATALOG list (已修 vs 未修)
-      const catalogItems = DATA.REQUIREMENT_CATALOG.filter(cat => cat.program === p.id);
+      // Strictly mirror the official REQUIREMENT_CATALOG list (or customCatalog for added departments)
+      const catalogItems = Array.isArray(p.customCatalog) && p.customCatalog.length
+        ? p.customCatalog
+        : DATA.REQUIREMENT_CATALOG.filter(cat => cat.program === p.id);
       const rows = catalogItems.map(cat => {
         const cleanCat = stripCourseNoise(cat.name);
         // Check if any completed course in this program matches (exact normalized or domain match for 通識)
@@ -1678,6 +1695,17 @@
       }
     }
 
+    // Also match any user-added custom program's official catalog
+    for (const p of state.programs) {
+      if (Array.isArray(p.customCatalog)) {
+        const hit = p.customCatalog.find(c => stripCourseNoise(c.name) === nm);
+        if (hit) pushHit(p.id, hit.group || '必修');
+      }
+      if (p.deptKeyword && dept.includes(p.deptKeyword)) {
+        pushHit(p.id, item.type === '必' ? '必修' : '系開');
+      }
+    }
+
     // Department / attribute match
     if (item.isCoreGe || dept.includes('通識')) {
       pushHit('ge', item.isCoreGe ? '核通' : '通識');
@@ -1715,6 +1743,14 @@
 
     const activeSem = ui.catalogSemester;
     const all = getCatalogCourses(activeSem);
+
+    // Dynamically populate program filter from state.programs
+    const progFilterSel = document.getElementById('catalog-program-filter');
+    if (progFilterSel) {
+      const progOptsHtml = `<option value="">所有學程／要求</option><option value="any_req" ${ui.catalogProgram === 'any_req' ? 'selected' : ''}>★ 所有學程要求課</option>` +
+        state.programs.map(p => `<option value="${escapeHtml(p.id)}" ${ui.catalogProgram === p.id ? 'selected' : ''}>${escapeHtml(p.shortName)}（${escapeHtml(p.name)}）</option>`).join('');
+      if (progFilterSel.innerHTML !== progOptsHtml) progFilterSel.innerHTML = progOptsHtml;
+    }
 
     // Populate department filter dynamically for the selected semester
     const deptSelect = document.getElementById('catalog-dept-filter');
@@ -1901,7 +1937,7 @@
     const progContainer = document.getElementById('course-programs-editor');
     progContainer.innerHTML = state.programs.map(p => {
       const checked = course ? (course.programs || []).includes(p.id) : (ui.programFilter === p.id);
-      const grpOptions = PROGRAM_GROUPS[p.id] || ['必修', '選修'];
+      const grpOptions = getProgramGroups(p.id);
       const currentGrp = course?.groups?.[p.id] || grpOptions[0];
       return `
         <div class="program-check-row">
@@ -1955,17 +1991,65 @@
   }
 
   /* ---------------- Settings Modal ---------------- */
+  function renderSettingsProgramList() {
+    const targetsEl = document.getElementById('settings-program-targets');
+    if (!targetsEl) return;
+    targetsEl.innerHTML = state.programs.map(p => {
+      const locked = p.id === 'ge' || p.id === 'pe';
+      return `
+        <div class="settings-prog-row" data-prog-row="${p.id}">
+          <input type="color" class="color-input" data-prog-color="${p.id}" value="${escapeHtml(p.accent || '#2563eb')}" title="顏色">
+          <input type="text" data-prog-short="${p.id}" value="${escapeHtml(p.shortName)}" placeholder="簡稱" style="width:76px" required>
+          <input type="text" data-prog-name="${p.id}" value="${escapeHtml(p.name)}" placeholder="全稱" style="flex:1;min-width:120px" required>
+          <input type="number" min="0" max="200" data-prog-target="${p.id}" value="${p.targetCredits}" style="width:66px;text-align:right" title="${p.targetType === 'courses' ? '門數' : '學分'}">
+          <span style="font-size:11px;color:var(--text-muted);width:26px">${p.targetType === 'courses' ? '門' : '學分'}</span>
+          ${locked
+            ? `<span style="width:36px;text-align:center;font-size:11px;color:var(--text-soft)">預設</span>`
+            : `<button type="button" class="timeslot-remove" data-remove-prog="${p.id}" title="移除此學程">移除</button>`}
+        </div>
+      `;
+    }).join('');
+
+    targetsEl.querySelectorAll('[data-remove-prog]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.removeProg;
+        const target = getProgram(pid);
+        if (!target) return;
+        if (!confirm(`確定要移除「${target.name}」嗎？既有課程仍會保留，只會取消此學程標籤。`)) return;
+        ui.undoSnapshot = deepClone(state);
+        state.programs = state.programs.filter(p => p.id !== pid);
+        for (const c of state.courses) {
+          if (Array.isArray(c.programs)) c.programs = c.programs.filter(x => x !== pid);
+          if (c.groups) delete c.groups[pid];
+        }
+        if (ui.programFilter === pid) ui.programFilter = 'all';
+        if (ui.checklistProgram === pid) ui.checklistProgram = 'all';
+        if (ui.catalogProgram === pid) ui.catalogProgram = '';
+        saveState();
+        renderSettingsProgramList();
+        renderAll();
+        showToast(`已移除「${target.shortName}」`, true);
+      });
+    });
+  }
+
   function openSettingsModal() {
     document.getElementById('setting-grad-target').value = state.settings.graduationTarget;
     document.getElementById('setting-include-pe').checked = !!state.settings.includePeInTotal;
 
-    const targetsEl = document.getElementById('settings-program-targets');
-    targetsEl.innerHTML = state.programs.map(p => `
-      <div class="settings-target-row">
-        <span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:${p.accent}"></span>${escapeHtml(p.shortName)}${p.targetType === 'courses' ? ' (門)' : ''}</span>
-        <input type="number" min="0" max="200" data-prog-target="${p.id}" value="${p.targetCredits}">
-      </div>
-    `).join('');
+    renderSettingsProgramList();
+
+    // Populate 50-dept quick import dropdown
+    const deptSel = document.getElementById('new-prog-from-dept');
+    if (deptSel && window.NCCU_ALL_REQUIRED_115?.departments) {
+      deptSel.innerHTML = `<option value="">（選填）從全校 50 系必修表快速帶入...</option>` +
+        window.NCCU_ALL_REQUIRED_115.departments.map(d =>
+          `<option value="${escapeHtml(d.department)}">${escapeHtml(d.college)}｜${escapeHtml(d.department)}（必修 ${d.requiredCredits ?? '—'} 學分）</option>`
+        ).join('');
+    }
+    document.getElementById('new-prog-name').value = '';
+    document.getElementById('new-prog-short').value = '';
+    document.getElementById('new-prog-target').value = '20';
 
     const exEl = document.getElementById('settings-semester-exchange');
     exEl.innerHTML = state.semesters.map(s => `
@@ -2055,7 +2139,7 @@
 
       const pillsHtml = state.programs.map(p => {
         const active = progs.includes(p.id);
-        const grpOpts = PROGRAM_GROUPS[p.id] || ['必修', '選修'];
+        const grpOpts = getProgramGroups(p.id);
         const curGrp = c.groups?.[p.id] || grpOpts[0];
         return `
           <span class="map-pill-wrap ${active ? 'active' : ''}" style="--pill-color:${p.color};--pill-bg:${p.softBg}">
@@ -2109,7 +2193,7 @@
           delete c.groups[pid];
         } else {
           c.programs.push(pid);
-          c.groups[pid] = (PROGRAM_GROUPS[pid] || ['必修'])[0];
+          c.groups[pid] = getProgramGroups(pid)[0];
         }
         saveState();
         renderAll();
@@ -2144,7 +2228,13 @@
   }
 
   /* ---------------- Render All & Init ---------------- */
+  function renderHeaderSubtitle() {
+    const el = document.getElementById('header-subtitle');
+    if (el) el.textContent = state.programs.map(p => p.shortName).join('・');
+  }
+
   function renderAll() {
+    renderHeaderSubtitle();
     renderSummaryStrip();
     renderMultiView();
     renderSingleView();
@@ -2489,14 +2579,109 @@
       showToast(`已刪除「${target.name}」`, true);
     });
 
+    // Quick import from 50-dept dropdown when adding a new program
+    const newProgDeptSel = document.getElementById('new-prog-from-dept');
+    const newProgRoleSel = document.getElementById('new-prog-role');
+    const fillNewProgFromDept = () => {
+      const deptName = newProgDeptSel?.value;
+      if (!deptName || !window.NCCU_ALL_REQUIRED_115?.departments) return;
+      const d = window.NCCU_ALL_REQUIRED_115.departments.find(x => x.department === deptName);
+      if (!d) return;
+      const role = newProgRoleSel?.value || '雙主修';
+      const short = deptName.replace(/學系|學士學位學程|學程|系/g, '').slice(0, 4) || deptName.slice(0, 3);
+      document.getElementById('new-prog-name').value = `${deptName}（${role}）`;
+      document.getElementById('new-prog-short').value = short;
+      if (d.requiredCredits) {
+        document.getElementById('new-prog-target').value = role === '輔系' ? Math.min(30, Math.round(d.requiredCredits * 0.5)) : d.requiredCredits;
+      }
+    };
+    newProgDeptSel?.addEventListener('change', fillNewProgFromDept);
+    newProgRoleSel?.addEventListener('change', fillNewProgFromDept);
+
+    document.getElementById('btn-add-program')?.addEventListener('click', () => {
+      const name = document.getElementById('new-prog-name').value.trim();
+      const shortName = document.getElementById('new-prog-short').value.trim() || name.slice(0, 3);
+      const targetCredits = Number(document.getElementById('new-prog-target').value || 20);
+      const accent = document.getElementById('new-prog-color').value || '#7c3aed';
+      if (!name) {
+        showToast('請輸入學程或科系名稱');
+        document.getElementById('new-prog-name').focus();
+        return;
+      }
+
+      const deptName = newProgDeptSel?.value;
+      const deptData = deptName && window.NCCU_ALL_REQUIRED_115?.departments
+        ? window.NCCU_ALL_REQUIRED_115.departments.find(x => x.department === deptName)
+        : null;
+
+      const customCatalog = deptData
+        ? (deptData.courses || []).map(c => ({
+            name: c.name,
+            credits: c.credits,
+            group: c.type || '必修',
+            recommended: (c.recommended || []).join('、') || '彈性',
+            note: [c.recognition, c.requiredCode ? `代碼 ${c.requiredCode}` : '', c.note].filter(Boolean).join('・')
+          }))
+        : null;
+
+      const customGroups = customCatalog
+        ? [...new Set(customCatalog.map(c => c.group).filter(Boolean))]
+        : ['必修', '群修', '選修'];
+
+      const newProg = {
+        id: uid('prog'),
+        name,
+        shortName,
+        color: accent,
+        accent,
+        softBg: hexToSoftBg(accent),
+        targetCredits,
+        targetType: 'credits',
+        description: deptData
+          ? `${deptData.college}・${deptData.applicableYear || ''}${deptData.officePhone ? `・電話 ${deptData.officePhone}` : ''}`
+          : `自訂目標 ${targetCredits} 學分`,
+        rules: [{ label: '總學分', type: 'credits', target: targetCredits }],
+        customGroups,
+        customCatalog,
+        deptKeyword: deptName ? deptName.replace(/學系|學士學位學程/g, '') : ''
+      };
+
+      // Insert before PE so PE stays at the end
+      const peIdx = state.programs.findIndex(p => p.id === 'pe');
+      if (peIdx >= 0) state.programs.splice(peIdx, 0, newProg);
+      else state.programs.push(newProg);
+
+      saveState();
+      renderSettingsProgramList();
+      renderAll();
+
+      document.getElementById('new-prog-name').value = '';
+      document.getElementById('new-prog-short').value = '';
+      if (newProgDeptSel) newProgDeptSel.value = '';
+      showToast(`已新增「${name}」${customCatalog ? `（含 ${customCatalog.length} 門官方必修）` : ''}`);
+    });
+
     // Settings form submit
     document.getElementById('settings-form').addEventListener('submit', (e) => {
       e.preventDefault();
       state.settings.graduationTarget = Number(document.getElementById('setting-grad-target').value || 128);
       state.settings.includePeInTotal = document.getElementById('setting-include-pe').checked;
-      document.querySelectorAll('[data-prog-target]').forEach(inp => {
-        const p = getProgram(inp.dataset.progTarget);
-        if (p) p.targetCredits = Number(inp.value || 0);
+      document.querySelectorAll('[data-prog-row]').forEach(row => {
+        const pid = row.dataset.progRow;
+        const p = getProgram(pid);
+        if (!p) return;
+        const accent = row.querySelector(`[data-prog-color="${pid}"]`)?.value;
+        const shortName = row.querySelector(`[data-prog-short="${pid}"]`)?.value.trim();
+        const name = row.querySelector(`[data-prog-name="${pid}"]`)?.value.trim();
+        const target = Number(row.querySelector(`[data-prog-target="${pid}"]`)?.value || 0);
+        if (accent) {
+          p.accent = accent;
+          p.color = accent;
+          p.softBg = hexToSoftBg(accent);
+        }
+        if (shortName) p.shortName = shortName;
+        if (name) p.name = name;
+        p.targetCredits = target;
       });
       document.querySelectorAll('[data-ex-sem]').forEach(cb => {
         const s = state.semesters.find(x => x.id === cb.dataset.exSem);
