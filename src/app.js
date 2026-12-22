@@ -2035,36 +2035,45 @@
     return hits;
   }
 
+  const NCCU_UNIT_PREFIXES = [
+    ['AI學程', 'AI學程'], ['人智', 'AI學程'], ['人工智慧應用', 'AI學程'],
+    ['創國', '創新國際學院'], ['傳院', '傳播學院'], ['通識', '通識教育中心'],
+    ['體育', '體育室'], ['外文中心', '外文中心'], ['師資培', '師資培育中心'],
+    ['神科', '神經科學研究所'], ['電物', '電子物理學士學位學程'],
+    ['資院', '資訊學院'], ['商院', '商學院'], ['社科院', '社會科學學院'],
+    ['地土', '地政學系'], ['地政', '地政學系'],
+    ['東南', '東南亞語言與文化學士學位學程'],
+    ['阿文', '阿拉伯語文學系'], ['英文', '英國語文學系'], ['日文', '日本語文學系'],
+    ['韓文', '韓國語文學系'], ['俄文', '斯拉夫語文學系'], ['斯語', '斯拉夫語文學系'],
+    ['土文', '土耳其語文學系'], ['歐文', '歐洲語文學系'], ['歐語', '歐洲語文學系'],
+    ['風管', '風險管理與保險學系'], ['財管', '財務管理學系'], ['企管', '企業管理學系'],
+    ['國貿', '國際經營與貿易學系'], ['會計', '會計學系'], ['金融', '金融學系'],
+    ['統計', '統計學系'], ['資管', '資訊管理學系'], ['資科', '資訊科學系'],
+    ['應數', '應用數學系'], ['心理', '心理學系'], ['法律', '法律學系'],
+    ['財政', '財政學系'], ['政治', '政治學系'], ['公行', '公共行政學系'],
+    ['外交', '外交學系'], ['民族', '民族學系'], ['社會', '社會學系'],
+    ['經濟', '經濟學系'], ['中文', '中國文學系'], ['歷史', '歷史學系'],
+    ['哲學', '哲學系'], ['教育', '教育學系'], ['新聞', '新聞學系'],
+    ['廣告', '廣告學系'], ['廣電', '廣播電視學系']
+  ];
+
   function normalizeCatalogUnit(rawDept) {
     const d = String(rawDept || '').trim();
     if (!d) return '';
-    if (d.includes('AI學程') || d.includes('人智') || d.includes('人工智慧應用')) return 'AI學程';
-    if (d.includes('創國')) return '創國學院';
-    if (d.includes('傳院')) return '傳播學院';
-    if (d.includes('通識')) return '通識教育中心';
-    if (d.includes('體育')) return '體育室';
-    if (d.includes('外文中心')) return '外文中心';
-    if (d.includes('神科')) return '神科所';
-    if (d.includes('電物')) return '電物學程';
-    if (d.includes('資院')) return '資訊學院';
-    if (d.includes('商院')) return '商學院';
-
-    // Match against official 50-dept names first for exact 1-to-1 department grouping
-    const majors = window.NCCU_ALL_REQUIRED_115?.departments || [];
-    const stripped = d.split(/[\s/／,，、]/)[0].replace(/[一二三四五六甲乙丙丁AB]+$/g, '');
-    for (const m of majors) {
-      const k = normalizeDeptKey(m.department);
-      if (k && (stripped === k || stripped === `${k}系` || stripped === m.department || d.startsWith(k))) {
-        if (m.department.includes('人工智慧應用')) return 'AI學程';
-        return m.department;
-      }
+    for (const [prefix, unit] of NCCU_UNIT_PREFIXES) {
+      if (d.includes(prefix)) return unit;
     }
 
-    // Fallback: strip trailing year/class markers like 三甲, 一二, 碩一
-    return d
-      .replace(/([一二三四五六][甲乙丙丁]?)+/g, '')
-      .replace(/\s+/g, ' ')
-      .trim() || d;
+    // Take only the FIRST segment before any year/class marker (prevents "阿文阿文阿文")
+    const first = d.split(/[\s/／,，、]/)[0].split(/[一二三四五六甲乙丙丁]/)[0].trim();
+    const majors = window.NCCU_ALL_REQUIRED_115?.departments || [];
+    for (const m of majors) {
+      const k = normalizeDeptKey(m.department);
+      if (k && first && (first === k || first === `${k}系` || first === m.department)) {
+        return m.department.includes('人工智慧應用') ? 'AI學程' : m.department;
+      }
+    }
+    return first || d;
   }
 
   function classifyCatalogItemCollege(item) {
