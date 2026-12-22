@@ -2342,7 +2342,7 @@
     const targetsEl = document.getElementById('settings-program-targets');
     if (!targetsEl) return;
     targetsEl.innerHTML = state.programs.map(p => {
-      const locked = p.id === 'ge' || p.id === 'pe';
+      const locked = p.id === 'ge' || p.id === 'pe' || p.isMajor || p.name.includes('（主修）');
       return `
         <div class="settings-prog-row" data-prog-row="${p.id}">
           <input type="color" class="color-input" data-prog-color="${p.id}" value="${escapeHtml(p.accent || '#2563eb')}" title="顏色">
