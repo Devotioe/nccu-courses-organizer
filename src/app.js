@@ -2035,6 +2035,38 @@
     return hits;
   }
 
+  function normalizeCatalogUnit(rawDept) {
+    const d = String(rawDept || '').trim();
+    if (!d) return '';
+    if (d.includes('AI學程') || d.includes('人智') || d.includes('人工智慧應用')) return 'AI學程';
+    if (d.includes('創國')) return '創國學院';
+    if (d.includes('傳院')) return '傳播學院';
+    if (d.includes('通識')) return '通識教育中心';
+    if (d.includes('體育')) return '體育室';
+    if (d.includes('外文中心')) return '外文中心';
+    if (d.includes('神科')) return '神科所';
+    if (d.includes('電物')) return '電物學程';
+    if (d.includes('資院')) return '資訊學院';
+    if (d.includes('商院')) return '商學院';
+
+    // Match against official 50-dept names first for exact 1-to-1 department grouping
+    const majors = window.NCCU_ALL_REQUIRED_115?.departments || [];
+    const stripped = d.split(/[\s/／,，、]/)[0].replace(/[一二三四五六甲乙丙丁AB]+$/g, '');
+    for (const m of majors) {
+      const k = normalizeDeptKey(m.department);
+      if (k && (stripped === k || stripped === `${k}系` || stripped === m.department || d.startsWith(k))) {
+        if (m.department.includes('人工智慧應用')) return 'AI學程';
+        return m.department;
+      }
+    }
+
+    // Fallback: strip trailing year/class markers like 三甲, 一二, 碩一
+    return d
+      .replace(/([一二三四五六][甲乙丙丁]?)+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim() || d;
+  }
+
   function classifyCatalogItemCollege(item) {
     const dept = String(item.dept || '').trim();
     const name = String(item.name || '');
@@ -2103,16 +2135,16 @@
       if (progFilterSel.innerHTML !== progOptsHtml) progFilterSel.innerHTML = progOptsHtml;
     }
 
-    // 3) Populate department filter cascaded by College + Level
+    // 3) Populate department filter cascaded by College + Level (1 clean entry per department)
     const deptSelect = document.getElementById('catalog-dept-filter');
     if (deptSelect) {
       const counts = new Map();
       for (const item of all) {
         if (ui.catalogLevel && !item.levels.includes(ui.catalogLevel)) continue;
         if (ui.catalogCollege && classifyCatalogItemCollege(item) !== ui.catalogCollege) continue;
-        const d = (item.dept || '').trim();
-        if (!d) continue;
-        counts.set(d, (counts.get(d) || 0) + 1);
+        const unit = normalizeCatalogUnit(item.dept);
+        if (!unit) continue;
+        counts.set(unit, (counts.get(unit) || 0) + 1);
       }
       const sortedDepts = Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0], 'zh-Hant'));
       if (ui.catalogDept && !counts.has(ui.catalogDept)) {
@@ -2151,7 +2183,7 @@
         });
         if (!matchSlot) return false;
       }
-      if (ui.catalogDept && (item.dept || '').trim() !== ui.catalogDept) return false;
+      if (ui.catalogDept && normalizeCatalogUnit(item.dept) !== ui.catalogDept) return false;
       if (ui.catalogProgram) {
         const matches = getCatalogProgramMatches(item);
         if (ui.catalogProgram === 'any_req') {
