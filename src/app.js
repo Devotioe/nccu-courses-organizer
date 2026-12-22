@@ -1818,8 +1818,14 @@
       });
     };
 
-    // 1) Major
-    if (aboutMe.registerMajor) addFromDeptDb(aboutMe.registerMajor, '主修', false);
+    // 1) Major -> set in Profile (replaces existing major instead of duplicating)
+    if (aboutMe.registerMajor) {
+      setProfileMajor(aboutMe.registerMajor);
+      created++;
+    }
+    if (aboutMe.chineseName && !state.settings.profileName) {
+      state.settings.profileName = aboutMe.chineseName;
+    }
     // 2) Double Major
     const dm = aboutMe.registerDoubleMajor || aboutMe.doubleMajor;
     if (dm) addFromDeptDb(dm, '雙主修', false);
@@ -2431,7 +2437,6 @@
     const opts = [];
     if (entry.major) {
       opts.push(`<option value="double">雙主修（必修 ${entry.major.requiredCredits ?? '—'} 學分）</option>`);
-      opts.push(`<option value="major">主修（必修 ${entry.major.requiredCredits ?? '—'} 學分）</option>`);
     }
     entry.minors.forEach((m, idx) => {
       const trackLabel = m.track ? `・${m.track}` : '';
@@ -2442,9 +2447,85 @@
     roleSel.disabled = opts.length === 0;
   }
 
+  function setProfileMajor(deptName) {
+    const cleaned = String(deptName || '').replace(/[（(][^）)]*[）)]/g, '').trim();
+    if (!cleaned) return;
+    const key = normalizeDeptKey(cleaned);
+    const majors = window.NCCU_ALL_REQUIRED_115?.departments || [];
+    const deptData = majors.find(d => normalizeDeptKey(d.department) === key) ||
+      majors.find(d => normalizeDeptKey(d.department).includes(key) || key.includes(normalizeDeptKey(d.department)));
+
+    const officialName = deptData ? deptData.department : cleaned;
+    const shortName = officialName.replace(/學系|學士學位學程|學程|系/g, '').slice(0, 4) || officialName.slice(0, 3);
+    const targetCredits = deptData?.requiredCredits ? Number(deptData.requiredCredits) : 57;
+    const customCatalog = deptData
+      ? (deptData.courses || []).map(c => ({
+          name: c.name,
+          credits: c.credits,
+          group: c.type || '必修',
+          recommended: (c.recommended || []).join('、') || '彈性',
+          note: [c.recognition, c.requiredCode ? `代碼 ${c.requiredCode}` : '', c.note].filter(Boolean).join('・')
+        }))
+      : null;
+    const customGroups = customCatalog
+      ? [...new Set(customCatalog.map(c => c.group).filter(Boolean))]
+      : ['必修', '群修', '選修'];
+
+    state.settings.majorDept = officialName;
+    if (deptData?.minGraduationCredits) {
+      state.settings.graduationTarget = Number(deptData.minGraduationCredits);
+    }
+
+    // Update existing major program in-place if present, otherwise insert at index 0
+    const existingMajor = state.programs.find(p => p.isMajor || p.id === 'mis' || p.name.includes('（主修）'));
+    if (existingMajor) {
+      existingMajor.isMajor = true;
+      existingMajor.name = `${officialName}（主修）`;
+      existingMajor.shortName = shortName;
+      existingMajor.targetCredits = targetCredits;
+      existingMajor.description = deptData
+        ? `${deptData.college}・${deptData.applicableYear || ''}${deptData.officePhone ? `・電話 ${deptData.officePhone}` : ''}`
+        : `主修・目標 ${targetCredits} 學分`;
+      existingMajor.customGroups = customGroups;
+      existingMajor.customCatalog = customCatalog;
+      existingMajor.deptKeyword = key;
+    } else {
+      state.programs.unshift({
+        id: uid('major'),
+        isMajor: true,
+        name: `${officialName}（主修）`,
+        shortName,
+        color: '#0284c7',
+        accent: '#00B0F0',
+        softBg: '#e0f2fe',
+        targetCredits,
+        targetType: 'credits',
+        description: deptData
+          ? `${deptData.college}・${deptData.applicableYear || ''}${deptData.officePhone ? `・電話 ${deptData.officePhone}` : ''}`
+          : `主修・目標 ${targetCredits} 學分`,
+        rules: [{ label: '總學分', type: 'credits', target: targetCredits }],
+        customGroups,
+        customCatalog,
+        deptKeyword: key
+      });
+    }
+  }
+
   function openSettingsModal() {
     document.getElementById('setting-grad-target').value = state.settings.graduationTarget;
     document.getElementById('setting-include-pe').checked = !!state.settings.includePeInTotal;
+
+    // Populate Profile Major selector
+    const profileMajorSel = document.getElementById('profile-major-select');
+    if (profileMajorSel) {
+      const majors = window.NCCU_ALL_REQUIRED_115?.departments || [];
+      const curMajor = state.settings.majorDept ||
+        (state.programs.find(p => p.isMajor || p.id === 'mis' || p.name.includes('（主修）'))?.name.replace(/（主修）/g, '') || '');
+      profileMajorSel.innerHTML = `<option value="">請選擇我的主修科系...</option>` +
+        majors.map(d => `<option value="${escapeHtml(d.department)}" ${normalizeDeptKey(d.department) === normalizeDeptKey(curMajor) ? 'selected' : ''}>${escapeHtml(d.college)}｜${escapeHtml(d.department)}（必修 ${d.requiredCredits ?? '—'} 學分）</option>`).join('');
+    }
+    const profileNameInp = document.getElementById('profile-name-input');
+    if (profileNameInp) profileNameInp.value = state.settings.profileName || '';
 
     renderSettingsProgramList();
     populateNewProgDeptDropdown();
@@ -3327,9 +3408,21 @@
       showToast(`已新增學分學程「${name}」`);
     });
 
+    // Profile major live switch
+    document.getElementById('profile-major-select')?.addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      setProfileMajor(e.target.value);
+      document.getElementById('setting-grad-target').value = state.settings.graduationTarget;
+      saveState();
+      renderSettingsProgramList();
+      renderAll();
+      showToast(`已設定主修為「${e.target.value}」`);
+    });
+
     // Settings form submit
     document.getElementById('settings-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      state.settings.profileName = document.getElementById('profile-name-input')?.value.trim() || '';
       state.settings.graduationTarget = Number(document.getElementById('setting-grad-target').value || 128);
       state.settings.includePeInTotal = document.getElementById('setting-include-pe').checked;
       document.querySelectorAll('[data-prog-row]').forEach(row => {

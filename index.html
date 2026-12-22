@@ -308,6 +308,16 @@
         <button class="modal-close" data-close="settings-modal" aria-label="關閉">&times;</button>
       </div>
       <form id="settings-form" class="modal-body">
+        <div class="add-prog-box" style="background:var(--surface-subtle);border-color:var(--border-strong)">
+          <div class="add-prog-title" style="color:var(--text)">個人 Profile（我的主修）</div>
+          <div class="add-prog-row">
+            <select id="profile-major-select" class="filter-select" style="flex:1.6;min-width:190px;font-weight:700">
+              <option value="">請選擇我的主修科系...</option>
+            </select>
+            <input type="text" id="profile-name-input" placeholder="姓名／暱稱（選填）" style="flex:1;min-width:110px">
+          </div>
+        </div>
+
         <div class="form-grid-2">
           <label class="field">
             <span>畢業總學分門檻</span>
@@ -320,12 +330,12 @@
         </div>
 
         <div class="field">
-          <span>我的主修／雙主修／輔系／學分學程（可改名、改色、改目標或移除）</span>
+          <span>目前追蹤之學程／主修／雙輔（可改色、改簡稱、改門檻或移除）</span>
           <div id="settings-program-targets" class="settings-prog-list"></div>
         </div>
 
         <div class="add-prog-box">
-          <div class="add-prog-title">+ 新增主修 / 雙主修 / 輔系（先選科系）</div>
+          <div class="add-prog-title">+ 新增雙主修 / 輔系（先選科系）</div>
           <div class="add-prog-row">
             <select id="new-prog-from-dept" class="filter-select" style="flex:1.4;min-width:180px">
               <option value="">請先選擇科系...</option>
