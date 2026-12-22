@@ -115,54 +115,83 @@
         <div id="checklist-content" class="checklist-content"></div>
       </section>
 
-      <!-- View 4: Multi-semester Course Catalog Search -->
+      <!-- View 4: Converged NCCU qrysub-style Course Catalog Search -->
       <section id="view-catalog" class="view-section">
-        <div class="view-toolbar">
-          <div class="catalog-filters">
-            <select id="catalog-semester-select" class="filter-select" aria-label="選擇開課學期" style="font-weight:700"></select>
-            <select id="catalog-program-filter" class="filter-select" aria-label="篩選學程或要求">
-              <option value="">所有學程／要求</option>
-              <option value="any_req">★ 所有學程要求課</option>
-              <option value="mis">資管（主修）</option>
-              <option value="ge">通識</option>
-              <option value="ai">人智應學程</option>
-              <option value="psy">心理輔系</option>
-              <option value="neuro">腦科學程</option>
-              <option value="pe">體育</option>
-            </select>
-            <select id="catalog-dept-filter" class="filter-select" aria-label="篩選開課科系" style="max-width:160px">
-              <option value="">所有開課科系</option>
-            </select>
-            <label class="search-wrap">
-              <input type="search" id="catalog-search" placeholder="搜尋課名、老師、系所、科目代號..." style="width:250px">
-            </select>
-            <select id="catalog-day-filter" class="filter-select" aria-label="篩選星期">
-              <option value="">所有星期</option>
-              <option value="一">星期一</option>
-              <option value="二">星期二</option>
-              <option value="三">星期三</option>
-              <option value="四">星期四</option>
-              <option value="五">星期五</option>
-            </select>
-            <label class="toggle-chip"><input type="checkbox" id="catalog-undergrad-only" checked>大學部</label>
-            <label class="toggle-chip"><input type="checkbox" id="catalog-core-only">核心通識</label>
-            <label class="toggle-chip"><input type="checkbox" id="catalog-eng-only">全英語</label>
-            <label class="toggle-chip"><input type="checkbox" id="catalog-hide-conflict">隱藏衝堂</label>
+        <div class="qrysub-bar">
+          <div class="qrysub-main-row">
+            <select id="catalog-semester-select" class="filter-select" aria-label="選擇學年期" style="font-weight:700"></select>
+            <div class="qrysub-kw-group">
+              <select id="catalog-search-scope" class="filter-select" aria-label="查詢範圍" style="width:92px">
+                <option value="all">全文</option>
+                <option value="name">科目名稱</option>
+              </select>
+              <input type="search" id="catalog-search" placeholder="請輸入關鍵字（課名、老師、系所或代碼）..." style="flex:1;min-width:200px">
+            </div>
+            <button type="button" id="btn-catalog-advanced" class="btn btn-outline">進階查詢 ▾</button>
+            <span id="catalog-count-label" class="hint-text" style="margin-left:auto"></span>
           </div>
-          <div class="toolbar-right">
-            <span id="catalog-count-label" class="hint-text"></span>
+
+          <div id="catalog-advanced-panel" class="qrysub-adv-panel hidden">
+            <div class="qrysub-adv-row">
+              <span class="qrysub-adv-label">授課語言</span>
+              <div class="qrysub-checks">
+                <label class="toggle-chip"><input type="checkbox" name="cat-lang" value="zh">中文</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-lang" value="en">英語</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-lang" value="other">其他外語</label>
+              </div>
+            </div>
+            <div class="qrysub-adv-row">
+              <span class="qrysub-adv-label">上課星期</span>
+              <div class="qrysub-checks">
+                <label class="toggle-chip"><input type="checkbox" name="cat-day" value="一">一</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-day" value="二">二</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-day" value="三">三</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-day" value="四">四</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-day" value="五">五</label>
+              </div>
+            </div>
+            <div class="qrysub-adv-row">
+              <span class="qrysub-adv-label">上課時段</span>
+              <div class="qrysub-checks">
+                <label class="toggle-chip"><input type="checkbox" name="cat-slot" value="morning">早上 (1–4)</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-slot" value="noon">中午 (C–D)</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-slot" value="afternoon">下午 (5–8)</label>
+                <label class="toggle-chip"><input type="checkbox" name="cat-slot" value="evening">晚上 (E–H)</label>
+              </div>
+            </div>
+            <div class="qrysub-adv-row">
+              <span class="qrysub-adv-label">開課單位</span>
+              <div class="qrysub-checks">
+                <select id="catalog-dept-filter" class="filter-select" aria-label="篩選開課單位" style="max-width:220px">
+                  <option value="">全部開課單位</option>
+                </select>
+                <select id="catalog-program-filter" class="filter-select" aria-label="篩選我的學程" style="max-width:220px">
+                  <option value="">所有學程／要求</option>
+                </select>
+              </div>
+            </div>
+            <div class="qrysub-adv-row">
+              <span class="qrysub-adv-label">其他條件</span>
+              <div class="qrysub-checks">
+                <label class="toggle-chip"><input type="checkbox" id="catalog-undergrad-only" checked>大學部</label>
+                <label class="toggle-chip"><input type="checkbox" id="catalog-core-only">核心通識</label>
+                <label class="toggle-chip"><input type="checkbox" id="catalog-hide-conflict">隱藏衝堂</label>
+                <button type="button" id="btn-catalog-clear" class="btn-link">清除條件</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="catalog-table-wrap">
           <table class="catalog-table">
             <thead>
               <tr>
-                <th>科目代號</th>
-                <th>課程名稱 / 系級</th>
+                <th>科目代碼</th>
+                <th>科目名稱</th>
+                <th>教師姓名</th>
                 <th>學分</th>
-                <th>教師</th>
-                <th>時間 / 地點</th>
-                <th>狀態</th>
+                <th>上課時間 / 地點</th>
+                <th>開課單位 / 學制</th>
+                <th>備註</th>
                 <th>操作</th>
               </tr>
             </thead>

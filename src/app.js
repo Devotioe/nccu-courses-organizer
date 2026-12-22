@@ -42,11 +42,14 @@
     catalogProgram: '',
     catalogDept: '',
     catalogSearch: '',
-    catalogDay: '',
+    catalogSearchScope: 'all',
+    catalogLangs: [],
+    catalogDays: [],
+    catalogSlots: [],
     catalogUndergradOnly: true,
     catalogCoreOnly: false,
-    catalogEngOnly: false,
     catalogHideConflict: false,
+    catalogAdvOpen: false,
     catalogLimit: 60,
     rulesAiSearch: '',
     rulesAiGroup: '',
@@ -2083,8 +2086,25 @@
     let filtered = all.filter(item => {
       if (ui.catalogUndergradOnly && !item.levels.includes('學')) return false;
       if (ui.catalogCoreOnly && !item.isCoreGe) return false;
-      if (ui.catalogEngOnly && !item.lang.includes('英')) return false;
-      if (ui.catalogDay && !item.timeRaw.includes(ui.catalogDay)) return false;
+      if (ui.catalogLangs.length) {
+        const lang = item.lang || '';
+        const isZh = lang.includes('中');
+        const isEn = lang.includes('英');
+        const ok = ui.catalogLangs.some(l => (l === 'zh' && isZh) || (l === 'en' && isEn) || (l === 'other' && !isZh && !isEn));
+        if (!ok) return false;
+      }
+      if (ui.catalogDays.length && !ui.catalogDays.some(d => (item.timeRaw || '').includes(d))) return false;
+      if (ui.catalogSlots.length) {
+        const raw = item.timeRaw || '';
+        const matchSlot = ui.catalogSlots.some(sl => {
+          if (sl === 'morning') return /[1234]/.test(raw);
+          if (sl === 'noon') return /[CD]/.test(raw);
+          if (sl === 'afternoon') return /[5678]/.test(raw);
+          if (sl === 'evening') return /[EFGH]/.test(raw);
+          return false;
+        });
+        if (!matchSlot) return false;
+      }
       if (ui.catalogDept && (item.dept || '').trim() !== ui.catalogDept) return false;
       if (ui.catalogProgram) {
         const matches = getCatalogProgramMatches(item);
@@ -2095,7 +2115,9 @@
         }
       }
       if (q) {
-        const hay = `${item.code} ${item.name} ${item.enName} ${item.teacher} ${item.dept} ${item.note}`.toLowerCase();
+        const hay = ui.catalogSearchScope === 'name'
+          ? `${item.name} ${item.enName}`.toLowerCase()
+          : `${item.code} ${item.name} ${item.enName} ${item.teacher} ${item.dept} ${item.note}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (ui.catalogHideConflict && catalogItemConflicts(item, occupied)) return false;
@@ -2121,16 +2143,11 @@
         return `<span class="prog-tag" style="background:${p.softBg};color:${p.color};margin-left:4px">${escapeHtml(p.shortName)}${m.group ? `·${escapeHtml(m.group)}` : ''}</span>`;
       }).join('');
 
-      let statusHtml = '';
-      if (exactMatch) statusHtml += `<span class="cat-badge added">已排入</span>`;
-      else if (isConflict) statusHtml += `<span class="cat-badge conflict">衝堂</span>`;
-      else statusHtml += `<span style="color:var(--text-soft);font-size:11.5px">可選</span>`;
-
       let actionHtml = '';
       if (exactMatch) {
-        actionHtml = `<button type="button" class="btn-link" data-edit-existing="${exactMatch.id}">編輯</button>`;
+        actionHtml = `<span class="cat-badge added" style="margin:0 4px 0 0">已排入</span><button type="button" class="btn-link" data-edit-existing="${exactMatch.id}">編輯</button>`;
       } else {
-        actionHtml = `<button type="button" class="btn-link" data-add-cat-code="${escapeHtml(item.code)}">+ 加入 ${escapeHtml(activeSem)}</button>`;
+        actionHtml = `${isConflict ? '<span class="cat-badge conflict" style="margin:0 4px 0 0">衝堂</span>' : ''}<button type="button" class="btn-link" data-add-cat-code="${escapeHtml(item.code)}">+ 加入</button>`;
         if (nameMatch) {
           actionHtml += `<div style="margin-top:2px"><button type="button" class="btn-link" style="color:#0369a1" data-fill-existing="${nameMatch.id}" data-fill-code="${escapeHtml(item.code)}">帶入「${escapeHtml(nameMatch.name)}」</button></div>`;
         }
@@ -2144,20 +2161,19 @@
             ${item.isCoreGe ? '<span class="cat-badge core">核通</span>' : ''}
             ${item.lang.includes('英') ? '<span class="cat-badge eng">英</span>' : ''}
             ${progTags}
-            <div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(item.dept)} · ${escapeHtml(item.type)}${item.levels ? ` · ${escapeHtml(item.levels)}` : ''}</div>
-            ${item.note ? `<div style="font-size:11px;color:#64748b;margin-top:2px">${escapeHtml(item.note.slice(0, 80))}${item.note.length > 80 ? '…' : ''}</div>` : ''}
           </td>
-          <td>${item.credits}</td>
           <td>${escapeHtml(item.teacher || '—')}</td>
+          <td>${item.credits}</td>
           <td>
             <strong>${escapeHtml(item.timeRaw || '未定')}</strong>
             <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(item.room || '')}</div>
           </td>
-          <td>${statusHtml}</td>
-          <td>${actionHtml}</td>
+          <td style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(item.dept)}<br>${escapeHtml(item.type)}${item.levels ? ` · ${escapeHtml(item.levels)}` : ''}</td>
+          <td style="font-size:11px;color:var(--text-muted);max-width:200px">${item.note ? `${escapeHtml(item.note.slice(0, 70))}${item.note.length > 70 ? '…' : ''}` : '—'}</td>
+          <td style="white-space:nowrap">${actionHtml}</td>
         </tr>
       `;
-    }).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px">找不到符合條件的 ${escapeHtml(activeSem)} 課程</td></tr>`;
+    }).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:24px">找不到符合條件的 ${escapeHtml(activeSem)} 課程</td></tr>`;
 
     const moreWrap = document.getElementById('catalog-more-wrap');
     moreWrap.classList.toggle('hidden', filtered.length <= ui.catalogLimit);
@@ -3105,13 +3121,36 @@
       ui.catalogDept = e.target.value;
       resetAndRenderCatalog();
     });
+    document.getElementById('catalog-search-scope')?.addEventListener('change', (e) => {
+      ui.catalogSearchScope = e.target.value;
+      resetAndRenderCatalog();
+    });
     document.getElementById('catalog-search').addEventListener('input', (e) => {
       ui.catalogSearch = e.target.value.trim();
       resetAndRenderCatalog();
     });
-    document.getElementById('catalog-day-filter').addEventListener('change', (e) => {
-      ui.catalogDay = e.target.value;
-      resetAndRenderCatalog();
+    document.getElementById('btn-catalog-advanced')?.addEventListener('click', (e) => {
+      ui.catalogAdvOpen = !ui.catalogAdvOpen;
+      document.getElementById('catalog-advanced-panel')?.classList.toggle('hidden', !ui.catalogAdvOpen);
+      e.target.textContent = ui.catalogAdvOpen ? '簡易查詢 ▴' : '進階查詢 ▾';
+    });
+    document.querySelectorAll('input[name="cat-lang"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        ui.catalogLangs = [...document.querySelectorAll('input[name="cat-lang"]:checked')].map(x => x.value);
+        resetAndRenderCatalog();
+      });
+    });
+    document.querySelectorAll('input[name="cat-day"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        ui.catalogDays = [...document.querySelectorAll('input[name="cat-day"]:checked')].map(x => x.value);
+        resetAndRenderCatalog();
+      });
+    });
+    document.querySelectorAll('input[name="cat-slot"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        ui.catalogSlots = [...document.querySelectorAll('input[name="cat-slot"]:checked')].map(x => x.value);
+        resetAndRenderCatalog();
+      });
     });
     document.getElementById('catalog-undergrad-only').addEventListener('change', (e) => {
       ui.catalogUndergradOnly = e.target.checked;
@@ -3121,12 +3160,25 @@
       ui.catalogCoreOnly = e.target.checked;
       resetAndRenderCatalog();
     });
-    document.getElementById('catalog-eng-only').addEventListener('change', (e) => {
-      ui.catalogEngOnly = e.target.checked;
-      resetAndRenderCatalog();
-    });
     document.getElementById('catalog-hide-conflict').addEventListener('change', (e) => {
       ui.catalogHideConflict = e.target.checked;
+      resetAndRenderCatalog();
+    });
+    document.getElementById('btn-catalog-clear')?.addEventListener('click', () => {
+      ui.catalogSearch = '';
+      ui.catalogProgram = '';
+      ui.catalogDept = '';
+      ui.catalogLangs = [];
+      ui.catalogDays = [];
+      ui.catalogSlots = [];
+      ui.catalogCoreOnly = false;
+      ui.catalogHideConflict = false;
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('catalog-program-filter').value = '';
+      document.getElementById('catalog-dept-filter').value = '';
+      document.getElementById('catalog-core-only').checked = false;
+      document.getElementById('catalog-hide-conflict').checked = false;
+      document.querySelectorAll('input[name="cat-lang"], input[name="cat-day"], input[name="cat-slot"]').forEach(cb => { cb.checked = false; });
       resetAndRenderCatalog();
     });
     document.getElementById('btn-catalog-more').addEventListener('click', () => {
