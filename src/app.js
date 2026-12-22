@@ -39,6 +39,8 @@
     draggedCourseId: null,
     undoSnapshot: null,
     catalogSemester: '115-2',
+    catalogCollege: '',
+    catalogLevel: '學',
     catalogProgram: '',
     catalogDept: '',
     catalogSearch: '',
@@ -2033,6 +2035,35 @@
     return hits;
   }
 
+  function classifyCatalogItemCollege(item) {
+    const dept = String(item.dept || '').trim();
+    const name = String(item.name || '');
+    if (dept.includes('體育') || dept.includes('軍訓') || dept.includes('國防') || name.includes('體育')) {
+      return '體育／全民國防';
+    }
+    if (item.isCoreGe || dept.includes('通識') || dept.includes('外文中心') || dept.includes('中文') && dept.includes('通') || dept.includes('書院') || dept.includes('學士班') && !dept.includes('學程')) {
+      if (item.isCoreGe || dept.includes('通識') || dept.includes('外文中心') || dept.includes('書院')) {
+        return '整開／通識／校級選修';
+      }
+    }
+    // Match against our 12-college 50-dept index
+    const majors = window.NCCU_ALL_REQUIRED_115?.departments || [];
+    const shortDept = dept.replace(/[一二三四甲乙丙丁碩博專班組]+$/g, '').replace(/系$/, '');
+    for (const d of majors) {
+      const k = normalizeDeptKey(d.department);
+      if (k && (dept.includes(k) || (shortDept.length >= 2 && k.includes(shortDept)))) {
+        return d.college;
+      }
+    }
+    if (dept.includes('商院') || dept.includes('企管') || dept.includes('國貿') || dept.includes('會計') || dept.includes('金融') || dept.includes('財管') || dept.includes('風管') || dept.includes('統計') || dept.includes('資管')) return '商學院';
+    if (dept.includes('AI') || dept.includes('資科') || dept.includes('資訊') || dept.includes('資院') || dept.includes('數位')) return '資訊學院';
+    if (dept.includes('心理') || dept.includes('應數') || dept.includes('神科') || dept.includes('電物')) return '理學院';
+    if (dept.includes('法律') || dept.includes('法學院')) return '法學院';
+    if (dept.includes('傳院') || dept.includes('新聞') || dept.includes('廣告') || dept.includes('廣電')) return '傳播學院';
+    if (dept.includes('創國')) return '創新國際學院';
+    return '整開／通識／校級選修';
+  }
+
   /* ---------------- View 4: Multi-semester Course Catalog Search ---------------- */
   function renderCatalogView() {
     const avail = getAvailableCatalogSemesters();
@@ -2051,20 +2082,34 @@
     const activeSem = ui.catalogSemester;
     const all = getCatalogCourses(activeSem);
 
-    // Dynamically populate program filter from state.programs
+    // 1) Populate College / Category dropdown
+    const collegeSel = document.getElementById('catalog-college-filter');
+    const collegeOrder = [
+      '整開／通識／校級選修', '體育／全民國防',
+      '文學院', '社會科學學院', '商學院', '傳播學院', '外國語文學院',
+      '法學院', '理學院', '國際事務學院', '教育學院', '創新國際學院', '資訊學院', 'X實驗學院'
+    ];
+    if (collegeSel) {
+      const colHtml = `<option value="">全部學院／分類</option>` +
+        collegeOrder.map(c => `<option value="${escapeHtml(c)}" ${ui.catalogCollege === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+      if (collegeSel.innerHTML !== colHtml) collegeSel.innerHTML = colHtml;
+    }
+
+    // 2) Dynamically populate program filter from state.programs
     const progFilterSel = document.getElementById('catalog-program-filter');
     if (progFilterSel) {
-      const progOptsHtml = `<option value="">所有學程／要求</option><option value="any_req" ${ui.catalogProgram === 'any_req' ? 'selected' : ''}>★ 所有學程要求課</option>` +
+      const progOptsHtml = `<option value="">我的學程／要求</option><option value="any_req" ${ui.catalogProgram === 'any_req' ? 'selected' : ''}>★ 所有學程要求課</option>` +
         state.programs.map(p => `<option value="${escapeHtml(p.id)}" ${ui.catalogProgram === p.id ? 'selected' : ''}>${escapeHtml(p.shortName)}（${escapeHtml(p.name)}）</option>`).join('');
       if (progFilterSel.innerHTML !== progOptsHtml) progFilterSel.innerHTML = progOptsHtml;
     }
 
-    // Populate department filter dynamically for the selected semester
+    // 3) Populate department filter cascaded by College + Level
     const deptSelect = document.getElementById('catalog-dept-filter');
     if (deptSelect) {
       const counts = new Map();
       for (const item of all) {
-        if (ui.catalogUndergradOnly && !item.levels.includes('學')) continue;
+        if (ui.catalogLevel && !item.levels.includes(ui.catalogLevel)) continue;
+        if (ui.catalogCollege && classifyCatalogItemCollege(item) !== ui.catalogCollege) continue;
         const d = (item.dept || '').trim();
         if (!d) continue;
         counts.set(d, (counts.get(d) || 0) + 1);
@@ -2073,7 +2118,7 @@
       if (ui.catalogDept && !counts.has(ui.catalogDept)) {
         ui.catalogDept = '';
       }
-      const deptHtml = `<option value="">所有開課科系</option>` + sortedDepts.map(
+      const deptHtml = `<option value="">全部開課單位 (${sortedDepts.length})</option>` + sortedDepts.map(
         ([d, n]) => `<option value="${escapeHtml(d)}" ${ui.catalogDept === d ? 'selected' : ''}>${escapeHtml(d)} (${n})</option>`
       ).join('');
       if (deptSelect.innerHTML !== deptHtml) deptSelect.innerHTML = deptHtml;
@@ -2084,7 +2129,8 @@
     const semCourses = state.courses.filter(c => c.semester === activeSem);
 
     let filtered = all.filter(item => {
-      if (ui.catalogUndergradOnly && !item.levels.includes('學')) return false;
+      if (ui.catalogLevel && !item.levels.includes(ui.catalogLevel)) return false;
+      if (ui.catalogCollege && classifyCatalogItemCollege(item) !== ui.catalogCollege) return false;
       if (ui.catalogCoreOnly && !item.isCoreGe) return false;
       if (ui.catalogLangs.length) {
         const lang = item.lang || '';
@@ -3113,6 +3159,16 @@
       ui.catalogSemester = e.target.value;
       resetAndRenderCatalog();
     });
+    document.getElementById('catalog-college-filter')?.addEventListener('change', (e) => {
+      ui.catalogCollege = e.target.value;
+      ui.catalogDept = '';
+      resetAndRenderCatalog();
+    });
+    document.getElementById('catalog-level-filter')?.addEventListener('change', (e) => {
+      ui.catalogLevel = e.target.value;
+      ui.catalogDept = '';
+      resetAndRenderCatalog();
+    });
     document.getElementById('catalog-program-filter').addEventListener('change', (e) => {
       ui.catalogProgram = e.target.value;
       resetAndRenderCatalog();
@@ -3152,10 +3208,6 @@
         resetAndRenderCatalog();
       });
     });
-    document.getElementById('catalog-undergrad-only').addEventListener('change', (e) => {
-      ui.catalogUndergradOnly = e.target.checked;
-      resetAndRenderCatalog();
-    });
     document.getElementById('catalog-core-only').addEventListener('change', (e) => {
       ui.catalogCoreOnly = e.target.checked;
       resetAndRenderCatalog();
@@ -3166,6 +3218,8 @@
     });
     document.getElementById('btn-catalog-clear')?.addEventListener('click', () => {
       ui.catalogSearch = '';
+      ui.catalogCollege = '';
+      ui.catalogLevel = '學';
       ui.catalogProgram = '';
       ui.catalogDept = '';
       ui.catalogLangs = [];
@@ -3174,6 +3228,8 @@
       ui.catalogCoreOnly = false;
       ui.catalogHideConflict = false;
       document.getElementById('catalog-search').value = '';
+      if (document.getElementById('catalog-college-filter')) document.getElementById('catalog-college-filter').value = '';
+      if (document.getElementById('catalog-level-filter')) document.getElementById('catalog-level-filter').value = '學';
       document.getElementById('catalog-program-filter').value = '';
       document.getElementById('catalog-dept-filter').value = '';
       document.getElementById('catalog-core-only').checked = false;
