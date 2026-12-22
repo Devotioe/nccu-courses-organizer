@@ -3042,12 +3042,12 @@
 
     // Reset
     document.getElementById('btn-reset').addEventListener('click', () => {
-      if (!confirm('確定要重置回原始 Excel 試算表資料嗎？（可立即按復原）')) return;
+      if (!confirm('確定要清空所有課程並重置回初始空白狀態嗎？（可立即按復原）')) return;
       ui.undoSnapshot = deepClone(state);
       state = createDefaultState();
       saveState();
       renderAll();
-      showToast('已重置回原始資料', true);
+      showToast('已重置回初始空白狀態', true);
     });
   }
 
