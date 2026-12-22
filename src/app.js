@@ -1065,9 +1065,11 @@
         } else {
           matchedList = completedCourses.filter(c => {
             const cn = stripCourseNoise(c.name);
-            const wt = stripCourseNoise(c.waiveTarget || '');
+            const wtPerProg = stripCourseNoise(c.waiveTargets?.[p.id] || '');
+            const wtLegacy = stripCourseNoise(c.waiveTarget || '');
             return cn === cleanCat ||
-              (wt && wt === cleanCat) ||
+              (wtPerProg && wtPerProg === cleanCat) ||
+              (wtLegacy && wtLegacy === cleanCat) ||
               (cleanCat.length >= 3 && stripCourseSuffix(c.name) === stripCourseSuffix(cat.name));
           });
         }
@@ -2547,18 +2549,40 @@
 
       const pillsHtml = state.programs.map(p => {
         const active = progs.includes(p.id);
-        const grpOpts = getProgramGroups(p.id);
-        const curGrp = c.groups?.[p.id] || grpOpts[0];
+        const catItems = (p.id !== 'ge' && p.id !== 'pe') ? getOfficialCatalogForProgram(p) : [];
+        let dropdownHtml = '';
+        if (active) {
+          if (catItems.length) {
+            const curTarget = c.waiveTargets?.[p.id] || (c.waiveTarget && catItems.some(it => it.name === c.waiveTarget) ? c.waiveTarget : '');
+            const curGrp = c.groups?.[p.id] || getProgramGroups(p.id)[0];
+            const seen = new Set();
+            const courseOpts = catItems.filter(it => {
+              if (!it.name || seen.has(it.name)) return false;
+              seen.add(it.name);
+              return true;
+            }).map(it => `<option value="course:${escapeHtml(it.name)}" ${curTarget === it.name ? 'selected' : ''}>${escapeHtml(it.name)}${it.group ? `（${escapeHtml(it.group)}）` : ''}</option>`).join('');
+            const grpOpts = getProgramGroups(p.id).map(g => `<option value="grp:${escapeHtml(g)}" ${!curTarget && curGrp === g ? 'selected' : ''}>[${escapeHtml(g)}] 自動比對</option>`).join('');
+            dropdownHtml = `
+              <select class="map-grp-select" data-change-target="${p.id}" data-cid="${c.id}" aria-label="${escapeHtml(p.shortName)}對應科目">
+                ${grpOpts}${courseOpts}
+              </select>
+            `;
+          } else {
+            const grpOpts = getProgramGroups(p.id);
+            const curGrp = c.groups?.[p.id] || grpOpts[0];
+            dropdownHtml = `
+              <select class="map-grp-select" data-change-grp="${p.id}" data-cid="${c.id}" aria-label="${escapeHtml(p.shortName)}組別">
+                ${grpOpts.map(g => `<option value="${escapeHtml(g)}" ${curGrp === g ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
+              </select>
+            `;
+          }
+        }
         return `
           <span class="map-pill-wrap ${active ? 'active' : ''}" style="--pill-color:${p.color};--pill-bg:${p.softBg}">
             <button type="button" class="map-pill-btn" data-toggle-prog="${p.id}" data-cid="${c.id}" title="${active ? '點擊取消抵此學程' : '點擊將此課計入該學程'}">
               <span class="dot" style="background:${active ? p.accent : '#cbd5e1'}"></span>${escapeHtml(p.shortName)}
             </button>
-            ${active ? `
-              <select class="map-grp-select" data-change-grp="${p.id}" data-cid="${c.id}" aria-label="${escapeHtml(p.shortName)}組別">
-                ${grpOpts.map(g => `<option value="${escapeHtml(g)}" ${curGrp === g ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
-              </select>
-            ` : ''}
+            ${dropdownHtml}
           </span>
         `;
       }).join('');
@@ -2587,15 +2611,10 @@
             ` : ''}
           </td>
           <td><div class="mapping-pills">${pillsHtml}</div></td>
-          <td>
-            <select class="waive-target-input" data-waive-cid="${c.id}" aria-label="選擇抵免對應科目">
-              ${buildWaiveTargetOptionsHtml(c.waiveTarget || '', progs)}
-            </select>
-          </td>
           <td><button type="button" class="btn-link" data-edit-taken="${c.id}">編輯</button></td>
         </tr>
       `;
-    }).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px">沒有符合條件的已修／抵免課程</td></tr>`;
+    }).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px">沒有符合條件的已修／抵免課程</td></tr>`;
 
     tbody.querySelectorAll('[data-toggle-prog]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2608,9 +2627,33 @@
         if (idx >= 0) {
           c.programs.splice(idx, 1);
           delete c.groups[pid];
+          if (c.waiveTargets) delete c.waiveTargets[pid];
         } else {
           c.programs.push(pid);
           c.groups[pid] = getProgramGroups(pid)[0];
+        }
+        saveState();
+        renderAll();
+      });
+    });
+
+    tbody.querySelectorAll('[data-change-target]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const c = state.courses.find(x => x.id === sel.dataset.cid);
+        const pid = sel.dataset.changeTarget;
+        if (!c) return;
+        if (!c.groups) c.groups = {};
+        if (!c.waiveTargets) c.waiveTargets = {};
+        const val = sel.value;
+        if (val.startsWith('course:')) {
+          const targetName = val.slice(7);
+          c.waiveTargets[pid] = targetName;
+          const p = getProgram(pid);
+          const hit = getOfficialCatalogForProgram(p).find(it => it.name === targetName);
+          if (hit && hit.group) c.groups[pid] = hit.group;
+        } else if (val.startsWith('grp:')) {
+          c.groups[pid] = val.slice(4);
+          delete c.waiveTargets[pid];
         }
         saveState();
         renderAll();
