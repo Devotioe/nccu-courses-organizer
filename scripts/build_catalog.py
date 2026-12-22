@@ -51,6 +51,37 @@ def parse_xlsx(xlsx_path: Path):
             val = v.text or ''
             return sst[int(val)] if t == 's' else val
 
+        # Auto-detect columns from header row (Row 2) so format stays identical across semesters
+        headers = {}
+        if len(rows) > 1:
+            for c in rows[1].findall('s:c', NS):
+                ref = c.attrib.get('r', '')
+                m = re.match(r'[A-Z]+', ref)
+                if m:
+                    headers[m.group(0)] = clean(cell_val(c))
+
+        def find_col(keywords, default_col):
+            for col, text in headers.items():
+                if any(k in text for k in keywords):
+                    return col
+            return default_col
+
+        col_level_b = find_col(['開課學制(學)', 'Level-B'], None)
+        col_level_m = find_col(['開課學制(碩)', 'Level-M'], None)
+        col_level_d = find_col(['開課學制(博)', 'Level-D'], None)
+        col_note = find_col(['科目備註說明', 'Note'], 'S')
+
+        def infer_levels(dept: str) -> str:
+            has_m = '碩' in dept or '所' in dept or 'MBA' in dept.upper() or 'EMBA' in dept.upper()
+            has_d = '博' in dept
+            if has_m and has_d:
+                return '碩博'
+            if has_d:
+                return '博'
+            if has_m:
+                return '碩'
+            return '學'
+
         courses = []
         for r in rows[2:]:
             vals = {}
@@ -76,17 +107,23 @@ def parse_xlsx(xlsx_path: Path):
 
             lang_raw = clean(vals.get('M', ''))
             lang = lang_raw.split('/')[0] if '/' in lang_raw else lang_raw
+            if lang == '土耳':
+                lang = '土耳其文'
 
             core_raw = clean(vals.get('N', ''))
             is_core = core_raw.startswith('是')
 
-            levels = ''
-            if clean(vals.get('O', '')):
-                levels += '學'
-            if clean(vals.get('P', '')):
-                levels += '碩'
-            if clean(vals.get('Q', '')):
-                levels += '博'
+            dept = clean(vals.get('G', ''))
+            if col_level_b or col_level_m or col_level_d:
+                levels = ''
+                if col_level_b and clean(vals.get(col_level_b, '')):
+                    levels += '學'
+                if col_level_m and clean(vals.get(col_level_m, '')):
+                    levels += '碩'
+                if col_level_d and clean(vals.get(col_level_d, '')):
+                    levels += '博'
+            else:
+                levels = infer_levels(dept)
 
             courses.append({
                 'code': code,
@@ -94,14 +131,14 @@ def parse_xlsx(xlsx_path: Path):
                 'enName': clean(vals.get('D', '')),
                 'credits': credits,
                 'teacher': clean(vals.get('E', '')),
-                'dept': clean(vals.get('G', '')),
+                'dept': dept,
                 'timeRaw': clean(vals.get('I', '')),
                 'room': clean(vals.get('K', '')),
                 'type': ctype,
                 'lang': lang,
                 'isCoreGe': is_core,
                 'levels': levels,
-                'note': clean_note(vals.get('S', ''))
+                'note': clean_note(vals.get(col_note, ''))
             })
         return courses
 

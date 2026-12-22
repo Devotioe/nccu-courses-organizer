@@ -1,0 +1,6346 @@
+{
+  "academicYear": "115",
+  "fetchedAt": "2026-12-22",
+  "source": "https://aca.nccu.edu.tw/zh/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE/%E8%AA%B2%E7%A8%8B%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A/%E8%BC%94%E7%B3%BB%E7%A7%91%E7%9B%AE%E8%A1%A8%E6%9F%A5%E8%A9%A22?view=default",
+  "listSource": "https://aca.nccu.edu.tw/zh/輔系科目表查詢/115學年度/115輔系科目一覽表",
+  "usageNotesSource": "https://aca.nccu.edu.tw/download/minor/115/115輔系科目表使用注意事項.pdf",
+  "usageNotes": [
+    "本輔系科目表使用注意事項：",
+    "一、本科目表適用對象為核准自 115 學年度起修讀之各學系輔系生。",
+    "二、修別為「群」之科目，指相對必修，即該科目與其他科目為一群組，應修其中若干科。",
+    "三、各學系接受輔系申請之日期、標準及名額，請注意行事曆、教務處公告或洽各學系。",
+    "四、本校「學生修讀雙主修、輔系辦法」刊載於教務法規內，請詳細閱讀。",
+    "五、輔系課程開課資料、選課方式及有關規定，請上網詳閱每學期課表。"
+  ],
+  "departments": [
+    {
+      "colnum": "1",
+      "college": "文學院",
+      "department": "中文系",
+      "track": null,
+      "title": "政治大學中國文學系輔系科目表",
+      "applicableYear": "適用對象：自 115 學年度起修讀之輔系生，舊生得適用之",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-101.pdf",
+      "sourcePage": 1,
+      "totalCredits": 36,
+      "totalCreditsText": "應修總學分：36學分",
+      "officePhone": "聯絡電話：(02)29393091轉62303",
+      "revisionHistory": [
+        "民國111年9月23日中國文學系系務會議通過"
+      ],
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1、本系輔系群修課程共分三類：【現代文學類：中國現代文學史、中國現代詩選讀、中國現代散文選讀、中國現代小說選讀、中國現代戲劇選讀、修辭學、語言學概論】、【古典文學類：文學概論、古典戲曲選讀、古典小說選讀、詩經、歷代文選及習作】及【思想義理類：論語、孟子、易經（周易）、老子、莊子、國學導讀】，學生應修習至少兩類，每類至少修習一科。",
+        "2、有意擔任國民中學或高中國文教師者，群修課程建議優先修習「語言學概論」及「歷代文選及習作」。",
+        "3、群修課程開課學分，以開課當學年（期）為準。"
+      ],
+      "courses": [
+        {
+          "name": "詩選",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "詩選及習作/3"
+        },
+        {
+          "name": "中國文學史",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "中國思想史",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "中國哲學史/6"
+        },
+        {
+          "name": "文字學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "聲韻學/3"
+        },
+        {
+          "name": "國學導讀",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "語言學概論",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "歷代文選及習作",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "唐宋文選及習作/3"
+        },
+        {
+          "name": "中國現代文學史",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "中國現代詩選讀",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "中國現代散文選讀",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "臺灣文學選讀/3"
+        },
+        {
+          "name": "中國現代小說選讀",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "大陸當代小說選讀/3"
+        },
+        {
+          "name": "中國現代戲劇選讀",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "戲劇與製作/3"
+        },
+        {
+          "name": "文學概論",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "古典戲曲選讀",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "中國戲曲發展史/3"
+        },
+        {
+          "name": "修辭學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "文法學/3"
+        },
+        {
+          "name": "古典小說選讀",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "紅樓夢/3\n話本小說選讀/3"
+        },
+        {
+          "name": "詩經",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "左傳/3\n楚辭/3"
+        },
+        {
+          "name": "論語",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "孟子",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "易經（周易）",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "禮記/3\n學庸/3"
+        },
+        {
+          "name": "老子",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        },
+        {
+          "name": "莊子",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": ""
+        }
+      ]
+    },
+    {
+      "colnum": "1",
+      "college": "文學院",
+      "department": "歷史系",
+      "track": null,
+      "title": "歷史學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-103.pdf",
+      "sourcePage": 1,
+      "totalCredits": 30,
+      "totalCreditsText": "應修總學分：30",
+      "officePhone": "聯絡電話： 62351",
+      "groupRules": [
+        "群：基礎課程：任選至少15 學分",
+        "群：進階課程：任選至少9學分"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1.專史類課程必選6學分。",
+        "2.專題類課程必選3學分。",
+        "3.應於基礎課程、進階課程、總整課程中修滿30學分。"
+      ],
+      "courses": [
+        {
+          "name": "台灣、東亞與世界文明（一）",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "台灣史",
+          "prerequisite": "",
+          "note": "基礎課程：任選至少15 學分"
+        },
+        {
+          "name": "台灣、東亞與世界文明（二）",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "中國通史（上）\n中國通史（下）",
+          "prerequisite": "",
+          "note": "基礎課程：任選至少15 學分"
+        },
+        {
+          "name": "台灣、東亞與世界文明（三）",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "世界通史（上）\n世界通史（下）",
+          "prerequisite": "",
+          "note": "基礎課程：任選至少15 學分"
+        },
+        {
+          "name": "歷史思惟與方法",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "史學導論",
+          "prerequisite": "",
+          "note": "基礎課程：任選至少15 學分"
+        },
+        {
+          "name": "歷史閱讀與書寫",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "史學導論",
+          "prerequisite": "",
+          "note": "基礎課程：任選至少15 學分"
+        },
+        {
+          "name": "史學多元實踐",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "總整課程"
+        },
+        {
+          "name": "專題類",
+          "type": "群",
+          "credits": "2-3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "進階課程：任選至少9學分"
+        },
+        {
+          "name": "專史類",
+          "type": "群",
+          "credits": "2-3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "進階課程：任選至少9學分"
+        }
+      ]
+    },
+    {
+      "colnum": "1",
+      "college": "文學院",
+      "department": "哲學系",
+      "track": null,
+      "title": "哲學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-104.pdf",
+      "sourcePage": 1,
+      "totalCredits": 24,
+      "totalCreditsText": "應修總學分：24",
+      "officePhone": "聯絡電話：62361",
+      "groupRules": [
+        "自由選修 18 學分"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 凡修畢本系開設之必修課程「哲學概論—3 學分」與「邏輯—3 學分」及本系所開之專業課程達 18 學分即可承認其輔系資格，惟全學年課程必須修滿始採計學分。",
+        "2. 「通識課程」不予列入輔系學分計算。"
+      ],
+      "courses": [
+        {
+          "name": "哲學概論",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "邏輯",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "本系所開之課程（整合開課科目及通識課程不含在內）",
+          "type": "",
+          "credits": 18,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "自由選修 18 學分"
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "政治學系",
+      "track": null,
+      "title": "政治學系輔系科目表",
+      "applicableYear": "本表通過後適用對象為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-202.pdf",
+      "sourcePage": 1,
+      "totalCredits": 30,
+      "totalCreditsText": "合計30學分",
+      "officePhone": "聯絡電話： 02-29387057或公分機50772 張詠雯助教",
+      "groupRules": [
+        "2. 群修科目：於三學門中任選兩學門，每學門至少選修6 學分。合計30 學分。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 必修科目：政治學（6 學分）中華民國憲法與政府（6 學分）比較政府與政治（6 學分）三科18 學分；",
+        "2. 群修科目：於三學門中任選兩學門，每學門至少選修6 學分。合計30 學分。",
+        "二、抵免後不足三十學分者，由本系指定其他科目補足之。",
+        "三、公行及外交兩系同學選修本系為輔系者，抵免學分上限為十學分。"
+      ],
+      "courses": [
+        {
+          "name": "政治學",
+          "type": "必",
+          "credits": 6,
+          "category": "",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "中華民國憲法與政府",
+          "type": "必",
+          "credits": 6,
+          "category": "",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "比較政府與政治",
+          "type": "必",
+          "credits": 6,
+          "category": "",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "政黨政治",
+          "type": "群",
+          "credits": 3,
+          "category": "經驗政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "計量分析軟體在社會科學的應用",
+          "type": "群",
+          "credits": 3,
+          "category": "經驗政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "國會與立法行為",
+          "type": "群",
+          "credits": 3,
+          "category": "經驗政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "經驗政治理論",
+          "type": "群",
+          "credits": 3,
+          "category": "經驗政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "選舉與投票行為",
+          "type": "群",
+          "credits": 3,
+          "category": "經驗政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "民意與調查",
+          "type": "群",
+          "credits": 3,
+          "category": "經驗政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "中國政治思想史",
+          "type": "群",
+          "credits": 3,
+          "category": "政治思想與歷史學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "中國政治思想典籍導讀",
+          "type": "群",
+          "credits": 3,
+          "category": "政治思想與歷史學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "西洋政治思想史",
+          "type": "群",
+          "credits": 3,
+          "category": "政治思想與歷史學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "西洋政治思想典籍導讀",
+          "type": "群",
+          "credits": 3,
+          "category": "政治思想與歷史學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "意識型態理論",
+          "type": "群",
+          "credits": 3,
+          "category": "政治思想與歷史學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "自由、人權與市民社會",
+          "type": "群",
+          "credits": 3,
+          "category": "政治思想與歷史學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "中國大陸政府與政治",
+          "type": "群",
+          "credits": 3,
+          "category": "比較政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "兩岸關係概論",
+          "type": "群",
+          "credits": 3,
+          "category": "比較政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "國際關係",
+          "type": "群",
+          "credits": 3,
+          "category": "比較政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "歐陸政府與政治",
+          "type": "群",
+          "credits": 3,
+          "category": "比較政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "拉丁美洲政府與政治",
+          "type": "群",
+          "credits": 3,
+          "category": "比較政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        },
+        {
+          "name": "東亞政府與政治",
+          "type": "群",
+          "credits": 3,
+          "category": "比較政治學門",
+          "separateOffering": false,
+          "followMajor": true
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "社會學系",
+      "track": null,
+      "title": "社會學系輔系科目",
+      "applicableYear": "適用對象：核准為自115學年度起修讀之輔系生",
+      "listNote": "一覽表標示：115.11.17更新",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-204.pdf",
+      "sourcePage": 1,
+      "totalCredits": 23,
+      "totalCreditsText": "應修總學分：23",
+      "officePhone": "聯絡電話：50857分機",
+      "groupRules": [
+        "群：五選二"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "社會統計（一）（二）可以全學年「社會統計」上下學期課程替代。",
+        "社會研究方法（一）（二）可以全學年「社會研究方法」上下學期課程替代。"
+      ],
+      "courses": [
+        {
+          "name": "社會學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "社會統計（一）",
+          "type": "群",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": "五選二"
+        },
+        {
+          "name": "社會學理論（上學期）",
+          "type": "群",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": "五選二"
+        },
+        {
+          "name": "社會學理論（下學期）",
+          "type": "群",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "社會學理論（上）",
+          "note": "五選二"
+        },
+        {
+          "name": "社會研究方法（一）",
+          "type": "群",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": "五選二"
+        },
+        {
+          "name": "社會研究方法（二）",
+          "type": "群",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": "五選二"
+        },
+        {
+          "name": "社會統計（二）",
+          "type": "選",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "社會統計（一）",
+          "note": ""
+        },
+        {
+          "name": "大數據社會分析",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "人口、家庭與空間研究",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "質性研究設計",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "進階質性研究專題",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "進階質性研究方法",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "社會組織",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "新社會思想史",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        },
+        {
+          "name": "區域研究",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "無",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "財政學系",
+      "track": null,
+      "title": "財政學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-205.pdf",
+      "sourcePage": 1,
+      "totalCredits": 21,
+      "totalCreditsText": "應修總學分：21",
+      "officePhone": "聯絡電話：50963",
+      "groupRules": [
+        "群：「所得稅問題」、「稅務會計」及「現代財政理論」需擇一修習。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "依照『國立政治大學學生修讀雙主修、輔系辦法』第六條，如核定抵免後之科目不足輔系就該科目所應修之學分數，則應經由本系指定另修專業科目學分補足之。"
+      ],
+      "courses": [
+        {
+          "name": "財政學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學",
+          "note": ""
+        },
+        {
+          "name": "財產稅理論與制度",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "財政學",
+          "note": ""
+        },
+        {
+          "name": "所得稅理論與制度",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "財政學",
+          "note": ""
+        },
+        {
+          "name": "消費稅理論與制度",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "財政學",
+          "note": ""
+        },
+        {
+          "name": "租稅法（一）",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "財政學",
+          "note": ""
+        },
+        {
+          "name": "所得稅問題",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "「所得稅問題」、「稅務會計」及「現代財政理論」需擇一修習。"
+        },
+        {
+          "name": "稅務會計",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "「所得稅問題」、「稅務會計」及「現代財政理論」需擇一修習。"
+        },
+        {
+          "name": "現代財政理論",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "財政學",
+          "note": "「所得稅問題」、「稅務會計」及「現代財政理論」需擇一修習。"
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "公共行政學系",
+      "track": null,
+      "title": "公共行政學系輔系科目表",
+      "applicableYear": "適用對象：核准為 115 學年度修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-206.pdf",
+      "sourcePage": 1,
+      "totalCredits": 20,
+      "totalCreditsText": "應修總學分：20 學分",
+      "officePhone": "承辦人電話：分機51158",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1、 必修學分數：10 學分。",
+        "2、 選修學分數：10 學分（請自科目表內選修科目中選擇至少10 學分）。",
+        "3、 行政學為基礎科目，請列為最優先修習。"
+      ],
+      "courses": [
+        {
+          "name": "行政學",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "公共政策",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "行政法",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "公共政策新興議題",
+          "type": "選",
+          "credits": 1,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "行政統計學",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "公共行政新興議題",
+          "type": "選",
+          "credits": 1,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "科技與政府",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中華民國憲法",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "比較行政",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "研究設計與方法",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "政府預算與財政",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "政策分析",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "公共人力資源管理",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "全球公共事務治理",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "公共價值與公務倫理",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "公民社會組織與創新",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "地方治理",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "組織理論與管理",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "人工智慧與公共治理",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "地政學系",
+      "track": "土地管理組",
+      "title": "地政學系[土地管理組]輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-207.pdf",
+      "sourcePage": 1,
+      "totalCredits": 31,
+      "totalCreditsText": "應修總學分：31",
+      "officePhone": "聯絡電話： 50642",
+      "groupRules": [
+        "1.除必修12學分外，其餘19學分由群修課程中選擇修習。",
+        "2.輔系科目學分之採認依本校必修科目表使用說明，群修科目為相對必修，故群修科目應全學年修習完畢始能採認為輔系科目，採計全部學分。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1.除必修12學分外，其餘19學分由群修課程中選擇修習。",
+        "2.輔系科目學分之採認依本校必修科目表使用說明，群修科目為相對必修，故群修科目應全學年修習完畢始能採認為輔系科目，採計全部學分。"
+      ],
+      "courses": [
+        {
+          "name": "測量學及實習",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管、土資組為 3 學分課程，每週上課 5 小時。"
+        },
+        {
+          "name": "土地法(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「民法(一)(二)」",
+          "note": ""
+        },
+        {
+          "name": "土地政策",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「土地制度史」",
+          "note": ""
+        },
+        {
+          "name": "民法(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "都市計畫",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組、土資組"
+        },
+        {
+          "name": "不動產概論",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組"
+        },
+        {
+          "name": "民法(二)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組"
+        },
+        {
+          "name": "土地經濟學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組、土資組"
+        },
+        {
+          "name": "土地法(二)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「民法(一)(二)」",
+          "note": "土管組、土資組"
+        },
+        {
+          "name": "不動產經營管理",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組"
+        },
+        {
+          "name": "不動產估價理論",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組"
+        },
+        {
+          "name": "土地登記",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修「民法(一)」、｢土地\n法(一)」",
+          "note": "土管組"
+        },
+        {
+          "name": "土地使用管制",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組"
+        },
+        {
+          "name": "土地行政",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修｢土地法(一)(二)」",
+          "note": "土管組"
+        },
+        {
+          "name": "不動產投資與市場分析",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「不動產財務分\n析」",
+          "note": "土管組"
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "地政學系",
+      "track": "土地資源規劃組",
+      "title": "地政學系[土地資源規劃組]輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-207.pdf",
+      "sourcePage": 2,
+      "totalCredits": 31,
+      "totalCreditsText": "應修總學分：31",
+      "officePhone": "聯絡電話： 50642",
+      "groupRules": [
+        "1.除必修 12學分外，其餘 19學分由群修課程中選擇修習。",
+        "2.輔系科目學分之採認依本校必修科目表使用說明，群修科目為相對必修，故群修科目應全學年修習完畢始能採認為輔系科目，採計全部學分。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1.除必修 12學分外，其餘 19學分由群修課程中選擇修習。",
+        "2.輔系科目學分之採認依本校必修科目表使用說明，群修科目為相對必修，故群修科目應全學年修習完畢始能採認為輔系科目，採計全部學分。"
+      ],
+      "courses": [
+        {
+          "name": "測量學及實習",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管、土資組為 3 學分課程，每週上課 5 小時。"
+        },
+        {
+          "name": "土地法(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「民法(一)(二)」",
+          "note": ""
+        },
+        {
+          "name": "土地政策",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「土地制度史」",
+          "note": ""
+        },
+        {
+          "name": "民法(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "都市計畫",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組、土資組"
+        },
+        {
+          "name": "土地經濟學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土管組、土資組"
+        },
+        {
+          "name": "土地法(二)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「民法(一)(二)」",
+          "note": "土管組、土資組"
+        },
+        {
+          "name": "電腦繪圖與地理資訊系統",
+          "type": "群",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土資組"
+        },
+        {
+          "name": "規劃實務（一）",
+          "type": "群",
+          "credits": 8,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修｢都市計畫」，並建議\n「先修電腦繪圖與地理資\n訊系統」。",
+          "note": "土資組，本科目每週另開 4 小時 0 學分實習課。"
+        },
+        {
+          "name": "規劃實務（二）",
+          "type": "群",
+          "credits": 8,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修｢規劃實務(一)」",
+          "note": "土資組，本科目每週另開 4 小時 0 學分實習課。"
+        },
+        {
+          "name": "都市土地使用計畫",
+          "type": "群",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土資組"
+        },
+        {
+          "name": "都市交通運輸計畫",
+          "type": "群",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土資組"
+        },
+        {
+          "name": "公共設施計畫",
+          "type": "群",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土資組"
+        },
+        {
+          "name": "都市計畫法規",
+          "type": "群",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土資組"
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "地政學系",
+      "track": "土地測量與資訊組",
+      "title": "地政學系[土地測量與資訊組]輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-207.pdf",
+      "sourcePage": 3,
+      "totalCredits": 31,
+      "totalCreditsText": "應修總學分：31",
+      "officePhone": "聯絡電話： 50642",
+      "groupRules": [
+        "1.除必修13學分外，其餘18學分由群修課程中選擇修習。",
+        "2.輔系科目學分之採認依本校必修科目表使用說明，群修科目為相對必修，故群修科目應全學年修習完畢始能採認為輔系科目，採計全部學分。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1.除必修13學分外，其餘18學分由群修課程中選擇修習。",
+        "2.輔系科目學分之採認依本校必修科目表使用說明，群修科目為相對必修，故群修科目應全學年修習完畢始能採認為輔系科目，採計全部學分。"
+      ],
+      "courses": [
+        {
+          "name": "測量學及實習",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組為 4 學分課程，每週上課 6 小時。"
+        },
+        {
+          "name": "土地法(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「民法(一)(二)」",
+          "note": ""
+        },
+        {
+          "name": "土地政策",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「土地制度史」",
+          "note": ""
+        },
+        {
+          "name": "民法(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "測量平差法(一)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "地理資訊科學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "計算機程式設計",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "大地測量學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "測量平差法(二)",
+          "type": "群",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "地圖學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "衛星定位測量",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "空間資料模型",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "建議先修「地理資訊科學」",
+          "note": "土測組"
+        },
+        {
+          "name": "航空攝影測量學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        },
+        {
+          "name": "地籍測量及實習",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修「測量學及實習」",
+          "note": "土測組，本科目為 3 學分課程，但每週上課 5小時。"
+        },
+        {
+          "name": "遙感探測",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "土測組"
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "經濟學系",
+      "track": null,
+      "title": "經濟學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-208.pdf",
+      "sourcePage": 1,
+      "totalCredits": 36,
+      "totalCreditsText": "應修總學分：36 學分",
+      "officePhone": "聯絡電話：51057",
+      "groupRules": [
+        "1. 必修 30 學分；群修 36 學分須至少修習 6 學分(含)以上。",
+        "2. 全學年群修課程，僅修畢上學期或下學期,但成績及格即採計為本系群修學分。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 必修 30 學分；群修 36 學分須至少修習 6 學分(含)以上。",
+        "2. 全學年群修課程，僅修畢上學期或下學期,但成績及格即採計為本系群修學分。",
+        "3. 若欲修習外系或他校(國外)相關替代課程，均須檢附證明並經系主任核可後方能承認其學分。"
+      ],
+      "courses": [
+        {
+          "name": "經濟學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "微積分",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "個體經濟學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "統計學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "統計學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "總體經濟學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "貨幣銀行學",
+          "type": "群",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "經濟數學(一)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "微積分/6",
+          "note": ""
+        },
+        {
+          "name": "經濟思想史",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "計量經濟學(一)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "統計學(一)(二)/6",
+          "note": ""
+        },
+        {
+          "name": "計量經濟學(二)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "計量經濟學(一)/3",
+          "note": ""
+        },
+        {
+          "name": "國際貿易",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "國際金融",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "產業經濟學(一)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "產業經濟學(二)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "勞動經濟學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "環境經濟學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "2",
+      "college": "社會科學學院",
+      "department": "民族學系",
+      "track": null,
+      "title": "民族學系輔系必修科目一覽表",
+      "applicableYear": "適用對象：核准為自115學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-209.pdf",
+      "sourcePage": 1,
+      "totalCredits": 30,
+      "totalCreditsText": "應修總學分：30 學分",
+      "officePhone": "",
+      "groupRules": [
+        "群：應跨類至少選擇2 類",
+        "群：至少選擇一門上下學期完整修習",
+        "選：得修習本系開設必群選修課程"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "（1） 一學年課程需上、下學期皆修畢才承認為本系輔系學分，民族語言課程修滿一學年後，其他民族語言課程則不在此限。",
+        "（2） 民族核心課程之8-9 學分，應於「民族學」、「民族史」、「民族誌」三類群中跨類至少選擇2 類。",
+        "（3） 民族社會文化課程之6 學分，應於「人文與藝術」、「社會與公共治理」、「環境與實作」三類群中跨類至少選擇2 類。"
+      ],
+      "courses": [
+        {
+          "name": "民族學（6）",
+          "type": "必",
+          "credits": 6,
+          "category": "",
+          "subcategory": "",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": ""
+        },
+        {
+          "name": "民族政策（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族核心課程",
+          "subcategory": "",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族語言學概論（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族核心課程",
+          "subcategory": "民族學",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族學研究方法與實作（6）",
+          "type": "群",
+          "credits": 6,
+          "category": "民族核心課程",
+          "subcategory": "民族學",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "中國民族史（I）（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族核心課程",
+          "subcategory": "民族史",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "中國民族史（II）（2）",
+          "type": "群",
+          "credits": 2,
+          "category": "民族核心課程",
+          "subcategory": "民族史",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "台灣民族史（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族核心課程",
+          "subcategory": "民族史",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "台灣民族誌（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族核心課程",
+          "subcategory": "民族誌",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "中國民族誌（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族核心課程",
+          "subcategory": "民族誌",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "世界民族誌（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族核心課程",
+          "subcategory": "民族誌",
+          "groupCredits": "8-9 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "滿語（4）",
+          "type": "群",
+          "credits": 4,
+          "category": "民族語言課程",
+          "subcategory": "",
+          "groupCredits": "4 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "至少選擇一門上下學期完整修習"
+        },
+        {
+          "name": "蒙古語：傳統蒙文（4）",
+          "type": "群",
+          "credits": 4,
+          "category": "民族語言課程",
+          "subcategory": "",
+          "groupCredits": "4 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "至少選擇一門上下學期完整修習"
+        },
+        {
+          "name": "蒙古語：息利爾蒙文（4）",
+          "type": "群",
+          "credits": 4,
+          "category": "民族語言課程",
+          "subcategory": "",
+          "groupCredits": "4 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "至少選擇一門上下學期完整修習"
+        },
+        {
+          "name": "維吾爾語（4）",
+          "type": "群",
+          "credits": 4,
+          "category": "民族語言課程",
+          "subcategory": "",
+          "groupCredits": "4 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "至少選擇一門上下學期完整修習"
+        },
+        {
+          "name": "藏語（4）",
+          "type": "群",
+          "credits": 4,
+          "category": "民族語言課程",
+          "subcategory": "",
+          "groupCredits": "4 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "至少選擇一門上下學期完整修習"
+        },
+        {
+          "name": "台灣原住民語言-泰雅語（4）",
+          "type": "群",
+          "credits": 4,
+          "category": "民族語言課程",
+          "subcategory": "",
+          "groupCredits": "4 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "至少選擇一門上下學期完整修習"
+        },
+        {
+          "name": "台灣原住民語言-賽德克語（4）",
+          "type": "群",
+          "credits": 4,
+          "category": "民族語言課程",
+          "subcategory": "",
+          "groupCredits": "4 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "至少選擇一門上下學期完整修習"
+        },
+        {
+          "name": "民族藝術（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "人文與藝術",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族宗教（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "人文與藝術",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族文學（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "人文與藝術",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族教育（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "社會與公共治理",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族問題（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "社會與公共治理",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "公共人類學（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "社會與公共治理",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族經濟（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "環境與實作",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "民族地理（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "環境與實作",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "進階田野調查課程（3）",
+          "type": "群",
+          "credits": 3,
+          "category": "民族社會文化課程",
+          "subcategory": "環境與實作",
+          "groupCredits": "6 學分",
+          "separateOffering": false,
+          "followMajor": true,
+          "note": "應跨類至少選擇2 類"
+        },
+        {
+          "name": "其他",
+          "type": "選",
+          "credits": null,
+          "category": "",
+          "subcategory": "",
+          "groupCredits": "5-6 學分",
+          "separateOffering": false,
+          "followMajor": false,
+          "note": "得修習本系開設必群選修課程"
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "國際經營與貿易學系",
+      "track": null,
+      "title": "國際經營與貿易學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-301.pdf",
+      "sourcePage": 1,
+      "totalCredits": 45,
+      "totalCreditsText": "應修總學分：45",
+      "officePhone": "聯絡電話： 87006",
+      "contact": "承辦人員：李玉如助教；Email: alicelee@nccu.edu.tw",
+      "revisionHistory": [
+        "115年6月修訂"
+      ],
+      "groupRules": [
+        "1. 應修總學分45學分包含必修30學分及群修15學分。",
+        "2. 群修課需於群A、群B、群C、群D中至少各修習一門課程，共計需修習五門15學分。",
+        "群A至少修一門",
+        "群B 至少修一門",
+        "群C 至少修一門",
+        "群D至少修一門"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 應修總學分45學分包含必修30學分及群修15學分。",
+        "2. 群修課需於群A、群B、群C、群D中至少各修習一門課程，共計需修習五門15學分。",
+        "3. 群修課需修讀國貿系開課，不得至外系修讀。"
+      ],
+      "courses": [
+        {
+          "name": "微積分",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "學年課微積分"
+        },
+        {
+          "name": "經濟學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級會計學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級會計學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "初級會計學(一)/3",
+          "note": ""
+        },
+        {
+          "name": "統計學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "統計學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "統計學(一)/3",
+          "note": ""
+        },
+        {
+          "name": "行銷管理",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "管理學/3 及經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "財務管理",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6 及初級會計學\n(一)(二)/各3",
+          "note": ""
+        },
+        {
+          "name": "國際買賣法",
+          "type": "群 A",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "群A至少修一門"
+        },
+        {
+          "name": "國際經貿法",
+          "type": "群 A",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "群A至少修一門"
+        },
+        {
+          "name": "國際經貿法專題",
+          "type": "群 A",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "群A至少修一門"
+        },
+        {
+          "name": "國貿理論與政策",
+          "type": "群 B",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": "群B 至少修一門"
+        },
+        {
+          "name": "國際金融",
+          "type": "群 B",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "總體經濟學/3",
+          "note": "群B 至少修一門"
+        },
+        {
+          "name": "國際金融專題",
+          "type": "群 B",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "總體經濟學/3",
+          "note": "群B 至少修一門"
+        },
+        {
+          "name": "貿易與投資專題",
+          "type": "群 B",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6",
+          "note": "群B 至少修一門"
+        },
+        {
+          "name": "商業分析",
+          "type": "群 C",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "群C 至少修一門"
+        },
+        {
+          "name": "國際企業管理",
+          "type": "群 C",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "管理學/3",
+          "note": "群C 至少修一門"
+        },
+        {
+          "name": "國際行銷管理",
+          "type": "群 C",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "行銷管理/3",
+          "note": "群C 至少修一門"
+        },
+        {
+          "name": "用 Python 學財務計量",
+          "type": "群 D",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "群D至少修一門"
+        },
+        {
+          "name": "國際財務管理",
+          "type": "群 D",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "財務管理/3",
+          "note": "群D至少修一門"
+        },
+        {
+          "name": "數據化投資分析",
+          "type": "群 D",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "群D至少修一門"
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "金融學系",
+      "track": null,
+      "title": "金融學系輔系科目表",
+      "applicableYear": "適用對象：核准為自115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-302.pdf",
+      "sourcePage": "1-2",
+      "totalCredits": 20,
+      "totalCreditsText": "應修總學分：20",
+      "officePhone": "",
+      "revisionHistory": [
+        "民國106年12月13日系務會議通過",
+        "民國107年3月29日系務會議修正",
+        "民國108年5月30日系務會議語系課程委員會議修正通過",
+        "民國108年6月4日院課程委員會議核備",
+        "民國108年6月26日系務會議修正",
+        "民國108年9月18日雙修輔系討論會議修正",
+        "民國109年5月13日系務會議修正",
+        "民國110年6月8日系務會議修正通過",
+        "民國111年4月8日系務會議核備",
+        "民國112年3月8日系務會議修正",
+        "民國113年4月16日系務會議修正通過",
+        "民國113年5月15日系務會議修正通過",
+        "民國114年5月15系務會議修正通過",
+        "民國114年6月12日系務會議修正通過",
+        "民國114年9月11日系務會議修正通過",
+        "民國115年4月27日系務會議修正通過",
+        "民國115年5月19日系務會議修正通過"
+      ],
+      "groupRules": [
+        "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 依『國立政治大學各學系學生修讀雙主修、輔系辦法』第六條，修讀輔系者應修讀輔系規定之科目學分，且群修課程僅認定本表本系老師所開之課程。",
+        "2. 本系如有新增群修課程，會再公告於本系官網。"
+      ],
+      "courses": [
+        {
+          "name": "貨幣銀行學",
+          "type": "必",
+          "credits": 3,
+          "groupCategory": "",
+          "courseCodes": [],
+          "prerequisite": "經濟學/6",
+          "note": ""
+        },
+        {
+          "name": "投資學",
+          "type": "必",
+          "credits": 3,
+          "groupCategory": "",
+          "courseCodes": [],
+          "prerequisite": "財務管理/3",
+          "note": ""
+        },
+        {
+          "name": "貨幣理論與政策",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "基礎學科領域",
+          "courseCodes": [
+            "302043001"
+          ],
+          "prerequisite": "貨幣銀行學/3",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "總體經濟學",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "基礎學科領域",
+          "courseCodes": [],
+          "prerequisite": "經濟學/6",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "個體經濟學",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "基礎學科領域",
+          "courseCodes": [],
+          "prerequisite": "經濟學/6",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "國際金融",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "基礎學科領域",
+          "courseCodes": [
+            "302037001"
+          ],
+          "prerequisite": "財務管理/3",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "衍生性金融商品",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融市場領域",
+          "courseCodes": [],
+          "prerequisite": "財務管理/3",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "銀行經營管理",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融市場領域",
+          "courseCodes": [
+            "302018001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融機構管理",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融市場領域",
+          "courseCodes": [
+            "302044001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融市場",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融市場領域",
+          "courseCodes": [
+            "302901001"
+          ],
+          "prerequisite": "經濟學/6",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "投資銀行策略與實務",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融市場領域",
+          "courseCodes": [
+            "302809001",
+            "352785001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "投資決策與資產管理",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融市場領域",
+          "courseCodes": [
+            "302774001",
+            "352734001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "ESG/永續金融與商品創新",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融商品及投資領域",
+          "courseCodes": [
+            "352748001"
+          ],
+          "prerequisite": "財務管理/3\n投資學/3",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "ESG/永續金融:責任投資、綠色融資與綠色保險",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融商品及投資領域",
+          "courseCodes": [
+            "302784001"
+          ],
+          "prerequisite": "金融機構管理/3\n財務管理/3\n投資學/3\n(上述備一即可)",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融領域-證券市場",
+          "type": "群",
+          "credits": 2,
+          "groupCategory": "金融商品及投資領域",
+          "courseCodes": [
+            "302773001",
+            "352729001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融領域-證券市場實務",
+          "type": "群",
+          "credits": 2,
+          "groupCategory": "金融商品及投資領域",
+          "courseCodes": [
+            "302771001",
+            "352724001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "固定收益證券",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融商品及投資領域",
+          "courseCodes": [
+            "302900011"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "財務報表分析與評價",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融商品及投資領域",
+          "courseCodes": [
+            "3027670011"
+          ],
+          "prerequisite": "",
+          "note": "1151新開；群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融創新商品與案例分析",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "金融商品及投資領域",
+          "courseCodes": [
+            "(待定)"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融數量",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "數量方法領域",
+          "courseCodes": [
+            "302833011"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "計量經濟學",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "數量方法領域",
+          "courseCodes": [
+            "302926001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "機器學習與財務計量",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "數量方法領域",
+          "courseCodes": [
+            "302783001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融計算程式運用(一)",
+          "type": "群",
+          "credits": 2,
+          "groupCategory": "程式設計領域",
+          "courseCodes": [
+            "302788001",
+            "352751001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融計算程式運用(二)",
+          "type": "群",
+          "credits": 2,
+          "groupCategory": "程式設計領域",
+          "courseCodes": [
+            "302791001",
+            "352753001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "計算機程式設計",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "程式設計領域",
+          "courseCodes": [
+            "302795001"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "代理式金融",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "程式設計領域",
+          "courseCodes": [
+            "(待定)"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "財務賽局",
+          "type": "群",
+          "credits": "2-3",
+          "groupCategory": "其他領域",
+          "courseCodes": [
+            "302826001"
+          ],
+          "prerequisite": "財務管理/3",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        },
+        {
+          "name": "金融法規",
+          "type": "群",
+          "credits": 3,
+          "groupCategory": "其他領域",
+          "courseCodes": [
+            "302032011"
+          ],
+          "prerequisite": "",
+          "note": "群修課程至少修習 14 學分，且每一領域至少修習一門。"
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "會計學系",
+      "track": null,
+      "title": "會計學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-303.pdf",
+      "sourcePage": 1,
+      "totalCredits": 36,
+      "totalCreditsText": "應修總學分：36學分",
+      "officePhone": "",
+      "revisionHistory": [
+        "經 112 學年第 2 學期第 1 次系務會議通過"
+      ],
+      "groupRules": [
+        "1、應修總學分數共計 36學分，含必修21 學分、群修3學分及選修12學分。",
+        "4、群修學分：學生應自表列 5門群修課程中任選 1門，合計3學分。超過部分得計入選修學分。",
+        "群：五選一"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1、應修總學分數共計 36學分，含必修21 學分、群修3學分及選修12學分。",
+        "2、另，包含基礎科目：經濟學、管理學、初級會計學（一）及初級會計學（二）（各一學期，計3學分），共計12學分，不計入應修總學分數。",
+        "3、 必修學分：共計 7門課，合計21學分。",
+        "4、群修學分：學生應自表列 5門群修課程中任選 1門，合計3學分。超過部分得計入選修學分。",
+        "5、選修學分：學生應自本系學士班及碩士班開設課程中，任選4門以上，至少12學分。"
+      ],
+      "courses": [
+        {
+          "name": "經濟學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "個體經濟學/3",
+          "prerequisite": "",
+          "note": "基礎科目"
+        },
+        {
+          "name": "管理學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "基礎科目"
+        },
+        {
+          "name": "初級會計學 (一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "基礎科目"
+        },
+        {
+          "name": "初級會計學 (二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "初級會計學 (一) / 3",
+          "note": "基礎科目"
+        },
+        {
+          "name": "中級會計學 (一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "初級會計學 (二) / 3",
+          "note": ""
+        },
+        {
+          "name": "中級會計學 (二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "中級會計學 (一) / 3",
+          "note": ""
+        },
+        {
+          "name": "成本管理會計(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "初級會計學 (二) / 3",
+          "note": ""
+        },
+        {
+          "name": "成本管理會計(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "成本管理會計(一) / 3",
+          "note": ""
+        },
+        {
+          "name": "稅務法規",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "審計學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "中級會計學 (二) /3",
+          "note": ""
+        },
+        {
+          "name": "審計學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "審計學(一)/3",
+          "note": ""
+        },
+        {
+          "name": "高級會計學(一)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "中級會計學 (二) /3",
+          "note": "五選一"
+        },
+        {
+          "name": "高級會計學(二)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "高級會計學(一) /3",
+          "note": "五選一"
+        },
+        {
+          "name": "會計資訊系統(一)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "初級會計學 (二) / 3",
+          "note": "五選一"
+        },
+        {
+          "name": "中級會計學(三)",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "中級會計學 (二) /3",
+          "note": "五選一"
+        },
+        {
+          "name": "財務報表分析",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "中級會計學 (二) /3",
+          "note": "五選一"
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "統計學系",
+      "track": null,
+      "title": "統計學系輔系科目表",
+      "applicableYear": "適用對象：核准為自115學年度修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-304.pdf",
+      "sourcePage": 1,
+      "totalCredits": 27,
+      "totalCreditsText": "應修總學分：27",
+      "officePhone": "承辦人：統計系許秋燕助教；聯絡分機：89021",
+      "revisionHistory": [
+        "113/1/10修訂"
+      ],
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1. 113學年度起，有關本系「機率論」、「數理統計學(一)」、「數理統計學(二)」修習之規定如下：",
+        "(1)「機率論」、「數理統計學(一)」、「數理統計學(二)」均應先修「微積分」，惟不設定修習及格之檔修。",
+        "(2)本系、輔系及雙主修學生，均應先修習本系所開之「機率論」，無論「機率論」修習通過與否，得修習「數理統計學(一)」、「數理統計學(二)」，惟「數理統計學(一)」、「數理統計學(二)」修習二次未過，第三次起始同意修習開在商院的「數理統計學」。",
+        "(3)「機率論」、「數理統計學(一)」、「數理統計學(二)」未依上開修習順序者，不再同意簽署「學分替代認定單」"
+      ],
+      "courses": [
+        {
+          "name": "統計學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "統計學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "微積分甲",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "全學年微積分/6",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "線性代數",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "機率論",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "微積分甲/6 或全學\n年微積分/6",
+          "note": ""
+        },
+        {
+          "name": "數理統計學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "機率論/3",
+          "note": ""
+        },
+        {
+          "name": "數理統計學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "機率論/3",
+          "note": ""
+        },
+        {
+          "name": "迴歸分析(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "資訊管理學系",
+      "track": null,
+      "title": "資訊管理學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-306.pdf",
+      "sourcePage": 1,
+      "totalCredits": 21,
+      "totalCreditsText": "應修總學分：21",
+      "officePhone": "聯絡電話： 89057",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [],
+      "courses": [
+        {
+          "name": "計算機概論",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "程式設計一",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "程式設計二",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "資訊管理",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "資料庫管理",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "系統分析與設計",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "資料結構",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "企業資料通訊",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "財務管理學系",
+      "track": null,
+      "title": "財務管理學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-307.pdf",
+      "sourcePage": 1,
+      "totalCredits": 21,
+      "totalCreditsText": "應修總學分：21",
+      "officePhone": "聯絡電話： 88592",
+      "contact": "承辦人員：林芳如助教",
+      "groupRules": [
+        "群：12 選5"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1.群修課程需修讀財管系開課，不得至外系修讀。"
+      ],
+      "courses": [
+        {
+          "name": "財務管理",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6、初級會計學\n(一)(二)/6",
+          "note": ""
+        },
+        {
+          "name": "投資學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "經濟學/6、初級會計學\n(一)(二)/6",
+          "note": ""
+        },
+        {
+          "name": "進階財務管理",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "財務管理/3、投資學3",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "衍生性金融商品",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "統計學(一)(二)/6",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "國際財務管理",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "財務管理/3",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "債券市場",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "微積分/6、經濟學/6",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "企業評價",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "財務管理/3",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "證券分析",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "投資學/3",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "投資組合管理",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "投資學/3",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "財務管理個案",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "進階財務管理/3",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "不動產投資",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "財務報表分析",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "中級會計學(一)(二)/6",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "不動產財務",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "12 選5",
+          "groupCredits": 15
+        },
+        {
+          "name": "資產配置",
+          "type": "群",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "財務管理或投資學",
+          "note": "12 選5",
+          "groupCredits": 15
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "風險管理與保險學系",
+      "track": null,
+      "title": "風險管理與保險學系輔系科目表",
+      "applicableYear": "適用對象：核准為自115學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-308.pdf",
+      "sourcePage": 1,
+      "totalCredits": 21,
+      "totalCreditsText": "應修總學分：21 學分",
+      "officePhone": "聯絡電話：張助教 （校內分機：89071）",
+      "groupRules": [
+        "群：此三科為三選二修習"
+      ],
+      "specialNotes": [],
+      "rules": [],
+      "courses": [
+        {
+          "name": "風險管理",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "保險學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "人壽保險",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "財產保險",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "保險契約法",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "保險學 /3 學分\n人壽保險 /3 學分\n民法或民法概要\n2學分以上",
+          "note": ""
+        },
+        {
+          "name": "再保險*",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "保險學 /3 學分",
+          "note": "此三科為三選二修習"
+        },
+        {
+          "name": "社會保險*",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "此三科為三選二修習"
+        },
+        {
+          "name": "精算數學*",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "此三科為三選二修習"
+        }
+      ]
+    },
+    {
+      "colnum": "3",
+      "college": "商學院",
+      "department": "企業管理學系",
+      "track": null,
+      "title": "企業管理學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-305.pdf",
+      "sourcePage": 1,
+      "totalCredits": 43,
+      "totalCreditsText": "應修總學分：43",
+      "officePhone": "聯絡電話：87064",
+      "contact": "承辦人員：江思穎助教",
+      "groupRules": [
+        "群：六選五"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 管理學限修習非本系專班。",
+        "2. 微積分若修習學年課，須修畢上下學期，方得承認上學期為本系必修科目，下學期計入選修學分。",
+        "3. 有列「先修科目」的部分，原則上均需修過先修科目後才能修此科目。"
+      ],
+      "courses": [
+        {
+          "name": "經濟學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級會計學（一）",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "微積分",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級會計學（二）",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修：初級會計學（一）",
+          "note": ""
+        },
+        {
+          "name": "管理學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "限修習非本系專班"
+        },
+        {
+          "name": "統計學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "組織行為",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修：管理學",
+          "note": ""
+        },
+        {
+          "name": "社會責任與倫理",
+          "type": "必",
+          "credits": 1,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "人力資源管理",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修：管理學與組織行為",
+          "note": "六選五"
+        },
+        {
+          "name": "行銷管理",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修：管理學與經濟學",
+          "note": "六選五"
+        },
+        {
+          "name": "財務管理",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修：經濟學與初級會計\n學（一）（二）",
+          "note": "六選五"
+        },
+        {
+          "name": "營運與供應鏈管理",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "六選五"
+        },
+        {
+          "name": "資訊管理",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "六選五"
+        },
+        {
+          "name": "策略管理",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "先修五管共 15 學分",
+          "note": "六選五"
+        }
+      ]
+    },
+    {
+      "colnum": "4",
+      "college": "傳播學院",
+      "department": "新聞學系",
+      "track": null,
+      "title": "新聞學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-401.pdf",
+      "sourcePage": 1,
+      "totalCredits": 30,
+      "totalCreditsText": "應修畢總學分數：30 學分。",
+      "officePhone": "• 此兩門課為灌檔課，若要選修，請先洽大學報褚介敏助教(jeanchu@nccu.edu.tw，分機67084)",
+      "groupRules": [
+        "群：作為輔系群修 (4 選2)"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 應修畢總學分數：30 學分。",
+        "2. 須修畢：",
+        "(1)上表表列「不分系必修」4門課程（12 學分）；",
+        "(2)「新聞系必修作為輔系群修」4門課程中至少修畢2門課程（6學分，逾6學分可計為其餘選修學分）；",
+        "(3)其餘12學分可由上表表列「不分系選修」及「新聞系群修課」中任選(共計12學分)。",
+        "3. 修習新聞媒體實驗(一)(二)(即大學報)注意事項：",
+        "• 未修新聞媒體實驗(一)，不得修新聞媒體實驗(二)。",
+        "• 此兩門課為灌檔課，若要選修，請先洽大學報褚介敏助教(jeanchu@nccu.edu.tw，分機67084)了解相關修課規定。",
+        "4. 除新聞媒體實驗(一)(二)由系辦灌檔外，考量輔系生仍有本科系課程或其他原因影響科目修讀順序，請輔系生自行安排選課。"
+      ],
+      "courses": [
+        {
+          "name": "傳播概論",
+          "type": "必",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系必修"
+        },
+        {
+          "name": "傳播與社會",
+          "type": "必",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系必修"
+        },
+        {
+          "name": "傳播與當代思潮",
+          "type": "必",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系必修"
+        },
+        {
+          "name": "資料分析基礎與策略",
+          "type": "必",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系必修"
+        },
+        {
+          "name": "傳播學想像",
+          "type": "群",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "新聞系",
+          "note": "新聞系必修"
+        },
+        {
+          "name": "傳播方法與實踐",
+          "type": "群",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "新聞系",
+          "note": "作為輔系群修 (4 選2)"
+        },
+        {
+          "name": "新聞媒體實驗(一)",
+          "type": "群",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "新聞系",
+          "note": "作為輔系群修 (4 選2)"
+        },
+        {
+          "name": "新聞媒體實驗(二)",
+          "type": "群",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "新聞系",
+          "note": "作為輔系群修 (4 選2)"
+        },
+        {
+          "name": "紀實採寫",
+          "type": "選",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系選修"
+        },
+        {
+          "name": "進階紀實採寫",
+          "type": "選",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系選修"
+        },
+        {
+          "name": "網路數據分析",
+          "type": "選",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系選修"
+        },
+        {
+          "name": "傳播統計",
+          "type": "選",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院",
+          "note": "不分系選修"
+        },
+        {
+          "name": "其他新聞系群修課",
+          "type": "群",
+          "credits": null,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三、四年級",
+          "offeringUnit": "新聞系",
+          "note": "請至「全校課程查詢系統」查詢"
+        }
+      ]
+    },
+    {
+      "colnum": "4",
+      "college": "傳播學院",
+      "department": "廣告學系",
+      "track": null,
+      "title": "廣告系輔系科目表",
+      "applicableYear": "115學年度",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-402.pdf",
+      "sourcePage": 1,
+      "totalCredits": 21,
+      "totalCreditsText": "本系輔系共需修滿 21 學分，含院必修 9 學分，以及廣告系群修 12 學分。",
+      "officePhone": "",
+      "groupRules": [
+        "廣告系群修 (7 選 4，12 學分)"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 本系輔系共需修滿 21 學分，含院必修 9 學分，以及廣告系群修 12 學分。",
+        "2. 以下院必修 3 門 9 學分外，另以下 7 門群修課，自行選讀 4 門課。",
+        "3. 上列必修科目在課表公告採系所分派，僅限於本系生；輔系生仍需自行選課（考量輔系生，仍有該系必修或其他原因需優先修讀，故不適用分派）。"
+      ],
+      "courses": [
+        {
+          "name": "傳播概論",
+          "type": "必",
+          "credits": 3,
+          "section": "院必修 9 學分 (3 科，9 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院",
+          "note": ""
+        },
+        {
+          "name": "傳播與社會",
+          "type": "必",
+          "credits": 3,
+          "section": "院必修 9 學分 (3 科，9 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院",
+          "note": ""
+        },
+        {
+          "name": "資料分析基礎與策略",
+          "type": "必",
+          "credits": 3,
+          "section": "院必修 9 學分 (3 科，9 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院",
+          "note": ""
+        },
+        {
+          "name": "數位行銷企劃實務",
+          "type": "群",
+          "credits": 3,
+          "section": "廣告系群修 (7 選 4，12 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "廣告系",
+          "note": ""
+        },
+        {
+          "name": "企業公共關係",
+          "type": "群",
+          "credits": 3,
+          "section": "廣告系群修 (7 選 4，12 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "四年級",
+          "offeringUnit": "廣告系",
+          "note": ""
+        },
+        {
+          "name": "互動科技與品牌體驗",
+          "type": "群",
+          "credits": 3,
+          "section": "廣告系群修 (7 選 4，12 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "廣告系",
+          "note": ""
+        },
+        {
+          "name": "行銷公關",
+          "type": "群",
+          "credits": 3,
+          "section": "廣告系群修 (7 選 4，12 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "廣告系",
+          "note": ""
+        },
+        {
+          "name": "品牌行銷",
+          "type": "群",
+          "credits": 3,
+          "section": "廣告系群修 (7 選 4，12 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三年級",
+          "offeringUnit": "廣告系",
+          "note": ""
+        },
+        {
+          "name": "公共報導與公關寫作",
+          "type": "群",
+          "credits": 3,
+          "section": "廣告系群修 (7 選 4，12 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三四年級",
+          "offeringUnit": "廣告系",
+          "note": ""
+        },
+        {
+          "name": "消費者洞察分析",
+          "type": "群",
+          "credits": 3,
+          "section": "廣告系群修 (7 選 4，12 學分)",
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三四年級",
+          "offeringUnit": "廣告系",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "4",
+      "college": "傳播學院",
+      "department": "廣電學系",
+      "track": null,
+      "title": "政治大學廣播電視學系115學年度輔系修課規定及科目表",
+      "applicableYear": "115 學年度",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-403.pdf",
+      "sourcePage": 1,
+      "totalCredits": 24,
+      "totalCreditsText": "廣電系輔系應修總學分:24 學分",
+      "officePhone": "",
+      "groupRules": [
+        "六科選 2 科修習",
+        "選 4 科修習；請至「全校課程查詢系統」查詢廣電系所開的必、群(選)修課程(排除通識課程)"
+      ],
+      "specialNotes": [
+        "小計：12 學分（傳播概論、基礎影音製作及六科選 2 科）",
+        "小計：12 學分（廣電系所開之專業必、群(選)修課）"
+      ],
+      "rules": [
+        "廣電系輔系應修總學分:24 學分",
+        "1. 廣電系輔系生修畢總學分數：24學分。",
+        "2. 考量輔系生，仍有該系必修或其他原因需優先修讀，故不適用灌檔。"
+      ],
+      "courses": [
+        {
+          "name": "傳播概論",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "必修"
+        },
+        {
+          "name": "基礎影音製作",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "必修"
+        },
+        {
+          "name": "新傳播科技",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "六科選 2 科修習"
+        },
+        {
+          "name": "傳播法規與倫理",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "六科選 2 科修習"
+        },
+        {
+          "name": "影像概論",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "六科選 2 科修習"
+        },
+        {
+          "name": "跨媒體識讀",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "一年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "六科選 2 科修習"
+        },
+        {
+          "name": "媒體集團跨國比較",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "六科選 2 科修習"
+        },
+        {
+          "name": "基礎創意寫作",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "二年級",
+          "offeringUnit": "傳播學院大一 大二不分系",
+          "note": "六科選 2 科修習"
+        },
+        {
+          "name": "廣電系所開之專業必、群(選)修課",
+          "type": "",
+          "credits": 3,
+          "offeringMethod": "單學期課程",
+          "offeringGrade": "三、四年級",
+          "offeringUnit": "廣電系",
+          "note": "選 4 科修習；請至「全校課程查詢系統」查詢廣電系所開的必、群(選)修課程(排除通識課程)"
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "英國語文學系",
+      "track": null,
+      "title": "英國語文學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "listNote": "一覽表標示：115.09.29更新",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-501.pdf",
+      "sourcePage": 1,
+      "totalCredits": 29,
+      "totalCreditsText": "應修總學分：29",
+      "officePhone": "聯絡電話： 63914",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "（請仔細閱讀）：",
+        "a. 英文輔系學生只得修習另外開設之英文輔系課程，不得隨系修習。未依規定者，其學分將不被承認（若因與該系必修課程衝堂，無法修讀本系輔系課程而需隨班附讀者，亦需繳交學分費）。",
+        "b. 若在原屬學系「語言學概論」為必修科目者，可任選英文系下列科目兩門替代：",
+        "（1） 文學作品讀法",
+        "（2） 西洋文學概論",
+        "（3） 英國文學",
+        "（4） 美國文學",
+        "（5） 語言學習導論",
+        "（6） 英語語言發展史",
+        "（7） 語言與認知",
+        "（8） 翻譯",
+        "c. 如免修英語口語訓練（一）或/及英語口語訓練（二），亦可用英語口語訓練（三）或進階英語口語訓練（有無副標皆可）來替代。"
+      ],
+      "courses": [
+        {
+          "name": "英美文學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "任一門英國文學(3學分)\n(1) 英國文學：1600以前\n(2) 英國文學：1600至 1800\n(3) 十九世紀英國文學\n(4) 二十世紀英國文學\n加上美國文學(3學分)",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "英語語言學概論",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "英語語言學概論（6學分）",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "英文作文(一)",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "寫作與閱讀（一）(3學分)\n寫作與閱讀（二）(3學分)",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "英文作文(二)",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "寫作與閱讀（三）(3學分)\n進階寫作(3學分)",
+          "prerequisite": "英文作文\n（一）",
+          "note": ""
+        },
+        {
+          "name": "閱讀指導",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "英語口語訓練",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "英語口語訓練（一）(3學分)\n英語口語訓練（二）(3學分)",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "英語語音學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "發音語音學(3學分)",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "斯拉夫語文學系",
+      "track": null,
+      "title": "斯拉夫語文學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-504.pdf",
+      "sourcePage": 1,
+      "totalCredits": 24,
+      "totalCreditsText": "應修總學分：24（必修15學分，選修9學分）",
+      "officePhone": "聯絡電話： 63753",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "俄語（二）有擋修規定。"
+      ],
+      "courses": [
+        {
+          "name": "俄語（一）",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "1.「大學外文（一）：俄語」\n＋「大學外文（二）：俄語」\n2. 「初級俄語」＋「初級俄\n語閱讀訓練」",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "俄語（二）",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "1.「中級俄語」＋「中級俄\n語閱讀訓練」\n2. 「中級俄語」＋「中級俄\n語視聽訓練」\n3.「中級俄語」＋「中級俄\n語口說訓練」",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "俄國史",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "俄國文學史",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級俄語閱讀訓練（一）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級俄語閱讀訓練（二）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中級俄語閱讀訓練（一）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中級俄語閱讀訓練（二）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級俄語視聽訓練（一）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級俄語視聽訓練（二）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中級俄語視聽訓練（一）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中級俄語視聽訓練（二）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級俄語口說訓練（一）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "初級俄語會話",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級俄語口說訓練（二）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "初級俄語會話",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中級俄語口說訓練（一）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "中級俄語會話",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中級俄語口說訓練（二）",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "中級俄語會話",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "日本語文學系",
+      "track": null,
+      "title": "日文系辦理擴大輔系科目表",
+      "applicableYear": "適用對象：核准為自115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-506.pdf",
+      "sourcePage": "1-2",
+      "totalCredits": 28,
+      "totalCreditsText": "合計學分：28學分（含必修24 學分，選修4 學分）",
+      "officePhone": "",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "一、本系同意抵免上限為14學分，其中必修課抵免上限 10 學分，選修課抵免上限4 學分。",
+        "二、本系所開通識課程不得抵免。",
+        "三、跳修日語讀本(一)、日語讀本(二)、日語聽力練習者須以本系/輔系選修課補足跳修日語讀本(一)／日語讀本(二)／日語聽力練習的學分。",
+        "四、輔系課程均沒有設定擋修，所有課程可依個人情形自由調整修課。即修習年別可依個人狀況調整。"
+      ],
+      "courses": [
+        {
+          "name": "日語讀本(一)",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "初級日語（輔系）\n大學外文（一）（二）：日文",
+          "studyYear": "第一年",
+          "note": ""
+        },
+        {
+          "name": "日語會話（一）",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "studyYear": "第一年",
+          "note": ""
+        },
+        {
+          "name": "日語聽力練習",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "新聞日語\n日本名著選讀 A～C\n日本專題研究 A～C",
+          "studyYear": "第一年",
+          "note": ""
+        },
+        {
+          "name": "日語讀本(二)",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "中級日語（輔系）\n大學外文（三）（四）：日文",
+          "studyYear": "第二年",
+          "note": ""
+        },
+        {
+          "name": "日語會話（二）",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "studyYear": "第二年",
+          "note": ""
+        },
+        {
+          "name": "日文寫作",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "日文習作（一）～（二）",
+          "studyYear": "第三年",
+          "note": ""
+        },
+        {
+          "name": "選修課程",
+          "type": "選",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "selectableCourses": [
+            "高級日語",
+            "新聞日語 1/2",
+            "日本文化 1/2",
+            "商用日語會話 1/2",
+            "商用日文書信 1/2",
+            "進階日語聽力練習",
+            "觀光日語",
+            "進階觀光日語",
+            "日本古典文法",
+            "日文中譯理論與實務 1/2",
+            "日本現代文學賞析 1/2",
+            "日本文學史",
+            "日本歷史 1/2",
+            "日譯中理論與實務 1/2",
+            "日本近現代大眾文化史",
+            "日本社會與文化",
+            "日文教材教法與實習",
+            "日本名著選讀 A～C",
+            "日本專題研究 A～C",
+            "開放大學部選修的碩士班課程"
+          ],
+          "studyYear": "第三年",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "土耳其語文學系",
+      "track": null,
+      "title": "土耳其語文學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-508.pdf",
+      "sourcePage": 1,
+      "totalCredits": 18,
+      "totalCreditsText": "應修總學分：18學分",
+      "officePhone": "辦公室電話：2938-7284；校內分機：62312",
+      "groupRules": [
+        "必：至少選修 1 科",
+        "必或選：二年級以上開課科目中至少需修習 2 學分以上"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "一、合計18學分。",
+        "二、若已修畢「大一土耳其語」及「大二土耳其語」者申請輔系，需加修大三以上開課科目至少4學分。"
+      ],
+      "courses": [
+        {
+          "name": "大一土耳其語",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "初級土耳其語或\n大學外文(一):土\n耳其語及大學外\n文(二):土耳其語",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "大二土耳其語",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "大學外文(三):土\n耳其語及大學外\n文(四):土耳其語",
+          "prerequisite": "初級土耳其語或\n大一土耳其語或\n大學外文(一):土\n耳其語及大學外\n文(二):土耳其語",
+          "note": ""
+        },
+        {
+          "name": "土耳其通論",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "至少選修 1 科"
+        },
+        {
+          "name": "土耳其語視聽與會話（一）",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "至少選修 1 科"
+        },
+        {
+          "name": "土耳其文學概論",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "至少選修 1 科"
+        },
+        {
+          "name": "土耳其文史專題",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "至少選修 1 科"
+        },
+        {
+          "name": "二年級以上開課科目（必、選修皆可）",
+          "type": "必或選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "二年級以上開課科目中至少需修習 2 學分以上"
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "韓國語文學系",
+      "track": null,
+      "title": "韓國語文學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之擴大輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-507.pdf",
+      "sourcePage": 1,
+      "totalCredits": 26,
+      "totalCreditsText": "應修總學分：26 學分 (必修 16 學分+選修：上列選修科目或韓文系所開之選修科目 10 學分)",
+      "officePhone": "聯絡電話： 2938-7073",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1. 階梯式課程受擋修之限制。",
+        "2. 全學年科目，未選修上學期不得跳修下學期，重(補)修亦同。",
+        "3. 輔系學生應修習專為擴大輔系生另行開課之必、選修課程。"
+      ],
+      "courses": [
+        {
+          "name": "初級韓國語",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中級韓國語",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "初級韓國語/6 學分",
+          "note": ""
+        },
+        {
+          "name": "韓語語法(1)",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "初級韓國語/6 學分",
+          "note": ""
+        },
+        {
+          "name": "韓語語法(2)",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "韓語語法(1)",
+          "note": ""
+        },
+        {
+          "name": "高級韓國語",
+          "type": "選",
+          "credits": 6,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "初級韓國語/6 學分、\n中級韓國語/6 學分",
+          "note": ""
+        },
+        {
+          "name": "韓語口說訓練(一)",
+          "type": "選",
+          "credits": 6,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "初級韓國語/6 學分",
+          "note": ""
+        },
+        {
+          "name": "韓國文化理解(一)",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "於上學期開設"
+        },
+        {
+          "name": "韓國文化理解(二)",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "於下學期開設"
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "阿拉伯語文學系",
+      "track": null,
+      "title": "阿拉伯語文學系【學士班】輔系科目一覽表",
+      "applicableYear": "115 學年度入學學生適用",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-502.pdf",
+      "sourcePage": 1,
+      "totalCredits": 14,
+      "totalCreditsText": "合計 14",
+      "officePhone": "辦公室電話：63401",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "全學年課程必須修滿始採計學分"
+      ],
+      "courses": [
+        {
+          "name": "阿拉伯語(一)",
+          "type": "必",
+          "credits": 6,
+          "recommended": [
+            "一上",
+            "一下"
+          ],
+          "semesterCredits": {
+            "一上": 3,
+            "一下": 3
+          },
+          "prerequisite": ""
+        },
+        {
+          "name": "阿拉伯語詞法概論",
+          "type": "必",
+          "credits": 2,
+          "recommended": [
+            "一下"
+          ],
+          "semesterCredits": {
+            "一下": 2
+          },
+          "prerequisite": ""
+        },
+        {
+          "name": "阿拉伯語(二)",
+          "type": "必",
+          "credits": 6,
+          "recommended": [
+            "二上",
+            "二下"
+          ],
+          "semesterCredits": {
+            "二上": 3,
+            "二下": 3
+          },
+          "prerequisite": "阿拉伯語(一)"
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "歐洲語文學系",
+      "track": "法文組",
+      "title": "歐洲語文學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-509.pdf",
+      "sourcePage": 1,
+      "totalCredits": 19,
+      "totalCreditsText": "應修總學分：19 學分 (必修 16 學分+選修 3 學分)",
+      "officePhone": "",
+      "groupRules": [],
+      "specialNotes": [
+        "1. 考量全校性科目名稱具「歐洲」或「歐盟」相關之課程較少，選讀不易，本系放寬選修課之規定，修定為：一門3學分全校性的選修課，其科目名稱與「歐洲」（包括東歐）或「歐盟」相關之課程（不含通識課），並擴大認可範圍為：輔系生選讀課程之名稱與歐洲、法文或法語系國家相關即可。2. 輔系生選讀之名稱與上述相關之課程，若僅為2學分者，得以2科（4學分）折抵一門3學分全校性的選修課。"
+      ],
+      "rules": [
+        "1. 全學年科目，未選修或未通過上學期不得跳修下學期，重(補)修亦同。",
+        "2. 上列之必修科目，皆為本系所開設之課程，隨班附讀。"
+      ],
+      "courses": [
+        {
+          "name": "初級法文閱讀",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級法文語法",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級法文聽力會話",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級法文應用",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "全校選修課一門，其科目名稱與「歐洲」或「歐盟」相關之選修課（不含通識課）",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "歐洲語文學系",
+      "track": "德文組",
+      "title": "歐洲語文學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-509.pdf",
+      "sourcePage": 2,
+      "totalCredits": 19,
+      "totalCreditsText": "應修總學分：19 學分 (必修 16 學分+選修 3 學分)",
+      "officePhone": "",
+      "groupRules": [],
+      "specialNotes": [
+        "1. 考量全校性科目名稱具「歐洲」或「歐盟」相關之課程較少，選讀不易，本系放寬選修課之規定，修定為：一門3學分全校性的選修課，其科目名稱與「歐洲」（包括東歐）或「歐盟」相關之課程（不含通識課），並擴大認可範圍為：輔系生選讀課程之名稱與歐洲、德文或德語系國家相關即可。2. 輔系生選讀之名稱與上述相關之課程，若僅為2學分者，得以2科（4學分）折抵一門3學分全校性的選修課。"
+      ],
+      "rules": [
+        "1. 全學年科目，未選修或未通過上學期不得跳修下學期，重(補)修亦同。",
+        "2. 上列之必修科目，皆為本系所開設之課程，隨班附讀。"
+      ],
+      "courses": [
+        {
+          "name": "初級德文閱讀",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級德文語法",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級德文聽力會話",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級德文應用",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "全校選修課一門，其科目名稱與「歐洲」或「歐盟」相關之選修課（不含通識課）",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "歐洲語文學系",
+      "track": "西班牙文組",
+      "title": "歐洲語文學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-509.pdf",
+      "sourcePage": 3,
+      "totalCredits": 19,
+      "totalCreditsText": "應修總學分：19 學分 (必修 16 學分+選修 3 學分)",
+      "officePhone": "",
+      "groupRules": [],
+      "specialNotes": [
+        "1. 考量全校性科目名稱具「歐洲」或「歐盟」相關之課程較少，選讀不易，本系放寬選修課之規定，修定為：一門3學分全校性的選修課，其科目名稱與「歐洲」（包括東歐）或「歐盟」相關之課程（不含通識課），並擴大認可範圍為：輔系生選讀課程之名稱與歐洲、西班牙文或西語系國家相關即可。2. 輔系生選讀之名稱與上述相關之課程，若僅為2學分者，得以2科（4學分）折抵一門3學分全校性的選修課。"
+      ],
+      "rules": [
+        "1. 全學年科目，未選修或未通過上學期不得跳修下學期，重(補)修亦同。",
+        "2. 上列之必修科目，皆為本系所開設之課程，隨班附讀。"
+      ],
+      "courses": [
+        {
+          "name": "初級西文閱讀",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級西文語法",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級西文聽力會話",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "初級西文應用",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "無",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "全校選修課一門，其科目名稱與「歐洲」或「歐盟」相關之選修課（不含通識課）",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "東南亞語文學系",
+      "track": "越文組",
+      "title": "東南亞語文學系【越文組】輔系科目表",
+      "titleEn": "Required Courses for Minor in Vietnamese Section, Department of Southeast Asian Languages and Cultures",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-510.pdf",
+      "sourcePage": 1,
+      "totalCredits": 20,
+      "totalCreditsText": "應修總學分：20",
+      "officePhone": "聯絡電話： 62745",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1. 全學年課程須修滿始採計學分。Full-year courses must be completed to be counted.",
+        "2. 課程皆為隨系附修，原則上不予採計本學程第二東南亞語言類及大學外文科目。All courses are affiliated to major courses, and in principle, credits for the Second Southeast Asian Languages and College Foreign Language courses will not be counted.",
+        "3. 通過國際越南語認證(iVPT) B2級以上或具備同級越語能力者，經本系認定，得免修初級越語、初級越語語法，惟仍須自本系開設之必、群、選修科目中其補足8學分。Those who pass the International Vietnamese Proficiency Test (iVPT) at B2 level or possess equivalent Vietnamese language skills, as recognized by this program, may be exempt from taking Basic Vietnamese and Basic Vietnamese Grammar. However, they must still make up 8 credits from the required, partially required, and elective courses offered by the department."
+      ],
+      "courses": [
+        {
+          "name": "初級越語",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "學年課",
+          "nameEn": "Basic Vietnamese"
+        },
+        {
+          "name": "初級越語語法",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "學年課",
+          "nameEn": "Basic Vietnamese Grammar"
+        },
+        {
+          "name": "越南文化與社會",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "nameEn": "Vietnamese Culture and Society"
+        },
+        {
+          "name": "中級越語",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "初級越語\n初級越語語法",
+          "note": "學年課",
+          "nameEn": "Intermediate Vietnamese"
+        },
+        {
+          "name": "本學程開設之必、群、選修科目",
+          "type": "選",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "nameEn": "Free Elective from SEALC"
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "東南亞語文學系",
+      "track": "泰文組",
+      "title": "東南亞語文學系【泰文組】輔系科目表",
+      "titleEn": "Required Courses for Minor in Thai Section, Department of Southeast Asian Languages and Cultures",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-510.pdf",
+      "sourcePage": 2,
+      "totalCredits": 20,
+      "totalCreditsText": "應修總學分：20",
+      "officePhone": "聯絡電話： 62745",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1. 全學年課程須修滿始採計學分。Full-year courses must be completed to be counted.",
+        "2. 課程皆為隨系附修，原則上不予採計本學程第二東南亞語言類及大學外文科目。All courses are affiliated to major courses, and in principle, credits for the Second Southeast Asian Languages and College Foreign Language courses will not be counted.",
+        "3. 通過CU-TFL泰語能力檢定B2級以上或具備同級泰語能力者，經本系認定，得免修初級泰語、初級泰語語法與寫作，惟仍須自本系開設之必、群、選修科目中其補足8學分。Those who pass the Chulalongkorn University Proficiency Test of Thai as a Foreign Language (CU-TFL) at B2 level or possess equivalent Thai language skills, as recognized by the department, may be exempt from taking ‘Basic Thai’ and ‘Basic Thai Grammar and Composition’. However, they must still make up 8 credits from the required, partially required, and elective courses offered by the department."
+      ],
+      "courses": [
+        {
+          "name": "初級泰語",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "學年課",
+          "nameEn": "Basic Thai"
+        },
+        {
+          "name": "初級泰語語法與寫作",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "學年課",
+          "nameEn": "Basic Thai Grammar and Composition"
+        },
+        {
+          "name": "泰國文化與社會",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "nameEn": "Thai Culture and Society"
+        },
+        {
+          "name": "中級泰語",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "初級泰語",
+          "note": "學年課",
+          "nameEn": "Intermediate Thai"
+        },
+        {
+          "name": "本學程開設之必、群、選修科目",
+          "type": "選",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "nameEn": "Free Elective from SEALC"
+        }
+      ]
+    },
+    {
+      "colnum": "5",
+      "college": "外國語文學院",
+      "department": "東南亞語文學系",
+      "track": "印尼文組",
+      "title": "東南亞語文學系【印尼文組】輔系科目表",
+      "titleEn": "Required Courses for Minor in Indonesian Section, Department of Southeast Asian Languages and Cultures",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-510.pdf",
+      "sourcePage": 3,
+      "totalCredits": 24,
+      "totalCreditsText": "應修總學分：24",
+      "officePhone": "聯絡電話： 62745",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1. 全學年課程須修滿始採計學分。Full-year courses must be completed to be counted.",
+        "2. 課程皆為隨系附修，原則上不予採計本學程第二東南亞語言類及大學外文科目。All courses are affiliated to major courses, and in principle, credits for the Second Southeast Asian Languages and College Foreign Language courses will not be counted.",
+        "3. 通過UBI-PA印尼語文能力檢定B1級以上或具備同級印尼語能力者，經本系認定，得免修初級印尼語、初級印尼語語法與寫作，惟仍須自本系開設之必、群、選修科目中其補足8學分。Those who pass the Uji Bahasa Indonesia bagi Penutur Asing (UBI-PA) at B1 level or possess equivalent Indonesian language skills, as recognized by this program, may be exempt from taking ‘Basic Indonesian’ and ‘Basic Indonesian Grammar and Writing’. However, they must still make up 8 credits from the required, partially required, and elective courses offered by the department."
+      ],
+      "courses": [
+        {
+          "name": "初級印尼語",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "學年課",
+          "nameEn": "Basic Indonesian"
+        },
+        {
+          "name": "初級印尼語語法與寫作",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "學年課",
+          "nameEn": "Basic Indonesian Grammar and Writing"
+        },
+        {
+          "name": "印尼文化與社會",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "nameEn": "Indonesian Culture and Society"
+        },
+        {
+          "name": "中級印尼語",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "初級印尼語",
+          "note": "學年課",
+          "nameEn": "Intermediate Indonesian"
+        },
+        {
+          "name": "中級印尼語語法與寫作",
+          "type": "必",
+          "credits": 4,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "初級印尼語\n語法與寫作",
+          "note": "學年課",
+          "nameEn": "Intermediate Indonesian Grammar and Writing"
+        },
+        {
+          "name": "本學程開設之必、群、選修科目",
+          "type": "選",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "nameEn": "Free Elective from SEALC"
+        }
+      ]
+    },
+    {
+      "colnum": "6",
+      "college": "法學院",
+      "department": "法律系",
+      "track": null,
+      "title": "法律學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-601.pdf",
+      "sourcePage": 1,
+      "totalCredits": 40,
+      "totalCreditsText": "應修總學分：40",
+      "officePhone": "",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "（一）修畢公行、政治等系所開設之「中華民國憲法」、「中華民國憲法及政府」者，免修法律系憲法，修畢他系所開設之行政法 4學分者，得免修法律系行政法（一）及行政法（二）4學分。以上免修之科目依免修學分數降低法律系輔系應修總學分，但不得低於20學分。",
+        "（二）表列所稱「本系其他法律科目」係指法律系所開設供本系學生修習之專業必、群及選修科目，不包含本系所開設但不開放法律系學生修習之課程，如：商事法，民法概要等。",
+        "（三）修習本系所開設之日文、德文及法文不計入輔系總學分。"
+      ],
+      "courses": [
+        {
+          "name": "刑法（一）",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "刑法（二）",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "先修刑法（一）",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "刑事訴訟法（一）",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "民法總則",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "民法債編總論（一）",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "先修民法總則",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "民法債編總論（二）",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "先修民法總則",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "民法物權",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "先修民法總則",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "身分法",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "先修民法總則",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "民事訴訟法（一）",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "法學的歷史、社會與思想",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "票據法",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "保險法",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "商事法總論與公司法",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "證券交易法",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "憲法",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "行政法（一）",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "行政法（二）",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "先修行政法（一）",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "國際公法",
+          "type": "群",
+          "credits": 3,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "英美法導論",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "法律倫理",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "民事綜合研習",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "刑事法綜合研習",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "公法綜合研習",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "財經法綜合研習",
+          "type": "群",
+          "credits": 2,
+          "prerequisite": "",
+          "note": "表列基礎科目應修畢30 學分，且需為本系開課。"
+        },
+        {
+          "name": "本系其他法律科目",
+          "type": "",
+          "credits": 10,
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "7",
+      "college": "理學院",
+      "department": "應用數學系",
+      "track": null,
+      "title": "應用數學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-701.pdf",
+      "sourcePage": 1,
+      "totalCredits": 28,
+      "totalCreditsText": "應修總學分：28",
+      "officePhone": "聯絡電話：62370",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "必修科目與選修科目至少需修滿28 學分，其中至少16 學分需在本系修習。"
+      ],
+      "courses": [
+        {
+          "name": "微積分",
+          "type": "必",
+          "credits": 8,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "線性代數",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "離散數學",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "計算機程式",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "數學導論",
+          "type": "選",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "高等微積分",
+          "type": "選",
+          "credits": 8,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "機率論",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "統計學",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "微分方程",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "代數學",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "數值分析",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "作業研究",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "複變函數論",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "7",
+      "college": "理學院",
+      "department": "心理系",
+      "track": null,
+      "title": "心理學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-702.pdf",
+      "sourcePage": 1,
+      "totalCredits": 29,
+      "totalCreditsText": "應修總學分：29學分",
+      "officePhone": "聯絡電話：62981",
+      "groupRules": [
+        "1. 應修總學分數共計29學分，含必修科目4 門共17學分、群修科目任選4門以上至少12學分。"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "1. 應修總學分數共計29學分，含必修科目4 門共17學分、群修科目任選4門以上至少12學分。",
+        "2. 指定科目與群修任選科目的選課資格視同本系生，若選課人數額滿且輔系生確有選課需要時，可至心理系系辦公室辦理人工選課。",
+        "3. 除上述科目外，輔系生選修本系其他科目時需受名額限制。"
+      ],
+      "courses": [
+        {
+          "name": "普通心理學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "需為本所開設之必修普通心理學"
+        },
+        {
+          "name": "心理及教育統計學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "心理實驗法",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "心理測驗",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "人體生理學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "生理心理學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "性格心理學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "發展心理學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "人類學習與認知",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "社會心理學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        },
+        {
+          "name": "知覺心理學",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "普通心理學",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "7",
+      "college": "理學院",
+      "department": "電子物理學士學位學程",
+      "track": null,
+      "title": "電子物理學士學位學程輔系科目表",
+      "applicableYear": "自 115 學年度起核准修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-782.pdf",
+      "sourcePage": 1,
+      "totalCredits": 26,
+      "totalCreditsText": "應修總學分： 26",
+      "officePhone": "",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [],
+      "courses": [
+        {
+          "name": "普通物理學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "普通物理學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "普通物理學實驗",
+          "type": "必",
+          "credits": 2,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "近代物理學",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "電磁學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "電磁學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "電子學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "微積分甲",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "全學年微積\n分/6",
+          "prerequisite": "",
+          "note": "可修習本校各系開設全學年（至少）6學分之微積分或微積分甲"
+        }
+      ]
+    },
+    {
+      "colnum": "8",
+      "college": "國際事務學院",
+      "department": "外交學系",
+      "track": null,
+      "title": "外交學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-203.pdf",
+      "sourcePage": 1,
+      "totalCredits": 30,
+      "totalCreditsText": "應修總學分：30 學分",
+      "officePhone": "聯絡電話：(02)2938-7059 或校內分機：50916",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "1. 西洋外交史和中國外交史至少需修習一門課程，輔系生需修專班。",
+        "2. 「國際關係」請修習輔系專班或外交整合開課，均須繳交學分費。",
+        "3. 「區域研究」（包含非洲、歐盟、拉丁美洲、中東、北美、東北亞、俄國與東歐、澳紐與太平洋島國、南亞和東南亞國際關係）、「國際經貿事務」（包含國際經濟、國際貿易、國際金融、國際行銷）各至多選修兩門。",
+        "4. 「外交學系選修」限系內開設之選修課程，以6學分為限。",
+        "5. 設有先修科目之科目請注意需先修習完畢尚可修習該課程。",
+        "6. 開課狀況視該年師資狀況可能調整。",
+        "7. 以上所有科目限修外交系及外交輔系之班級，欲修讀他系開設之同名科目需先徵求本系同意，並於修畢後辦理抵免。",
+        "8. 外交輔系專班（另行開課）學分費繳交依據校方規定辦理。"
+      ],
+      "courses": [
+        {
+          "name": "西洋外交史",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "中國外交史",
+          "type": "群",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "國際關係",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "國際公法",
+          "type": "必",
+          "credits": "4-6",
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "國際關係",
+          "note": ""
+        },
+        {
+          "name": "國際組織",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "國際關係",
+          "note": ""
+        },
+        {
+          "name": "國際安全",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": true,
+          "followMajor": false,
+          "equivalentCourses": "",
+          "prerequisite": "國際關係",
+          "note": ""
+        },
+        {
+          "name": "中國大陸研究",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "領導與外交決策分析",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "國際關係",
+          "note": ""
+        },
+        {
+          "name": "國際政治經濟學",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "國際關係",
+          "note": ""
+        },
+        {
+          "name": "國際談判",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "國際關係",
+          "note": ""
+        },
+        {
+          "name": "區域研究（群修）",
+          "type": "選",
+          "credits": "3-6",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "國際經貿事務（群修）",
+          "type": "選",
+          "credits": "2-6",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "外交學系選修",
+          "type": "選",
+          "credits": "2-6",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "9",
+      "college": "教育學院",
+      "department": "教育學系",
+      "track": null,
+      "title": "教育學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-102.pdf",
+      "sourcePage": 1,
+      "totalCredits": 30,
+      "totalCreditsText": "應修總學分：30（表列基礎科目應至少修畢 18 學分）",
+      "officePhone": "聯絡電話： 62331",
+      "groupRules": [
+        "群：8 科選 5"
+      ],
+      "specialNotes": [],
+      "rules": [
+        "（一）應修學分以本系或本校師資培育中心所開課程為原則。",
+        "（二）辦理學分抵免之科目不足教育系輔系就該科目所應修之學分數，依國立政治大學學生修讀雙主修、輔系辦法第 6 條第 3 項規定辦理。",
+        "（三）教育概論需達 85 分以上，始得續修教育哲學、輔導原理與實務及學習評量。"
+      ],
+      "courses": [
+        {
+          "name": "教育概論",
+          "type": "必",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "seq": 1
+        },
+        {
+          "name": "教育心理學",
+          "type": "必",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "seq": 2
+        },
+        {
+          "name": "教育哲學",
+          "type": "必",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "seq": 3
+        },
+        {
+          "name": "教育社會學",
+          "type": "必",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "seq": 4
+        },
+        {
+          "name": "教學原理",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 5
+        },
+        {
+          "name": "班級經營",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 6
+        },
+        {
+          "name": "教學媒體與運用",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 7
+        },
+        {
+          "name": "課程發展與設計",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 8
+        },
+        {
+          "name": "輔導原理與實務",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 9
+        },
+        {
+          "name": "特殊教育導論",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 10
+        },
+        {
+          "name": "學習評量",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 11
+        },
+        {
+          "name": "教育議題專題",
+          "type": "群",
+          "credits": "2～3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "8 科選 5",
+          "seq": 12
+        }
+      ]
+    },
+    {
+      "colnum": "Z23",
+      "college": "創新國際學院",
+      "department": "創新國際學院學士班",
+      "track": null,
+      "title": "創新國際學院學士班輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-ZU1.pdf",
+      "sourcePage": 1,
+      "totalCredits": 33,
+      "totalCreditsText": "應修總學分：33",
+      "officePhone": "聯絡電話： 67757",
+      "contact": "承辦人員：周斐君助教",
+      "groupRules": [],
+      "specialNotes": [
+        "課程規定請參考創國115 學年必修科目表。"
+      ],
+      "rules": [
+        "替代科目，請至本學士班官網查詢課程檢核表(網址: https://ici.nccu.edu.tw)。"
+      ],
+      "courses": [
+        {
+          "name": "經濟學",
+          "type": "必",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "統計學(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "統計學(二)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "全球研究導論",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "程式設計",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "人類學",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "113-1開課/二\n年開一次",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "社會學",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "國際公法",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "政治學",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "AI導論",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "科技與當代社會",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "114-1開課/二\n年開一次",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "人文地理",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "114-2開課/二\n年開一次",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "資料科學",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "行政學",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "設計思維",
+          "type": "群 A",
+          "credits": null,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "",
+          "groupCredits": 9
+        },
+        {
+          "name": "三軌課程",
+          "type": "群 B",
+          "credits": 6,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "colnum": "ZA0",
+      "college": "資訊學院",
+      "department": "資訊科學系",
+      "track": null,
+      "title": "資訊科學學系輔系科目表",
+      "applicableYear": "適用對象：核准為自 115 學年度起修讀之輔系生",
+      "sourceUrl": "https://aca.nccu.edu.tw/download/minor/115/115-703.pdf",
+      "sourcePage": 1,
+      "totalCredits": 21,
+      "totalCreditsText": "應修總學分：21 學分，共七門課。",
+      "officePhone": "聯絡電話： 62275",
+      "groupRules": [],
+      "specialNotes": [],
+      "rules": [
+        "限修習本校資科系(科目代號前三碼 703)所開課程。",
+        "修讀標準：擇優錄取名單由本系入學招生委員會決定。"
+      ],
+      "courses": [
+        {
+          "name": "計算機程式設計(一)",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "含實習"
+        },
+        {
+          "name": "資料結構",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "演算法",
+          "type": "必",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "物件導向程式設計",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "含實習"
+        },
+        {
+          "name": "作業系統",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "程式語言",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "數位系統導論",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "含實習"
+        },
+        {
+          "name": "計算機結構與組織",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "資料庫系統",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "人機互動",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "人工智慧概論",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "軟體工程概論",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "計算機網路",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "資訊安全",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "自然語言處理",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "深度學習：基礎及應用",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "資料科學",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "等候理論",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "分散式系統",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "電腦圖學",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "電腦視覺",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "網路搜索與探勘",
+          "type": "選",
+          "credits": 3,
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": ""
+        },
+        {
+          "name": "其他本系專業選修課程",
+          "type": "選",
+          "credits": "3/3",
+          "separateOffering": false,
+          "followMajor": true,
+          "equivalentCourses": "",
+          "prerequisite": "",
+          "note": "至多 6 學分",
+          "creditsText": "3/3"
+        }
+      ]
+    }
+  ],
+  "failed": []
+}

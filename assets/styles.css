@@ -548,6 +548,51 @@ html, body {
   color: #3730a3;
 }
 
+.sem-header.is-completed {
+  background: #dcfce7;
+  border-bottom-color: #86efac;
+}
+
+.sem-header.is-completed .sem-title {
+  color: #14532d;
+}
+
+.sem-header.is-completed .sem-year {
+  color: #166534;
+}
+
+.sem-badge.completed {
+  background: #16a34a;
+  color: #fff;
+}
+
+.sem-pill.is-completed:not(.active) {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+[data-theme="dark"] .sem-header.is-completed {
+  background: #052e16;
+  border-bottom-color: #166534;
+}
+
+[data-theme="dark"] .sem-header.is-completed .sem-title,
+[data-theme="dark"] .sem-header.is-completed .sem-year {
+  color: #86efac;
+}
+
+[data-theme="dark"] .sem-badge.completed {
+  background: #15803d;
+  color: #dcfce7;
+}
+
+[data-theme="dark"] .sem-pill.is-completed:not(.active) {
+  background: #052e16;
+  border-color: #166534;
+  color: #86efac;
+}
+
 .sem-add-btn {
   border: none;
   background: transparent;
@@ -680,6 +725,14 @@ html, body {
   opacity: 0.35;
 }
 
+.course-card.drop-before {
+  box-shadow: 0 -3px 0 0 var(--primary);
+}
+
+.course-card.drop-after {
+  box-shadow: 0 3px 0 0 var(--primary);
+}
+
 .course-card.dimmed {
   opacity: 0.2;
 }
@@ -705,6 +758,16 @@ html, body {
   color: var(--text);
   line-height: 1.25;
   word-break: break-word;
+}
+
+.course-teacher {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .course-credit {
@@ -2078,4 +2141,191 @@ html, body {
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: #fff;
+}
+
+.status-pill.partial {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* ---------------- Dark Mode ---------------- */
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --border: #263245;
+  --border-strong: #334155;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-soft: #64748b;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --danger: #f87171;
+  --danger-bg: #2a1215;
+  --success: #4ade80;
+  --success-bg: #052e16;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .sem-header,
+[data-theme="dark"] .cell-label.header-corner,
+[data-theme="dark"] .cell-label.total-label,
+[data-theme="dark"] .matrix-cell.total-cell,
+[data-theme="dark"] .tt-head,
+[data-theme="dark"] .tt-period,
+[data-theme="dark"] .catalog-table th,
+[data-theme="dark"] .checklist-table th {
+  background: #162032;
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .sem-col-body,
+[data-theme="dark"] .course-card,
+[data-theme="dark"] .matrix-cell,
+[data-theme="dark"] .single-course-item,
+[data-theme="dark"] .auto-fill-picker-list,
+[data-theme="dark"] .inline-ai-rec-section,
+[data-theme="dark"] .map-pill-wrap,
+[data-theme="dark"] .rule-badge {
+  background: #111827;
+  color: var(--text);
+}
+
+[data-theme="dark"] .course-card.completed {
+  background: #131d31;
+}
+
+[data-theme="dark"] .course-credit,
+[data-theme="dark"] .slot-chip,
+[data-theme="dark"] .matrix-section-divider,
+[data-theme="dark"] .status-pill.none {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .sem-col-body.is-exchange {
+  background: repeating-linear-gradient(
+    -45deg,
+    #111827,
+    #111827 8px,
+    #172033 8px,
+    #172033 16px
+  );
+}
+
+[data-theme="dark"] .exchange-placeholder {
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+[data-theme="dark"] .field input[type="text"],
+[data-theme="dark"] .field input[type="number"],
+[data-theme="dark"] .field input[type="search"],
+[data-theme="dark"] .field select,
+[data-theme="dark"] .settings-prog-row input[type="text"],
+[data-theme="dark"] .settings-prog-row input[type="number"],
+[data-theme="dark"] .add-prog-row input[type="text"],
+[data-theme="dark"] .add-prog-row input[type="number"],
+[data-theme="dark"] .waive-target-input:focus {
+  background: #0f172a;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .field > span,
+[data-theme="dark"] .field-label-row > span,
+[data-theme="dark"] .rule-doc-total,
+[data-theme="dark"] .rule-doc-list,
+[data-theme="dark"] .toggle-chip {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .inline-rules-box {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .inline-ai-rec-section .program-panel-head {
+  background: #271e0c;
+  border-bottom-color: #5c4213;
+}
+
+[data-theme="dark"] .rule-doc-list.warn {
+  background: #27180c;
+  border-color: #5c3413;
+  color: #fed7aa;
+}
+
+[data-theme="dark"] .catalog-autocomplete-wrap,
+[data-theme="dark"] .add-prog-box,
+[data-theme="dark"] .auto-fill-picker {
+  background: #0f2137;
+  border-color: #1e40af;
+}
+
+[data-theme="dark"] .catalog-autocomplete-wrap > span,
+[data-theme="dark"] .add-prog-title,
+[data-theme="dark"] .auto-fill-picker-head {
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .catalog-table tr:hover td,
+[data-theme="dark"] .checklist-table tr:hover td,
+[data-theme="dark"] .tt-cell:hover,
+[data-theme="dark"] .catalog-dropdown-item:hover,
+[data-theme="dark"] .auto-fill-option:hover,
+[data-theme="dark"] .matrix-cell.row-highlight,
+[data-theme="dark"] .cell-label.matrix-row-label:hover,
+[data-theme="dark"] .cell-label.matrix-row-label.hovered {
+  background: #1e293b !important;
+}
+
+[data-theme="dark"] .catalog-table tr.is-conflict td {
+  background: #2a1215;
+}
+
+[data-theme="dark"] .matrix-diff.short,
+[data-theme="dark"] .summary-status.short,
+[data-theme="dark"] .rec-badge.no,
+[data-theme="dark"] .cat-badge.conflict {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .matrix-diff.met,
+[data-theme="dark"] .summary-status.ok,
+[data-theme="dark"] .rec-badge.yes,
+[data-theme="dark"] .status-pill.completed,
+[data-theme="dark"] .cat-badge.added,
+[data-theme="dark"] .rule-badge.met {
+  background: #052e16;
+  color: #86efac;
+  border-color: #166534;
+}
+
+[data-theme="dark"] .status-pill.partial,
+[data-theme="dark"] .status-pill.waived,
+[data-theme="dark"] .rec-badge.alt,
+[data-theme="dark"] .cat-badge.core {
+  background: #422006;
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .score-chip,
+[data-theme="dark"] .cat-badge.eng {
+  background: #0c4a6e;
+  color: #bae6fd;
+}
+
+[data-theme="dark"] .filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+[data-theme="dark"] .sem-add-btn:hover,
+[data-theme="dark"] .sem-copy-btn:hover {
+  background: #334155;
+  color: #fff;
 }

@@ -27,6 +27,7 @@
         </nav>
       </div>
       <div class="header-actions">
+        <button id="btn-theme-toggle" class="btn btn-ghost" title="切換亮色／暗色模式" aria-label="切換暗色模式">🌙</button>
         <button id="btn-add-course" class="btn btn-primary">+ 新增課程</button>
         <button id="btn-settings" class="btn btn-ghost" title="設定畢業學分與學程門檻">設定</button>
         <button id="btn-export" class="btn btn-ghost" title="匯出 JSON 備份">匯出</button>
@@ -49,6 +50,9 @@
             <label class="search-wrap">
               <input type="search" id="multi-search" placeholder="搜尋課程名稱或備註...">
             </label>
+            <button id="btn-sort-by-program" class="btn btn-outline" title="將每學期內同一個學程的課程自動排在一起">
+              依學程排序
+            </button>
             <button id="btn-toggle-unscheduled" class="btn btn-outline">
               未排課程 (<span id="unscheduled-count">0</span>)
             </button>
@@ -321,24 +325,32 @@
         </div>
 
         <div class="add-prog-box">
-          <div class="add-prog-title">+ 新增雙主修 / 輔系 / 學分學程</div>
+          <div class="add-prog-title">+ 新增主修 / 雙主修 / 輔系（先選科系）</div>
           <div class="add-prog-row">
-            <select id="new-prog-from-dept" class="filter-select" style="flex:1;min-width:180px">
-              <option value="">（選填）從全校 50 系必修表快速帶入...</option>
+            <select id="new-prog-from-dept" class="filter-select" style="flex:1.4;min-width:180px">
+              <option value="">請先選擇科系...</option>
             </select>
-            <select id="new-prog-role" class="filter-select" style="width:96px">
-              <option value="雙主修">雙主修</option>
-              <option value="輔系">輔系</option>
-              <option value="學程" selected>學分學程</option>
-              <option value="主修">主修</option>
+            <select id="new-prog-role" class="filter-select" style="flex:1;min-width:130px" disabled>
+              <option value="">請先選科系</option>
             </select>
           </div>
           <div class="add-prog-row">
             <input type="color" id="new-prog-color" value="#7c3aed" title="選擇顏色" class="color-input">
-            <input type="text" id="new-prog-name" placeholder="全稱（例：經濟學系雙主修）" style="flex:2;min-width:140px">
-            <input type="text" id="new-prog-short" placeholder="簡稱（例：經濟）" style="width:92px">
-            <input type="number" id="new-prog-target" placeholder="學分" min="0" max="200" value="20" style="width:72px">
+            <input type="text" id="new-prog-name" placeholder="全稱（選科系後自動帶入）" style="flex:2;min-width:140px">
+            <input type="text" id="new-prog-short" placeholder="簡稱" style="width:86px">
+            <input type="number" id="new-prog-target" placeholder="學分" min="0" max="200" value="30" style="width:72px">
             <button type="button" id="btn-add-program" class="btn btn-primary">加入</button>
+          </div>
+        </div>
+
+        <div class="add-prog-box" style="background:var(--surface-subtle);border-color:var(--border-strong)">
+          <div class="add-prog-title" style="color:var(--text)">+ 新增學分學程（自訂）</div>
+          <div class="add-prog-row">
+            <input type="color" id="new-cp-color" value="#0ea5e9" title="選擇顏色" class="color-input">
+            <input type="text" id="new-cp-name" placeholder="學分學程名稱（例：金融科技學分學程）" style="flex:2;min-width:150px">
+            <input type="text" id="new-cp-short" placeholder="簡稱（例：金科）" style="width:86px">
+            <input type="number" id="new-cp-target" placeholder="學分" min="0" max="200" value="18" style="width:72px">
+            <button type="button" id="btn-add-cp" class="btn btn-primary">加入學程</button>
           </div>
         </div>
 
@@ -363,6 +375,7 @@
   <script src="data/core.js"></script>
   <script src="data/rules.js"></script>
   <script src="data/required_115.js"></script>
+  <script src="data/minors_115.js"></script>
   <script src="data/catalogs/115-1.js"></script>
   <script src="data/catalogs/115-2.js"></script>
   <script src="src/app.js"></script>
