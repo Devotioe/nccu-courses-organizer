@@ -21,7 +21,7 @@
         <nav class="main-nav" aria-label="主檢視切換">
           <button class="nav-tab active" data-view="multi">跨學期排課</button>
           <button class="nav-tab" data-view="single">單學期排課</button>
-          <button class="nav-tab" data-view="taken">已修與認抵</button>
+          <button class="nav-tab" data-view="taken">已修與成績</button>
           <button class="nav-tab" data-view="checklist">必修科目表</button>
           <button class="nav-tab" data-view="catalog">開課查詢</button>
         </nav>
@@ -174,8 +174,9 @@
         </div>
       </section>
 
-      <!-- View 5: Taken Courses & Credit Mapping -->
+      <!-- View 5: Taken Courses, Grades, GPA & Credit Mapping -->
       <section id="view-taken" class="view-section">
+        <div id="gpa-dashboard" class="gpa-dashboard"></div>
         <div class="view-toolbar">
           <div class="catalog-filters">
             <select id="taken-sem-filter" class="filter-select" aria-label="篩選學期"></select>

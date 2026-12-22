@@ -2329,8 +2329,142 @@
     }).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px">找不到符合條件的科目認定紀錄</td></tr>`;
   }
 
-  /* ---------------- View 5: Taken Courses & Credit Mapping ---------------- */
+  /* ---------------- NCCU 4.3 GPA Scale Helper ---------------- */
+  const LETTER_TO_GP = {
+    'A+': 4.3, 'A': 4.0, 'A-': 3.7,
+    'B+': 3.3, 'B': 3.0, 'B-': 2.7,
+    'C+': 2.3, 'C': 2.0, 'C-': 1.7,
+    'D': 1.0, 'E': 0.0, 'X': 0.0, 'F': 0.0
+  };
+
+  function parseScoreToGpa(rawScore) {
+    const s = String(rawScore || '').trim().toUpperCase();
+    if (!s || s.includes('未到') || s.includes('無成績') || s === 'P' || s === 'PASS' || s === '抵免') {
+      return null;
+    }
+    if (Object.prototype.hasOwnProperty.call(LETTER_TO_GP, s)) {
+      return { gp: LETTER_TO_GP[s], letter: s, numeric: null };
+    }
+    const num = Number(s);
+    if (!Number.isFinite(num) || num < 0 || num > 100) return null;
+    let letter = 'X', gp = 0.0;
+    if (num >= 90) { letter = 'A+'; gp = 4.3; }
+    else if (num >= 85) { letter = 'A'; gp = 4.0; }
+    else if (num >= 80) { letter = 'A-'; gp = 3.7; }
+    else if (num >= 77) { letter = 'B+'; gp = 3.3; }
+    else if (num >= 73) { letter = 'B'; gp = 3.0; }
+    else if (num >= 70) { letter = 'B-'; gp = 2.7; }
+    else if (num >= 67) { letter = 'C+'; gp = 2.3; }
+    else if (num >= 63) { letter = 'C'; gp = 2.0; }
+    else if (num >= 60) { letter = 'C-'; gp = 1.7; }
+    else if (num >= 50) { letter = 'D'; gp = 1.0; }
+    else if (num >= 1) { letter = 'E'; gp = 0.0; }
+    return { gp, letter, numeric: num };
+  }
+
+  function renderGpaDashboard() {
+    const el = document.getElementById('gpa-dashboard');
+    if (!el) return;
+
+    const gpaTarget = Number(state.settings.gpaTarget ?? 4.0);
+    let weightedGp = 0;
+    let gpCredits = 0;
+    let weightedNum = 0;
+    let numCredits = 0;
+    const perSem = new Map();
+
+    for (const c of state.courses) {
+      if (c.status !== 'completed') continue;
+      const cr = Number(c.credits || 0);
+      if (cr <= 0) continue;
+      const parsed = parseScoreToGpa(c.score);
+      if (!parsed) continue;
+      weightedGp += parsed.gp * cr;
+      gpCredits += cr;
+      if (parsed.numeric !== null) {
+        weightedNum += parsed.numeric * cr;
+        numCredits += cr;
+      }
+      const sid = c.semester || '其他';
+      if (!perSem.has(sid)) perSem.set(sid, { gpSum: 0, crSum: 0, numSum: 0, numCr: 0 });
+      const bucket = perSem.get(sid);
+      bucket.gpSum += parsed.gp * cr;
+      bucket.crSum += cr;
+      if (parsed.numeric !== null) {
+        bucket.numSum += parsed.numeric * cr;
+        bucket.numCr += cr;
+      }
+    }
+
+    const currentGpa = gpCredits > 0 ? weightedGp / gpCredits : null;
+    const currentAvg = numCredits > 0 ? weightedNum / numCredits : null;
+    const diff = currentGpa !== null ? currentGpa - gpaTarget : null;
+    const pct = currentGpa !== null ? Math.min(100, (currentGpa / Math.max(0.1, gpaTarget)) * 100) : 0;
+
+    // What GPA is needed over next 18 credits to reach target?
+    let nextAdvice = '輸入或匯入課程成績後自動計算';
+    if (currentGpa !== null) {
+      if (diff >= 0) {
+        nextAdvice = `已達標（高於目標 +${diff.toFixed(2)}），維持即可！`;
+      } else {
+        const nextCr = 18;
+        const needed = (gpaTarget * (gpCredits + nextCr) - weightedGp) / nextCr;
+        nextAdvice = needed <= 4.3
+          ? `下學期若修 ${nextCr} 學分，需平均 ${needed.toFixed(2)} 達標`
+          : `下學期 ${nextCr} 學分滿分仍難一次追上，需多學期累積`;
+      }
+    }
+
+    const semChips = Array.from(perSem.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([sid, b]) => {
+        const g = (b.gpSum / b.crSum).toFixed(2);
+        const avg = b.numCr > 0 ? ` (${(b.numSum / b.numCr).toFixed(1)})` : '';
+        return `<span class="gpa-sem-chip">${escapeHtml(sid)}：${g}${avg}</span>`;
+      }).join('');
+
+    el.innerHTML = `
+      <div class="gpa-card primary">
+        <div class="gpa-label"><span>累計 GPA（政大 4.3 制）</span><span>${gpCredits} 學分採計</span></div>
+        <div class="gpa-big">${currentGpa !== null ? currentGpa.toFixed(2) : '—'} <small>/ 4.30</small></div>
+        <div class="gpa-sub">${currentAvg !== null ? `百分制加權平均：${currentAvg.toFixed(2)} 分` : '尚未輸入成績'}</div>
+      </div>
+
+      <div class="gpa-card">
+        <div class="gpa-label">
+          <span>GPA 目標設定</span>
+          ${diff !== null ? `<span class="summary-status ${diff >= 0 ? 'ok' : 'short'}">${diff >= 0 ? '達標' : diff.toFixed(2)}</span>` : ''}
+        </div>
+        <div class="gpa-target-row">
+          <input type="number" id="gpa-target-input" class="gpa-target-input" min="0" max="4.3" step="0.05" value="${gpaTarget.toFixed(2)}">
+          <span class="gpa-sub">/ 4.30</span>
+        </div>
+        <div class="summary-bar" style="margin-top:6px">
+          <div class="summary-bar-fill" style="width:${pct}%;background:${diff !== null && diff >= 0 ? '#16a34a' : '#2563eb'}"></div>
+        </div>
+        <div class="gpa-sub">${escapeHtml(nextAdvice)}</div>
+      </div>
+
+      <div class="gpa-card" style="grid-column: span 2">
+        <div class="gpa-label"><span>各學期 GPA 紀錄</span><span>百分制 90+=4.3・85+=4.0・80+=3.7</span></div>
+        <div class="gpa-sem-chips">
+          ${semChips || '<span class="gpa-sub">匯入全人資料或於下方表格直接輸入成績（如 93 或 A+）即可自動計算各學期 GPA。</span>'}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('gpa-target-input')?.addEventListener('change', (e) => {
+      const val = Math.min(4.3, Math.max(0, Number(e.target.value || 4.0)));
+      state.settings.gpaTarget = Number(val.toFixed(2));
+      saveState();
+      renderGpaDashboard();
+      showToast(`已設定 GPA 目標為 ${state.settings.gpaTarget.toFixed(2)}`);
+    });
+  }
+
+  /* ---------------- View 5: Taken Courses, Grades, GPA & Credit Mapping ---------------- */
   function renderTakenView() {
+    renderGpaDashboard();
     const semSelect = document.getElementById('taken-sem-filter');
     if (semSelect) {
       const opts = `<option value="">所有已修學期</option>` +
@@ -2389,6 +2523,8 @@
       const statusBadge = c.status === 'waived'
         ? '<span class="status-pill waived">已抵免</span>'
         : '<span class="status-pill completed">已修</span>';
+      const parsedGp = parseScoreToGpa(c.score);
+      const cleanScore = c.score && !String(c.score).includes('未到') ? String(c.score).replace(/\.00$/, '') : '';
 
       return `
         <tr>
@@ -2399,8 +2535,13 @@
           </td>
           <td><strong>${c.credits}</strong></td>
           <td style="white-space:nowrap">
-            ${statusBadge}
-            ${c.score && !String(c.score).includes('未到') ? `<div style="margin-top:3px"><span class="score-chip">${escapeHtml(String(c.score).replace(/\.00$/, ''))}</span></div>` : ''}
+            <div style="margin-bottom:4px">${statusBadge}</div>
+            ${c.status !== 'waived' ? `
+              <div class="score-inline-wrap">
+                <input type="text" class="score-inline-input" data-score-cid="${c.id}" value="${escapeHtml(cleanScore)}" placeholder="分數/等第">
+                ${parsedGp ? `<span class="gp-tag" title="GPA ${parsedGp.gp}">${parsedGp.letter} ${parsedGp.gp.toFixed(1)}</span>` : ''}
+              </div>
+            ` : ''}
           </td>
           <td><div class="mapping-pills">${pillsHtml}</div></td>
           <td>
@@ -2439,6 +2580,17 @@
         c.groups[sel.dataset.changeGrp] = sel.value;
         saveState();
         renderAll();
+      });
+    });
+
+    tbody.querySelectorAll('[data-score-cid]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const c = state.courses.find(x => x.id === inp.dataset.scoreCid);
+        if (!c) return;
+        c.score = inp.value.trim();
+        saveState();
+        renderTakenView();
+        renderMultiView();
       });
     });
 
