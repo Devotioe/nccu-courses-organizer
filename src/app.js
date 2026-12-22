@@ -1703,8 +1703,10 @@
     const groups = {};
     const remark = String(rec.remark || '');
     const name = String(rec.courseName || '');
-    const req = String(rec.requiredOrElectiveCourse || '');
+    const cleanName = stripCourseNoise(name);
+    const stemName = stripCourseSuffix(name);
 
+    // 1) General Education & PE
     if (remark.includes('自然通')) { programs.push('ge'); groups.ge = '自然'; }
     else if (remark.includes('社會通')) { programs.push('ge'); groups.ge = '社會'; }
     else if (remark.includes('人文通')) { programs.push('ge'); groups.ge = '人文'; }
@@ -1716,32 +1718,157 @@
       programs.push('pe');
       groups.pe = '體育';
     }
-    if (name.includes('心理')) {
-      programs.push('psy');
-      groups.psy = req.includes('必') ? '必修' : '群修';
-    }
-    if (
-      rec.courseCode?.startsWith('306') ||
-      ['經濟學', '微積分', '初級會計', '管理學', '管理科學', '商事法', '企業資料通訊', '企業倫理', '資訊系統專案'].some(k => name.includes(k))
-    ) {
-      if (!programs.includes('mis')) {
-        programs.push('mis');
-        groups.mis = req.includes('必') ? '必修' : '群A';
+
+    // 2) Dynamically match against all active programs in state.programs (major / double / minor / credit programs)
+    for (const p of state.programs) {
+      if (p.id === 'ge' || p.id === 'pe') continue;
+      const cat = getOfficialCatalogForProgram(p);
+      const hit = cat.find(item => {
+        const cn = stripCourseNoise(item.name);
+        return cn === cleanName || (cn.length >= 3 && stemName.length >= 3 && stripCourseSuffix(item.name) === stemName);
+      });
+      if (hit && !programs.includes(p.id)) {
+        programs.push(p.id);
+        groups[p.id] = hit.group || getProgramGroups(p.id)[0];
       }
     }
-    if (name.includes('人工智慧') || name.includes('資料結構') || name.includes('統計學（一）') || name === '程式設計') {
-      if (!programs.includes('ai')) {
-        programs.push('ai');
-        groups.ai = name.includes('導論') ? '必' : (name.includes('統計') ? '群B' : '群A');
-      }
-    }
+
     return { programs, groups };
+  }
+
+  function autoSetupProgramsFromAboutMe(aboutMe) {
+    if (!aboutMe) return 0;
+    const palette = ['#0284c7', '#65a30d', '#dc2626', '#d97706', '#7c3aed', '#0d9488', '#db2777'];
+    let colorIdx = state.programs.filter(p => p.id !== 'ge' && p.id !== 'pe').length;
+    let created = 0;
+
+    const cleanDeptLabel = (raw) => String(raw || '').replace(/[（(][^）)]*[）)]/g, '').trim();
+    const alreadyHas = (rawName, roleHint) => {
+      const key = normalizeDeptKey(cleanDeptLabel(rawName));
+      if (!key) return true;
+      return state.programs.some(p => {
+        const pk = normalizeDeptKey(cleanDeptLabel(p.name));
+        const sk = normalizeDeptKey(p.shortName);
+        if (pk.includes(key) || key.includes(pk) || (sk && key.includes(sk))) {
+          return !roleHint || p.name.includes(roleHint) || p.id === 'mis' || p.id === 'psy' || p.id === 'neuro' || p.id === 'ai';
+        }
+        return false;
+      });
+    };
+
+    const insertProgram = (prog) => {
+      const peIdx = state.programs.findIndex(p => p.id === 'pe');
+      if (peIdx >= 0) state.programs.splice(peIdx, 0, prog);
+      else state.programs.push(prog);
+      created++;
+    };
+
+    const addFromDeptDb = (rawName, roleLabel, isMinor) => {
+      const cleaned = cleanDeptLabel(rawName);
+      if (!cleaned || alreadyHas(cleaned, roleLabel)) return;
+      const key = normalizeDeptKey(cleaned);
+      const dbList = isMinor
+        ? (window.NCCU_ALL_MINORS_115?.departments || [])
+        : (window.NCCU_ALL_REQUIRED_115?.departments || []);
+      const deptData = dbList.find(d => normalizeDeptKey(d.department) === key) ||
+        dbList.find(d => normalizeDeptKey(d.department).includes(key) || key.includes(normalizeDeptKey(d.department)));
+
+      const accent = palette[colorIdx++ % palette.length];
+      const shortName = cleaned.replace(/學系|學士學位學程|學分學程|學程|系/g, '').slice(0, 4) || cleaned.slice(0, 3);
+      const targetCredits = deptData
+        ? Number((isMinor ? deptData.totalCredits : deptData.requiredCredits) || (isMinor ? 28 : 50))
+        : (isMinor ? 28 : 50);
+
+      const customCatalog = deptData
+        ? (deptData.courses || []).map(c => ({
+            name: c.name,
+            credits: c.credits,
+            group: c.type || '必修',
+            recommended: isMinor ? '隨系附修' : ((c.recommended || []).join('、') || '彈性'),
+            note: [
+              c.recognition,
+              c.requiredCode ? `代碼 ${c.requiredCode}` : '',
+              c.equivalentCourses ? `可替代：${c.equivalentCourses}` : '',
+              c.prerequisites ? `先修：${c.prerequisites}` : '',
+              c.note
+            ].filter(Boolean).join('・')
+          }))
+        : null;
+
+      const customGroups = customCatalog
+        ? [...new Set(customCatalog.map(c => c.group).filter(Boolean))]
+        : ['必修', '群修', '選修'];
+
+      insertProgram({
+        id: uid('prog'),
+        name: `${deptData ? deptData.department : cleaned}（${roleLabel}）`,
+        shortName,
+        color: accent,
+        accent,
+        softBg: hexToSoftBg(accent),
+        targetCredits,
+        targetType: 'credits',
+        description: deptData
+          ? `${deptData.college}・${deptData.applicableYear || ''}${deptData.officePhone ? `・電話 ${deptData.officePhone}` : ''}`
+          : `${roleLabel}・目標 ${targetCredits} 學分`,
+        rules: [{ label: '總學分', type: 'credits', target: targetCredits }],
+        customGroups,
+        customCatalog,
+        deptKeyword: key
+      });
+    };
+
+    // 1) Major
+    if (aboutMe.registerMajor) addFromDeptDb(aboutMe.registerMajor, '主修', false);
+    // 2) Double Major
+    const dm = aboutMe.registerDoubleMajor || aboutMe.doubleMajor;
+    if (dm) addFromDeptDb(dm, '雙主修', false);
+    // 3) Minors
+    const minorCandidates = [aboutMe.registerMinor, aboutMe.minor1, aboutMe.minor2].filter(Boolean);
+    const seenMinors = new Set();
+    for (const m of minorCandidates) {
+      const k = normalizeDeptKey(cleanDeptLabel(m));
+      if (!k || seenMinors.has(k)) continue;
+      seenMinors.add(k);
+      addFromDeptDb(m, '輔系', true);
+    }
+    // 4) Other Credit Programs (e.g. 大腦科學學分學程)
+    const otherList = Array.isArray(aboutMe.registerOtherProgramList) ? aboutMe.registerOtherProgramList : [];
+    for (const item of otherList) {
+      const progName = cleanDeptLabel(item?.program || '');
+      if (!progName || alreadyHas(progName, '')) continue;
+      const isNeuro = progName.includes('大腦科學') || progName.includes('神經科學');
+      const isAi = progName.includes('人工智慧應用');
+      const accent = isNeuro ? '#ef4444' : isAi ? '#f59e0b' : palette[colorIdx++ % palette.length];
+      const builtInId = isNeuro ? 'neuro' : isAi ? 'ai' : uid('cp');
+      const targetCredits = isNeuro ? 17 : isAi ? 42 : 18;
+      insertProgram({
+        id: builtInId,
+        name: progName,
+        shortName: isNeuro ? '腦科' : isAi ? '人智應' : progName.replace(/學分學程|學程/g, '').slice(0, 4),
+        color: accent,
+        accent,
+        softBg: hexToSoftBg(accent),
+        targetCredits,
+        targetType: 'credits',
+        description: `學分學程・結業門檻 ${targetCredits} 學分`,
+        rules: [{ label: '總學分', type: 'credits', target: targetCredits }],
+        customGroups: isNeuro ? ['必', '群A', '群B', '選'] : isAi ? ['必', '群A', '群B', '群C', '群D'] : ['必修', '群修', '選修'],
+        customCatalog: null,
+        deptKeyword: ''
+      });
+    }
+
+    return created;
   }
 
   function importInccuLearningJson(learning) {
     ui.undoSnapshot = deepClone(state);
     let updated = 0;
     let added = 0;
+
+    // Auto-setup major / double major / minor / credit programs from aboutMe
+    const autoCreatedProgs = autoSetupProgramsFromAboutMe(learning.aboutMe);
 
     // Save meta summary (GPA, rank, credits)
     if (learning.totalAverageScore) {
@@ -1818,8 +1945,9 @@
 
     saveState();
     renderAll();
+    const progNote = autoCreatedProgs > 0 ? `自動帶入 ${autoCreatedProgs} 個主修／雙輔／學程，` : '';
     const gpaNote = state.inccuMeta?.averageScore ? `（平均 ${state.inccuMeta.averageScore}，系排 ${state.inccuMeta.rankingDepartment}）` : '';
-    showToast(`已匯入課業學習紀錄：更新 ${updated} 門、新增 ${added} 門${gpaNote}`, true);
+    showToast(`已匯入全人資料：${progNote}更新 ${updated} 門、新增 ${added} 門${gpaNote}`, true);
   }
 
   /* ---------------- Match Catalog Course Against Program Requirements ---------------- */
