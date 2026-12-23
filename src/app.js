@@ -1442,29 +1442,89 @@
     return parts.join('｜');
   }
 
-  function guessProgramsFromCatalog(item) {
+  function matchProgramsFromUserCatalogs(courseName, item = null) {
     const programs = [];
     const groups = {};
-    const dept = item.dept || '';
-    const name = item.name || '';
-    if (item.isCoreGe || dept.includes('通識')) {
-      programs.push('ge');
-      if (name.includes('中文')) groups.ge = '中文';
-      else if (name.includes('日文') || name.includes('英文') || name.includes('外文')) groups.ge = '外文';
+    const waiveTargets = {};
+    const name = String(courseName || item?.name || '').trim();
+    const dept = String(item?.dept || '');
+    const cleanName = stripCourseNoise(name);
+    const stemName = stripCourseSuffix(name);
+
+    // 1) Check every active program the user owns in state.programs against its official requirement catalog
+    for (const p of state.programs) {
+      if (p.id === 'ge' || p.id === 'pe') continue;
+      const cat = getOfficialCatalogForProgram(p);
+      if (!cat.length) continue;
+      // Exact normalized match first, then clean suffix match (e.g. 普通心理學下 -> 普通心理學)
+      let hit = cat.find(c => stripCourseNoise(c.name) === cleanName);
+      if (!hit && stemName.length >= 2) {
+        hit = cat.find(c => {
+          const cs = stripCourseSuffix(c.name);
+          return cs.length >= 2 && cs === stemName;
+        });
+      }
+      if (hit) {
+        programs.push(p.id);
+        groups[p.id] = hit.group || getProgramGroups(p.id)[0];
+        waiveTargets[p.id] = hit.name;
+      }
+    }
+
+    // 2) General Education (通識) & PE (體育)
+    if (
+      item?.isCoreGe ||
+      dept.includes('通識') ||
+      name.includes('通識') ||
+      name.includes('大學日文') ||
+      name.includes('大學外文') ||
+      name.includes('大學英文') ||
+      name.includes('大學國文')
+    ) {
+      if (!programs.includes('ge')) {
+        programs.push('ge');
+        if (name.includes('中文') || name.includes('國文')) groups.ge = '中文';
+        else if (name.includes('日文') || name.includes('英文') || name.includes('外文')) groups.ge = '外文';
+        else if (name.includes('人文')) groups.ge = '人文';
+        else if (name.includes('社會')) groups.ge = '社會';
+        else if (name.includes('自然')) groups.ge = '自然';
+        else if (name.includes('資訊')) groups.ge = '資訊';
+        else groups.ge = '人文';
+      }
     }
     if (dept.includes('體育') || name.includes('體育')) {
-      programs.push('pe');
-      groups.pe = '體育';
+      if (!programs.includes('pe')) {
+        programs.push('pe');
+        groups.pe = '體育';
+      }
     }
-    if (dept.includes('資管')) {
-      programs.push('mis');
-      groups.mis = item.type === '必' ? '必修' : '選修';
+
+    return { programs, groups, waiveTargets };
+  }
+
+  function guessProgramsFromCatalog(item) {
+    return matchProgramsFromUserCatalogs(item?.name || '', item);
+  }
+
+  function applyProgramMatchesToModal(matched, overwrite = false) {
+    if (!matched || !matched.programs.length) return 0;
+    if (overwrite) {
+      document.querySelectorAll('#course-programs-editor input[name="prog"]').forEach(cb => { cb.checked = false; });
     }
-    if (dept.includes('心理')) {
-      programs.push('psy');
-      groups.psy = item.type === '必' ? '必修' : '群修';
+    let count = 0;
+    for (const pid of matched.programs) {
+      const cb = document.querySelector(`#course-programs-editor input[name="prog"][value="${pid}"]`);
+      if (cb) {
+        cb.checked = true;
+        count++;
+      }
+      const sel = document.querySelector(`#course-programs-editor select[name="grp-${pid}"]`);
+      if (sel && matched.groups[pid]) {
+        const hasOpt = Array.from(sel.options).some(o => o.value === matched.groups[pid]);
+        if (hasOpt) sel.value = matched.groups[pid];
+      }
     }
-    return { programs, groups };
+    return count;
   }
 
   function buildOccupiedSlotSet(semId) {
@@ -1502,16 +1562,10 @@
     const parsedSlots = parseNccuTimeRaw(item.timeRaw);
     parsedSlots.forEach(s => appendTimeSlotRow(s));
 
-    // Only auto-check programs if this is a brand-new course (no programs checked yet)
+    // Auto-check matching programs from user's active requirement catalogs when none are checked yet
     const anyChecked = document.querySelectorAll('#course-programs-editor input[name="prog"]:checked').length > 0;
     if (!anyChecked) {
-      const guessed = guessProgramsFromCatalog(item);
-      for (const pid of guessed.programs) {
-        const cb = document.querySelector(`#course-programs-editor input[name="prog"][value="${pid}"]`);
-        if (cb) cb.checked = true;
-        const sel = document.querySelector(`#course-programs-editor select[name="grp-${pid}"]`);
-        if (sel && guessed.groups[pid]) sel.value = guessed.groups[pid];
-      }
+      applyProgramMatchesToModal(guessProgramsFromCatalog(item), false);
     }
 
     document.getElementById('course-catalog-lookup').value = '';
@@ -3351,6 +3405,32 @@
       bd.addEventListener('click', (e) => {
         if (e.target === bd) bd.classList.add('hidden');
       });
+    });
+
+    // Auto-match programs button & blur auto-match for new courses inside Course Modal
+    const runModalProgramAutoMatch = (overwrite = false, silentIfEmpty = false) => {
+      const name = document.getElementById('course-name')?.value.trim();
+      if (!name) {
+        if (!silentIfEmpty) showToast('請先輸入課程名稱');
+        return;
+      }
+      const matched = matchProgramsFromUserCatalogs(name, null);
+      if (!matched.programs.length) {
+        if (!silentIfEmpty) showToast(`在你的主修／雙輔／學程必修表中找不到「${name}」`);
+        return;
+      }
+      const n = applyProgramMatchesToModal(matched, overwrite);
+      if (n > 0) {
+        const names = matched.programs.map(pid => getProgram(pid)?.shortName).filter(Boolean).join('、');
+        showToast(`已自動比對歸屬學程：${names}`);
+      }
+    };
+    document.getElementById('btn-auto-match-progs')?.addEventListener('click', () => {
+      runModalProgramAutoMatch(true, false);
+    });
+    document.getElementById('course-name')?.addEventListener('blur', () => {
+      const anyChecked = document.querySelectorAll('#course-programs-editor input[name="prog"]:checked').length > 0;
+      if (!anyChecked) runModalProgramAutoMatch(false, true);
     });
 
     // Add timeslot row
